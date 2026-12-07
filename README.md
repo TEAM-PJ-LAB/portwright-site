@@ -1,15 +1,15 @@
-# Portwright
+# Portwright by Team PJ
 
 Security backports for vendor BSP kernels.
 
-Portwright finds the CVE fixes a SoC vendor's Linux kernel is missing, ports each one to that kernel, checks that it applies and builds under the board's configuration, and writes the patches, a report for every CVE and a VEX file (OpenVEX and CycloneDX).
+Portwright by Team PJ finds the CVE fixes a SoC vendor's Linux kernel is missing, ports each one to that kernel, checks that it applies and builds under the board's configuration, and writes the patches, a report for every CVE and a VEX file (OpenVEX and CycloneDX).
 
 - **Site:** https://team-pj-lab.github.io/portwright-site/
 - **Sample output of one real scan:** [`sample/rpi-6.12/`](sample/rpi-6.12/)
 - **Evaluation numbers, updated from the repository:** https://team-pj-lab.github.io/live/
 - **Built by Team PJ:** https://team-pj-lab.github.io/
 
-Portwright is pre-release. To get a free gap report for your kernel, write to pj.southkorea@gmail.com with your SoC, BSP branch or tag, defconfig and architecture.
+It is not related to other projects or companies named Portwright. Portwright is pre-release. To get a free gap report for your kernel, write to pj.southkorea@gmail.com with your SoC, BSP branch or tag, defconfig and architecture.
 
 ## This repository
 
