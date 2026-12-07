@@ -1,0 +1,798 @@
+{
+ "bomFormat": "CycloneDX",
+ "specVersion": "1.6",
+ "serialNumber": "urn:uuid:dd5f6e12-a1c4-5269-8643-d80c90fe5b4b",
+ "version": 1,
+ "metadata": {
+  "timestamp": "2026-11-21T15:35:40Z",
+  "tools": {
+   "components": [
+    {
+     "type": "application",
+     "name": "portwright",
+     "version": "0.37.0"
+    }
+   ]
+  },
+  "component": {
+   "type": "firmware",
+   "bom-ref": "pkg:generic/cust-rpi612@2569533d6c33",
+   "name": "pkg:generic/cust-rpi612@2569533d6c33",
+   "purl": "pkg:generic/cust-rpi612@2569533d6c33"
+  }
+ },
+ "components": [
+  {
+   "type": "firmware",
+   "bom-ref": "pkg:generic/cust-rpi612@2569533d6c33",
+   "name": "pkg:generic/cust-rpi612@2569533d6c33",
+   "purl": "pkg:generic/cust-rpi612@2569533d6c33"
+  }
+ ],
+ "vulnerabilities": [
+  {
+   "id": "CVE-2026-100080",
+   "analysis": {
+    "state": "not_affected",
+    "detail": "The affected file is not compiled under the pinned defconfig (L2 build evidence only; not human-confirmed, other configurations may build it).",
+    "justification": "code_not_reachable"
+   },
+   "affects": [
+    {
+     "ref": "pkg:generic/cust-rpi612@2569533d6c33"
+    }
+   ],
+   "source": {
+    "name": "NVD",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-100080"
+   },
+   "properties": [
+    {
+     "name": "portwright:upstream-commit",
+     "value": "6cd611d2abdd8623a554e14145f82c1cb4e4467a"
+    },
+    {
+     "name": "portwright:engine-status",
+     "value": "not_affected"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-100081",
+   "analysis": {
+    "state": "not_affected",
+    "detail": "The affected file is not compiled under the pinned defconfig (L2 build evidence only; not human-confirmed, other configurations may build it).",
+    "justification": "code_not_reachable"
+   },
+   "affects": [
+    {
+     "ref": "pkg:generic/cust-rpi612@2569533d6c33"
+    }
+   ],
+   "source": {
+    "name": "NVD",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-100081"
+   },
+   "properties": [
+    {
+     "name": "portwright:upstream-commit",
+     "value": "a6bb2f1fa62c56279bdcdadce28d1310c5e12b62"
+    },
+    {
+     "name": "portwright:engine-status",
+     "value": "not_affected"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-100082",
+   "analysis": {
+    "state": "not_affected",
+    "detail": "The affected file is not compiled under the pinned defconfig (L2 build evidence only; not human-confirmed, other configurations may build it).",
+    "justification": "code_not_reachable"
+   },
+   "affects": [
+    {
+     "ref": "pkg:generic/cust-rpi612@2569533d6c33"
+    }
+   ],
+   "source": {
+    "name": "NVD",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-100082"
+   },
+   "properties": [
+    {
+     "name": "portwright:upstream-commit",
+     "value": "b764e17313534794aeb99c901869f213e36a16ef"
+    },
+    {
+     "name": "portwright:engine-status",
+     "value": "not_affected"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-89556",
+   "analysis": {
+    "state": "in_triage",
+    "detail": "Not verified (incomplete) for upstream fix db07e9b0320e: 2 hunk(s) not ported: kernel/module/main.c#1, kernel/module/main.c#3."
+   },
+   "affects": [
+    {
+     "ref": "pkg:generic/cust-rpi612@2569533d6c33"
+    }
+   ],
+   "source": {
+    "name": "NVD",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-89556"
+   },
+   "properties": [
+    {
+     "name": "portwright:upstream-commit",
+     "value": "db07e9b0320e480f05f5c12e8e4d6699f0d3acb7"
+    },
+    {
+     "name": "portwright:engine-status",
+     "value": "incomplete"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-89866",
+   "analysis": {
+    "state": "not_affected",
+    "detail": "The affected file is not compiled under the pinned defconfig (L2 build evidence only; not human-confirmed, other configurations may build it).",
+    "justification": "code_not_reachable"
+   },
+   "affects": [
+    {
+     "ref": "pkg:generic/cust-rpi612@2569533d6c33"
+    }
+   ],
+   "source": {
+    "name": "NVD",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-89866"
+   },
+   "properties": [
+    {
+     "name": "portwright:upstream-commit",
+     "value": "9c757d77a6eb58ca4a47cada5ab60451e6c2d247"
+    },
+    {
+     "name": "portwright:engine-status",
+     "value": "not_affected"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-92499",
+   "analysis": {
+    "state": "resolved",
+    "detail": "Fixed by a backport of upstream commit 094e8139cf5a5e37b363ac984f628359558415e6 (ext4: validate readdir offset before accessing dirent) to cust-rpi612; validation: L1+L2 (L1 patch applies, L2 object build); no boot test or runtime test.",
+    "response": [
+     "update"
+    ]
+   },
+   "affects": [
+    {
+     "ref": "pkg:generic/cust-rpi612@2569533d6c33"
+    }
+   ],
+   "source": {
+    "name": "NVD",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-92499"
+   },
+   "properties": [
+    {
+     "name": "portwright:upstream-commit",
+     "value": "094e8139cf5a5e37b363ac984f628359558415e6"
+    },
+    {
+     "name": "portwright:engine-status",
+     "value": "ported"
+    },
+    {
+     "name": "portwright:validation-levels",
+     "value": "L1+L2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-98176",
+   "analysis": {
+    "state": "not_affected",
+    "detail": "The affected file is not compiled under the pinned defconfig (L2 build evidence only; not human-confirmed, other configurations may build it).",
+    "justification": "code_not_reachable"
+   },
+   "affects": [
+    {
+     "ref": "pkg:generic/cust-rpi612@2569533d6c33"
+    }
+   ],
+   "source": {
+    "name": "NVD",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-98176"
+   },
+   "properties": [
+    {
+     "name": "portwright:upstream-commit",
+     "value": "1ab281c7ce2dc5195d337f2c16e22eba356b47f9"
+    },
+    {
+     "name": "portwright:engine-status",
+     "value": "not_affected"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-98177",
+   "analysis": {
+    "state": "not_affected",
+    "detail": "The affected file is not compiled under the pinned defconfig (L2 build evidence only; not human-confirmed, other configurations may build it).",
+    "justification": "code_not_reachable"
+   },
+   "affects": [
+    {
+     "ref": "pkg:generic/cust-rpi612@2569533d6c33"
+    }
+   ],
+   "source": {
+    "name": "NVD",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-98177"
+   },
+   "properties": [
+    {
+     "name": "portwright:upstream-commit",
+     "value": "85f2d80a260f2ee90647da094b80a2d5ce719750"
+    },
+    {
+     "name": "portwright:engine-status",
+     "value": "not_affected"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-98180",
+   "analysis": {
+    "state": "not_affected",
+    "detail": "The affected file is not compiled under the pinned defconfig (L2 build evidence only; not human-confirmed, other configurations may build it).",
+    "justification": "code_not_reachable"
+   },
+   "affects": [
+    {
+     "ref": "pkg:generic/cust-rpi612@2569533d6c33"
+    }
+   ],
+   "source": {
+    "name": "NVD",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-98180"
+   },
+   "properties": [
+    {
+     "name": "portwright:upstream-commit",
+     "value": "0ba7c696eea3af41ac4712197566a7b94eedc637"
+    },
+    {
+     "name": "portwright:engine-status",
+     "value": "not_affected"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-98228",
+   "analysis": {
+    "state": "in_triage",
+    "detail": "Not verified (unverified) for upstream fix 8a9a8dfab8f6: see the engine report."
+   },
+   "affects": [
+    {
+     "ref": "pkg:generic/cust-rpi612@2569533d6c33"
+    }
+   ],
+   "source": {
+    "name": "NVD",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-98228"
+   },
+   "properties": [
+    {
+     "name": "portwright:upstream-commit",
+     "value": "8a9a8dfab8f6fb3b85859fb021e4275fadd59ad1"
+    },
+    {
+     "name": "portwright:engine-status",
+     "value": "unverified"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-98408",
+   "analysis": {
+    "state": "not_affected",
+    "detail": "The affected file is not compiled under the pinned defconfig (L2 build evidence only; not human-confirmed, other configurations may build it).",
+    "justification": "code_not_reachable"
+   },
+   "affects": [
+    {
+     "ref": "pkg:generic/cust-rpi612@2569533d6c33"
+    }
+   ],
+   "source": {
+    "name": "NVD",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-98408"
+   },
+   "properties": [
+    {
+     "name": "portwright:upstream-commit",
+     "value": "96ad5311ff75d374430ec82a1843bcb193145c93"
+    },
+    {
+     "name": "portwright:engine-status",
+     "value": "not_affected"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-98439",
+   "analysis": {
+    "state": "resolved",
+    "detail": "Fixed by a backport of upstream commit 2a6ad0d06934628f10fb53513921efbb42e44745 (smb/server: cancel async requests when closing connection) to cust-rpi612; validation: L1+L2 (L1 patch applies, L2 object build); no boot test or runtime test.",
+    "response": [
+     "update"
+    ]
+   },
+   "affects": [
+    {
+     "ref": "pkg:generic/cust-rpi612@2569533d6c33"
+    }
+   ],
+   "source": {
+    "name": "NVD",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-98439"
+   },
+   "properties": [
+    {
+     "name": "portwright:upstream-commit",
+     "value": "2a6ad0d06934628f10fb53513921efbb42e44745"
+    },
+    {
+     "name": "portwright:engine-status",
+     "value": "ported"
+    },
+    {
+     "name": "portwright:validation-levels",
+     "value": "L1+L2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-98449",
+   "analysis": {
+    "state": "resolved",
+    "detail": "Fixed by a backport of upstream commit 36a2ba21d38a86bae84441e4c8d5b10653ef341a (smb: client: delete compound mids on send failure before unlock) to cust-rpi612; validation: L1+L2 (L1 patch applies, L2 object build); no boot test or runtime test.",
+    "response": [
+     "update"
+    ]
+   },
+   "affects": [
+    {
+     "ref": "pkg:generic/cust-rpi612@2569533d6c33"
+    }
+   ],
+   "source": {
+    "name": "NVD",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-98449"
+   },
+   "properties": [
+    {
+     "name": "portwright:upstream-commit",
+     "value": "36a2ba21d38a86bae84441e4c8d5b10653ef341a"
+    },
+    {
+     "name": "portwright:engine-status",
+     "value": "ported"
+    },
+    {
+     "name": "portwright:validation-levels",
+     "value": "L1+L2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-98466",
+   "analysis": {
+    "state": "not_affected",
+    "detail": "The affected file is not compiled under the pinned defconfig (L2 build evidence only; not human-confirmed, other configurations may build it).",
+    "justification": "code_not_reachable"
+   },
+   "affects": [
+    {
+     "ref": "pkg:generic/cust-rpi612@2569533d6c33"
+    }
+   ],
+   "source": {
+    "name": "NVD",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-98466"
+   },
+   "properties": [
+    {
+     "name": "portwright:upstream-commit",
+     "value": "6c7b5eb6f7f424f5b82d0f9469a5f5adcdf4d973"
+    },
+    {
+     "name": "portwright:engine-status",
+     "value": "not_affected"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-98674",
+   "analysis": {
+    "state": "not_affected",
+    "detail": "The affected file is not compiled under the pinned defconfig (L2 build evidence only; not human-confirmed, other configurations may build it).",
+    "justification": "code_not_reachable"
+   },
+   "affects": [
+    {
+     "ref": "pkg:generic/cust-rpi612@2569533d6c33"
+    }
+   ],
+   "source": {
+    "name": "NVD",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-98674"
+   },
+   "properties": [
+    {
+     "name": "portwright:upstream-commit",
+     "value": "e5e28b0cd56249d1a45155ee6b656c1bbd8a2b3e"
+    },
+    {
+     "name": "portwright:engine-status",
+     "value": "not_affected"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-98682",
+   "analysis": {
+    "state": "resolved",
+    "detail": "Fixed by a backport of upstream commit 6e7a06704457594f06e4ea58a17a5d162ccc735c (smb: client: drain and invalidate before server-side copy/clone) to cust-rpi612; validation: L1+L2 (L1 patch applies, L2 object build); no boot test or runtime test.",
+    "response": [
+     "update"
+    ]
+   },
+   "affects": [
+    {
+     "ref": "pkg:generic/cust-rpi612@2569533d6c33"
+    }
+   ],
+   "source": {
+    "name": "NVD",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-98682"
+   },
+   "properties": [
+    {
+     "name": "portwright:upstream-commit",
+     "value": "6e7a06704457594f06e4ea58a17a5d162ccc735c"
+    },
+    {
+     "name": "portwright:engine-status",
+     "value": "ported"
+    },
+    {
+     "name": "portwright:validation-levels",
+     "value": "L1+L2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-98683",
+   "analysis": {
+    "state": "resolved",
+    "detail": "Fixed by a backport of upstream commit 1506390a788c45af11008adc91a38dfb5beaf03c (smb: client: flush dirty data before zeroing a range) to cust-rpi612; validation: L1+L2 (L1 patch applies, L2 object build); no boot test or runtime test.",
+    "response": [
+     "update"
+    ]
+   },
+   "affects": [
+    {
+     "ref": "pkg:generic/cust-rpi612@2569533d6c33"
+    }
+   ],
+   "source": {
+    "name": "NVD",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-98683"
+   },
+   "properties": [
+    {
+     "name": "portwright:upstream-commit",
+     "value": "1506390a788c45af11008adc91a38dfb5beaf03c"
+    },
+    {
+     "name": "portwright:engine-status",
+     "value": "ported"
+    },
+    {
+     "name": "portwright:validation-levels",
+     "value": "L1+L2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-98684",
+   "analysis": {
+    "state": "resolved",
+    "detail": "Fixed by a backport of upstream commit 6787575545cd8af1da3778d7c1ae43a4398a6b26 (smb: client: flush and commit data before querying allocated ranges) to cust-rpi612; validation: L1+L2 (L1 patch applies, L2 object build); no boot test or runtime test.",
+    "response": [
+     "update"
+    ]
+   },
+   "affects": [
+    {
+     "ref": "pkg:generic/cust-rpi612@2569533d6c33"
+    }
+   ],
+   "source": {
+    "name": "NVD",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-98684"
+   },
+   "properties": [
+    {
+     "name": "portwright:upstream-commit",
+     "value": "6787575545cd8af1da3778d7c1ae43a4398a6b26"
+    },
+    {
+     "name": "portwright:engine-status",
+     "value": "ported"
+    },
+    {
+     "name": "portwright:validation-levels",
+     "value": "L1+L2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-98685",
+   "analysis": {
+    "state": "resolved",
+    "detail": "Fixed by a backport of upstream commit eba974d6c850e77db87f6f9ae343164227dffefc (smb: client: discard post-EOF pagecache when extending a file via clone range) to cust-rpi612; validation: L1+L2 (L1 patch applies, L2 object build); no boot test or runtime test. Apply after the patches for CVE-2026-98682: it was ported on top of them.",
+    "response": [
+     "update"
+    ]
+   },
+   "affects": [
+    {
+     "ref": "pkg:generic/cust-rpi612@2569533d6c33"
+    }
+   ],
+   "source": {
+    "name": "NVD",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-98685"
+   },
+   "properties": [
+    {
+     "name": "portwright:upstream-commit",
+     "value": "eba974d6c850e77db87f6f9ae343164227dffefc"
+    },
+    {
+     "name": "portwright:engine-status",
+     "value": "ported"
+    },
+    {
+     "name": "portwright:validation-levels",
+     "value": "L1+L2"
+    },
+    {
+     "name": "portwright:requires",
+     "value": "CVE-2026-98682"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-98714",
+   "analysis": {
+    "state": "not_affected",
+    "detail": "The affected file is not compiled under the pinned defconfig (L2 build evidence only; not human-confirmed, other configurations may build it).",
+    "justification": "code_not_reachable"
+   },
+   "affects": [
+    {
+     "ref": "pkg:generic/cust-rpi612@2569533d6c33"
+    }
+   ],
+   "source": {
+    "name": "NVD",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-98714"
+   },
+   "properties": [
+    {
+     "name": "portwright:upstream-commit",
+     "value": "2e9b8c79ae6c1dcf650ea288cf8fc69ee5241dd9"
+    },
+    {
+     "name": "portwright:engine-status",
+     "value": "not_affected"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-98715",
+   "analysis": {
+    "state": "not_affected",
+    "detail": "The affected file is not compiled under the pinned defconfig (L2 build evidence only; not human-confirmed, other configurations may build it).",
+    "justification": "code_not_reachable"
+   },
+   "affects": [
+    {
+     "ref": "pkg:generic/cust-rpi612@2569533d6c33"
+    }
+   ],
+   "source": {
+    "name": "NVD",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-98715"
+   },
+   "properties": [
+    {
+     "name": "portwright:upstream-commit",
+     "value": "bfe48e689ba011d3d6cf8adcca03072aa0430133"
+    },
+    {
+     "name": "portwright:engine-status",
+     "value": "not_affected"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-98786",
+   "analysis": {
+    "state": "not_affected",
+    "detail": "The affected file is not compiled under the pinned defconfig (L2 build evidence only; not human-confirmed, other configurations may build it).",
+    "justification": "code_not_reachable"
+   },
+   "affects": [
+    {
+     "ref": "pkg:generic/cust-rpi612@2569533d6c33"
+    }
+   ],
+   "source": {
+    "name": "NVD",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-98786"
+   },
+   "properties": [
+    {
+     "name": "portwright:upstream-commit",
+     "value": "0189f725242087679bc9f1bbf77ad086f56a72c8"
+    },
+    {
+     "name": "portwright:engine-status",
+     "value": "not_affected"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-98853",
+   "analysis": {
+    "state": "resolved",
+    "detail": "Fixed by a backport of upstream commit cadffc83ee1a560d5cd18e6d607c1d76f6fd4bd4 (net: gso: limit recursive IP-in-IP segmentation) to cust-rpi612; validation: L1+L2 (L1 patch applies, L2 object build); no boot test or runtime test.",
+    "response": [
+     "update"
+    ]
+   },
+   "affects": [
+    {
+     "ref": "pkg:generic/cust-rpi612@2569533d6c33"
+    }
+   ],
+   "source": {
+    "name": "NVD",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-98853"
+   },
+   "properties": [
+    {
+     "name": "portwright:upstream-commit",
+     "value": "cadffc83ee1a560d5cd18e6d607c1d76f6fd4bd4"
+    },
+    {
+     "name": "portwright:engine-status",
+     "value": "ported"
+    },
+    {
+     "name": "portwright:validation-levels",
+     "value": "L1+L2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-98863",
+   "analysis": {
+    "state": "not_affected",
+    "detail": "The affected file is not compiled under the pinned defconfig (L2 build evidence only; not human-confirmed, other configurations may build it).",
+    "justification": "code_not_reachable"
+   },
+   "affects": [
+    {
+     "ref": "pkg:generic/cust-rpi612@2569533d6c33"
+    }
+   ],
+   "source": {
+    "name": "NVD",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-98863"
+   },
+   "properties": [
+    {
+     "name": "portwright:upstream-commit",
+     "value": "1e231eedb0c5aafdc8d96a816ec75554aa69004d"
+    },
+    {
+     "name": "portwright:engine-status",
+     "value": "not_affected"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-98920",
+   "analysis": {
+    "state": "resolved",
+    "detail": "Fixed by a backport of upstream commit 6ba3d758cd40888908f96d68d69322dad65a871e (netfs: Fix missing alloc tagging of direct mempool allocations) to cust-rpi612; validation: L1+L2 (L1 patch applies, L2 object build); no boot test or runtime test.",
+    "response": [
+     "update"
+    ]
+   },
+   "affects": [
+    {
+     "ref": "pkg:generic/cust-rpi612@2569533d6c33"
+    }
+   ],
+   "source": {
+    "name": "NVD",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-98920"
+   },
+   "properties": [
+    {
+     "name": "portwright:upstream-commit",
+     "value": "6ba3d758cd40888908f96d68d69322dad65a871e"
+    },
+    {
+     "name": "portwright:engine-status",
+     "value": "ported"
+    },
+    {
+     "name": "portwright:validation-levels",
+     "value": "L1+L2"
+    }
+   ]
+  },
+  {
+   "id": "CVE-2026-98978",
+   "analysis": {
+    "state": "resolved",
+    "detail": "Fixed by a backport of upstream commit 6c8013ea84fcc51cf26aa870b61b5388c7196ed5 (namespace: never expire a locked mount) to cust-rpi612; validation: L1+L2 (L1 patch applies, L2 object build); no boot test or runtime test.",
+    "response": [
+     "update"
+    ]
+   },
+   "affects": [
+    {
+     "ref": "pkg:generic/cust-rpi612@2569533d6c33"
+    }
+   ],
+   "source": {
+    "name": "NVD",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-98978"
+   },
+   "properties": [
+    {
+     "name": "portwright:upstream-commit",
+     "value": "6c8013ea84fcc51cf26aa870b61b5388c7196ed5"
+    },
+    {
+     "name": "portwright:engine-status",
+     "value": "ported"
+    },
+    {
+     "name": "portwright:validation-levels",
+     "value": "L1+L2"
+    }
+   ]
+  }
+ ]
+}
