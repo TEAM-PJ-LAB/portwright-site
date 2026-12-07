@@ -1,0 +1,441 @@
+{
+ "@context": "https://openvex.dev/ns/v0.2.0",
+ "@id": "https://portwright.invalid/vex/343c72bf-0a6b-579b-9d32-70f24cfca8d2",
+ "author": "Portwright Engine 0.37.0",
+ "role": "Automated tool",
+ "timestamp": "2026-11-21T15:35:40Z",
+ "version": 1,
+ "tooling": "Portwright Engine 0.37.0",
+ "statements": [
+  {
+   "vulnerability": {
+    "name": "CVE-2026-100080"
+   },
+   "products": [
+    {
+     "@id": "pkg:generic/cust-rpi612@2569533d6c33",
+     "identifiers": {
+      "purl": "pkg:generic/cust-rpi612@2569533d6c33"
+     }
+    }
+   ],
+   "status": "not_affected",
+   "status_notes": "The affected file is not compiled under the pinned defconfig (L2 build evidence only; not human-confirmed, other configurations may build it).",
+   "timestamp": "2026-11-21T15:35:40Z",
+   "justification": "vulnerable_code_not_in_execute_path"
+  },
+  {
+   "vulnerability": {
+    "name": "CVE-2026-100081"
+   },
+   "products": [
+    {
+     "@id": "pkg:generic/cust-rpi612@2569533d6c33",
+     "identifiers": {
+      "purl": "pkg:generic/cust-rpi612@2569533d6c33"
+     }
+    }
+   ],
+   "status": "not_affected",
+   "status_notes": "The affected file is not compiled under the pinned defconfig (L2 build evidence only; not human-confirmed, other configurations may build it).",
+   "timestamp": "2026-11-21T15:35:40Z",
+   "justification": "vulnerable_code_not_in_execute_path"
+  },
+  {
+   "vulnerability": {
+    "name": "CVE-2026-100082"
+   },
+   "products": [
+    {
+     "@id": "pkg:generic/cust-rpi612@2569533d6c33",
+     "identifiers": {
+      "purl": "pkg:generic/cust-rpi612@2569533d6c33"
+     }
+    }
+   ],
+   "status": "not_affected",
+   "status_notes": "The affected file is not compiled under the pinned defconfig (L2 build evidence only; not human-confirmed, other configurations may build it).",
+   "timestamp": "2026-11-21T15:35:40Z",
+   "justification": "vulnerable_code_not_in_execute_path"
+  },
+  {
+   "vulnerability": {
+    "name": "CVE-2026-89556"
+   },
+   "products": [
+    {
+     "@id": "pkg:generic/cust-rpi612@2569533d6c33",
+     "identifiers": {
+      "purl": "pkg:generic/cust-rpi612@2569533d6c33"
+     }
+    }
+   ],
+   "status": "under_investigation",
+   "status_notes": "Not verified (incomplete) for upstream fix db07e9b0320e: 2 hunk(s) not ported: kernel/module/main.c#1, kernel/module/main.c#3.",
+   "timestamp": "2026-11-21T15:35:40Z"
+  },
+  {
+   "vulnerability": {
+    "name": "CVE-2026-89866"
+   },
+   "products": [
+    {
+     "@id": "pkg:generic/cust-rpi612@2569533d6c33",
+     "identifiers": {
+      "purl": "pkg:generic/cust-rpi612@2569533d6c33"
+     }
+    }
+   ],
+   "status": "not_affected",
+   "status_notes": "The affected file is not compiled under the pinned defconfig (L2 build evidence only; not human-confirmed, other configurations may build it).",
+   "timestamp": "2026-11-21T15:35:40Z",
+   "justification": "vulnerable_code_not_in_execute_path"
+  },
+  {
+   "vulnerability": {
+    "name": "CVE-2026-92499"
+   },
+   "products": [
+    {
+     "@id": "pkg:generic/cust-rpi612@2569533d6c33",
+     "identifiers": {
+      "purl": "pkg:generic/cust-rpi612@2569533d6c33"
+     }
+    }
+   ],
+   "status": "fixed",
+   "status_notes": "Fixed by a backport of upstream commit 094e8139cf5a5e37b363ac984f628359558415e6 (ext4: validate readdir offset before accessing dirent) to cust-rpi612; validation: L1+L2 (L1 patch applies, L2 object build); no boot test or runtime test.",
+   "timestamp": "2026-11-21T15:35:40Z"
+  },
+  {
+   "vulnerability": {
+    "name": "CVE-2026-98176"
+   },
+   "products": [
+    {
+     "@id": "pkg:generic/cust-rpi612@2569533d6c33",
+     "identifiers": {
+      "purl": "pkg:generic/cust-rpi612@2569533d6c33"
+     }
+    }
+   ],
+   "status": "not_affected",
+   "status_notes": "The affected file is not compiled under the pinned defconfig (L2 build evidence only; not human-confirmed, other configurations may build it).",
+   "timestamp": "2026-11-21T15:35:40Z",
+   "justification": "vulnerable_code_not_in_execute_path"
+  },
+  {
+   "vulnerability": {
+    "name": "CVE-2026-98177"
+   },
+   "products": [
+    {
+     "@id": "pkg:generic/cust-rpi612@2569533d6c33",
+     "identifiers": {
+      "purl": "pkg:generic/cust-rpi612@2569533d6c33"
+     }
+    }
+   ],
+   "status": "not_affected",
+   "status_notes": "The affected file is not compiled under the pinned defconfig (L2 build evidence only; not human-confirmed, other configurations may build it).",
+   "timestamp": "2026-11-21T15:35:40Z",
+   "justification": "vulnerable_code_not_in_execute_path"
+  },
+  {
+   "vulnerability": {
+    "name": "CVE-2026-98180"
+   },
+   "products": [
+    {
+     "@id": "pkg:generic/cust-rpi612@2569533d6c33",
+     "identifiers": {
+      "purl": "pkg:generic/cust-rpi612@2569533d6c33"
+     }
+    }
+   ],
+   "status": "not_affected",
+   "status_notes": "The affected file is not compiled under the pinned defconfig (L2 build evidence only; not human-confirmed, other configurations may build it).",
+   "timestamp": "2026-11-21T15:35:40Z",
+   "justification": "vulnerable_code_not_in_execute_path"
+  },
+  {
+   "vulnerability": {
+    "name": "CVE-2026-98228"
+   },
+   "products": [
+    {
+     "@id": "pkg:generic/cust-rpi612@2569533d6c33",
+     "identifiers": {
+      "purl": "pkg:generic/cust-rpi612@2569533d6c33"
+     }
+    }
+   ],
+   "status": "under_investigation",
+   "status_notes": "Not verified (unverified) for upstream fix 8a9a8dfab8f6: see the engine report.",
+   "timestamp": "2026-11-21T15:35:40Z"
+  },
+  {
+   "vulnerability": {
+    "name": "CVE-2026-98408"
+   },
+   "products": [
+    {
+     "@id": "pkg:generic/cust-rpi612@2569533d6c33",
+     "identifiers": {
+      "purl": "pkg:generic/cust-rpi612@2569533d6c33"
+     }
+    }
+   ],
+   "status": "not_affected",
+   "status_notes": "The affected file is not compiled under the pinned defconfig (L2 build evidence only; not human-confirmed, other configurations may build it).",
+   "timestamp": "2026-11-21T15:35:40Z",
+   "justification": "vulnerable_code_not_in_execute_path"
+  },
+  {
+   "vulnerability": {
+    "name": "CVE-2026-98439"
+   },
+   "products": [
+    {
+     "@id": "pkg:generic/cust-rpi612@2569533d6c33",
+     "identifiers": {
+      "purl": "pkg:generic/cust-rpi612@2569533d6c33"
+     }
+    }
+   ],
+   "status": "fixed",
+   "status_notes": "Fixed by a backport of upstream commit 2a6ad0d06934628f10fb53513921efbb42e44745 (smb/server: cancel async requests when closing connection) to cust-rpi612; validation: L1+L2 (L1 patch applies, L2 object build); no boot test or runtime test.",
+   "timestamp": "2026-11-21T15:35:40Z"
+  },
+  {
+   "vulnerability": {
+    "name": "CVE-2026-98449"
+   },
+   "products": [
+    {
+     "@id": "pkg:generic/cust-rpi612@2569533d6c33",
+     "identifiers": {
+      "purl": "pkg:generic/cust-rpi612@2569533d6c33"
+     }
+    }
+   ],
+   "status": "fixed",
+   "status_notes": "Fixed by a backport of upstream commit 36a2ba21d38a86bae84441e4c8d5b10653ef341a (smb: client: delete compound mids on send failure before unlock) to cust-rpi612; validation: L1+L2 (L1 patch applies, L2 object build); no boot test or runtime test.",
+   "timestamp": "2026-11-21T15:35:40Z"
+  },
+  {
+   "vulnerability": {
+    "name": "CVE-2026-98466"
+   },
+   "products": [
+    {
+     "@id": "pkg:generic/cust-rpi612@2569533d6c33",
+     "identifiers": {
+      "purl": "pkg:generic/cust-rpi612@2569533d6c33"
+     }
+    }
+   ],
+   "status": "not_affected",
+   "status_notes": "The affected file is not compiled under the pinned defconfig (L2 build evidence only; not human-confirmed, other configurations may build it).",
+   "timestamp": "2026-11-21T15:35:40Z",
+   "justification": "vulnerable_code_not_in_execute_path"
+  },
+  {
+   "vulnerability": {
+    "name": "CVE-2026-98674"
+   },
+   "products": [
+    {
+     "@id": "pkg:generic/cust-rpi612@2569533d6c33",
+     "identifiers": {
+      "purl": "pkg:generic/cust-rpi612@2569533d6c33"
+     }
+    }
+   ],
+   "status": "not_affected",
+   "status_notes": "The affected file is not compiled under the pinned defconfig (L2 build evidence only; not human-confirmed, other configurations may build it).",
+   "timestamp": "2026-11-21T15:35:40Z",
+   "justification": "vulnerable_code_not_in_execute_path"
+  },
+  {
+   "vulnerability": {
+    "name": "CVE-2026-98682"
+   },
+   "products": [
+    {
+     "@id": "pkg:generic/cust-rpi612@2569533d6c33",
+     "identifiers": {
+      "purl": "pkg:generic/cust-rpi612@2569533d6c33"
+     }
+    }
+   ],
+   "status": "fixed",
+   "status_notes": "Fixed by a backport of upstream commit 6e7a06704457594f06e4ea58a17a5d162ccc735c (smb: client: drain and invalidate before server-side copy/clone) to cust-rpi612; validation: L1+L2 (L1 patch applies, L2 object build); no boot test or runtime test.",
+   "timestamp": "2026-11-21T15:35:40Z"
+  },
+  {
+   "vulnerability": {
+    "name": "CVE-2026-98683"
+   },
+   "products": [
+    {
+     "@id": "pkg:generic/cust-rpi612@2569533d6c33",
+     "identifiers": {
+      "purl": "pkg:generic/cust-rpi612@2569533d6c33"
+     }
+    }
+   ],
+   "status": "fixed",
+   "status_notes": "Fixed by a backport of upstream commit 1506390a788c45af11008adc91a38dfb5beaf03c (smb: client: flush dirty data before zeroing a range) to cust-rpi612; validation: L1+L2 (L1 patch applies, L2 object build); no boot test or runtime test.",
+   "timestamp": "2026-11-21T15:35:40Z"
+  },
+  {
+   "vulnerability": {
+    "name": "CVE-2026-98684"
+   },
+   "products": [
+    {
+     "@id": "pkg:generic/cust-rpi612@2569533d6c33",
+     "identifiers": {
+      "purl": "pkg:generic/cust-rpi612@2569533d6c33"
+     }
+    }
+   ],
+   "status": "fixed",
+   "status_notes": "Fixed by a backport of upstream commit 6787575545cd8af1da3778d7c1ae43a4398a6b26 (smb: client: flush and commit data before querying allocated ranges) to cust-rpi612; validation: L1+L2 (L1 patch applies, L2 object build); no boot test or runtime test.",
+   "timestamp": "2026-11-21T15:35:40Z"
+  },
+  {
+   "vulnerability": {
+    "name": "CVE-2026-98685"
+   },
+   "products": [
+    {
+     "@id": "pkg:generic/cust-rpi612@2569533d6c33",
+     "identifiers": {
+      "purl": "pkg:generic/cust-rpi612@2569533d6c33"
+     }
+    }
+   ],
+   "status": "fixed",
+   "status_notes": "Fixed by a backport of upstream commit eba974d6c850e77db87f6f9ae343164227dffefc (smb: client: discard post-EOF pagecache when extending a file via clone range) to cust-rpi612; validation: L1+L2 (L1 patch applies, L2 object build); no boot test or runtime test. Apply after the patches for CVE-2026-98682: it was ported on top of them.",
+   "timestamp": "2026-11-21T15:35:40Z"
+  },
+  {
+   "vulnerability": {
+    "name": "CVE-2026-98714"
+   },
+   "products": [
+    {
+     "@id": "pkg:generic/cust-rpi612@2569533d6c33",
+     "identifiers": {
+      "purl": "pkg:generic/cust-rpi612@2569533d6c33"
+     }
+    }
+   ],
+   "status": "not_affected",
+   "status_notes": "The affected file is not compiled under the pinned defconfig (L2 build evidence only; not human-confirmed, other configurations may build it).",
+   "timestamp": "2026-11-21T15:35:40Z",
+   "justification": "vulnerable_code_not_in_execute_path"
+  },
+  {
+   "vulnerability": {
+    "name": "CVE-2026-98715"
+   },
+   "products": [
+    {
+     "@id": "pkg:generic/cust-rpi612@2569533d6c33",
+     "identifiers": {
+      "purl": "pkg:generic/cust-rpi612@2569533d6c33"
+     }
+    }
+   ],
+   "status": "not_affected",
+   "status_notes": "The affected file is not compiled under the pinned defconfig (L2 build evidence only; not human-confirmed, other configurations may build it).",
+   "timestamp": "2026-11-21T15:35:40Z",
+   "justification": "vulnerable_code_not_in_execute_path"
+  },
+  {
+   "vulnerability": {
+    "name": "CVE-2026-98786"
+   },
+   "products": [
+    {
+     "@id": "pkg:generic/cust-rpi612@2569533d6c33",
+     "identifiers": {
+      "purl": "pkg:generic/cust-rpi612@2569533d6c33"
+     }
+    }
+   ],
+   "status": "not_affected",
+   "status_notes": "The affected file is not compiled under the pinned defconfig (L2 build evidence only; not human-confirmed, other configurations may build it).",
+   "timestamp": "2026-11-21T15:35:40Z",
+   "justification": "vulnerable_code_not_in_execute_path"
+  },
+  {
+   "vulnerability": {
+    "name": "CVE-2026-98853"
+   },
+   "products": [
+    {
+     "@id": "pkg:generic/cust-rpi612@2569533d6c33",
+     "identifiers": {
+      "purl": "pkg:generic/cust-rpi612@2569533d6c33"
+     }
+    }
+   ],
+   "status": "fixed",
+   "status_notes": "Fixed by a backport of upstream commit cadffc83ee1a560d5cd18e6d607c1d76f6fd4bd4 (net: gso: limit recursive IP-in-IP segmentation) to cust-rpi612; validation: L1+L2 (L1 patch applies, L2 object build); no boot test or runtime test.",
+   "timestamp": "2026-11-21T15:35:40Z"
+  },
+  {
+   "vulnerability": {
+    "name": "CVE-2026-98863"
+   },
+   "products": [
+    {
+     "@id": "pkg:generic/cust-rpi612@2569533d6c33",
+     "identifiers": {
+      "purl": "pkg:generic/cust-rpi612@2569533d6c33"
+     }
+    }
+   ],
+   "status": "not_affected",
+   "status_notes": "The affected file is not compiled under the pinned defconfig (L2 build evidence only; not human-confirmed, other configurations may build it).",
+   "timestamp": "2026-11-21T15:35:40Z",
+   "justification": "vulnerable_code_not_in_execute_path"
+  },
+  {
+   "vulnerability": {
+    "name": "CVE-2026-98920"
+   },
+   "products": [
+    {
+     "@id": "pkg:generic/cust-rpi612@2569533d6c33",
+     "identifiers": {
+      "purl": "pkg:generic/cust-rpi612@2569533d6c33"
+     }
+    }
+   ],
+   "status": "fixed",
+   "status_notes": "Fixed by a backport of upstream commit 6ba3d758cd40888908f96d68d69322dad65a871e (netfs: Fix missing alloc tagging of direct mempool allocations) to cust-rpi612; validation: L1+L2 (L1 patch applies, L2 object build); no boot test or runtime test.",
+   "timestamp": "2026-11-21T15:35:40Z"
+  },
+  {
+   "vulnerability": {
+    "name": "CVE-2026-98978"
+   },
+   "products": [
+    {
+     "@id": "pkg:generic/cust-rpi612@2569533d6c33",
+     "identifiers": {
+      "purl": "pkg:generic/cust-rpi612@2569533d6c33"
+     }
+    }
+   ],
+   "status": "fixed",
+   "status_notes": "Fixed by a backport of upstream commit 6c8013ea84fcc51cf26aa870b61b5388c7196ed5 (namespace: never expire a locked mount) to cust-rpi612; validation: L1+L2 (L1 patch applies, L2 object build); no boot test or runtime test.",
+   "timestamp": "2026-11-21T15:35:40Z"
+  }
+ ]
+}
