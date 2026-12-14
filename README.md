@@ -20,4 +20,4 @@ The product site. Static, no build step.
 - `og.png`: the image shown when the site is shared
 - Deploy: GitHub Pages, branch `main`, folder `/`
 
-The "Measured" block reads `https://team-pj-lab.github.io/live/data/portwright.json` when the page loads, so its numbers are never typed in here. Everything else on the page comes from the files in `sample/rpi-6.12/` or from the Portwright repository's results; change the page when those change.
+The "Results" section (both tables) and the one-line result under the hero buttons read `https://team-pj-lab.github.io/live/data/portwright.json` when the page loads, so their numbers are never typed in here. Everything else on the page comes from the files in `sample/rpi-6.12/` or from the Portwright repository's results (the QEMU boot check is in `bench/results/board/rpi-6.12/`); change the page when those change.
