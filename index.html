@@ -124,8 +124,8 @@
 <section id="progress">
   <div class="wrap">
     <div class="head">
-      <h2 data-i18n="pgH">Every step since day one, by date.</h2>
-      <p class="lede" data-i18n="pgP">We started on 8 November 2026. The log shows each test, what it was compared with and how it ended, including the ones we lost.</p>
+      <h2 data-i18n="pgH">Our tests since day one, by date.</h2>
+      <p class="lede" data-i18n="pgP">We started on 8 November 2026. The log shows what we tested, what it was compared with and how it ended, including the tests we lost. Internal tuning runs are not listed.</p>
     </div>
     <ol class="tl" id="tl"></ol>
     <p style="margin-top:1.6rem"><a class="btn" href="progress.html" data-i18n="pgL">See the full test log</a></p>
@@ -266,7 +266,7 @@ Applied patch drivers/net/ring.c cleanly.</pre>
   <div class="wrap">
     <div class="head">
       <h2 data-i18n="pH">What leaves your machine.</h2>
-      <p class="lede" data-i18n="pP">Portwright is a command-line tool that runs on your Linux host, not a hosted service. The model is the only part that talks to the outside.</p>
+      <p class="lede" data-i18n="pP">Portwright is a command-line tool that runs on your Linux host, not a hosted service. During a scan, the model is the only part that talks to the outside. Vulnerability feeds and alerts connect only when you turn them on.</p>
     </div>
     <div class="tiles">
       <div class="tile warn"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 12h12M12 6l6 6-6 6"/><path d="M20 4v16"/></svg></span><h3 data-i18n="p1t">With the model on</h3><p data-i18n="p1d">For each fix that patch tools can't place, the vendor files the fix touches and the fix itself go to the model endpoint you choose. The rest of your tree is not sent.</p></div>
@@ -374,7 +374,7 @@ Applied patch drivers/net/ring.c cleanly.</pre>
           <a id="mail" href="mailto:pj.southkorea@gmail.com?subject=Portwright%20free%20assessment&amp;body=SoC%20and%20board%3A%20%0ABSP%20branch%20or%20tag%20(or%20kernel%20version)%3A%20%0Adefconfig%3A%20%0AArchitecture%3A%20%0AIs%20the%20kernel%20tree%20public%3F%20">pj.southkorea@gmail.com</a>
           <button class="btn" type="button" id="copy" data-i18n="copy">Copy</button>
         </div>
-        <p class="small" style="margin-top:.8rem" data-i18n="mailN">The link opens an email with these four fields already in it.</p>
+        <p class="small" style="margin-top:.8rem" data-i18n="mailN">The link opens an email with these fields and one question: is the tree public?</p>
         <p style="margin-top:1.4rem"><a class="btn go" href="mailto:pj.southkorea@gmail.com?subject=Portwright%20free%20assessment&amp;body=SoC%20and%20board%3A%20%0ABSP%20branch%20or%20tag%20(or%20kernel%20version)%3A%20%0Adefconfig%3A%20%0AArchitecture%3A%20%0AIs%20the%20kernel%20tree%20public%3F%20" data-i18n="mailBtn">Write the request</a></p>
       </div>
     </div>
@@ -407,7 +407,7 @@ o6t:'CRA 기록',
 k6p:'취약점 제보 접수 기능이 있습니다.',
 k5p:'들어온 제보를 기록하고 추적합니다. 정책은 제조사가 정합니다.',
 pgL:'전체 실험 기록 보기',
-pgP:'2026년 11월 8일에 시작했습니다. 어떤 시험을 했고, 무엇과 비교했고, 어떻게 끝났는지 진 시험까지 모두 적습니다.',
+pgP:'2026년 11월 8일에 시작했습니다. 어떤 시험을 했고, 무엇과 비교했고, 어떻게 끝났는지 진 시험까지 적습니다. 엔진을 조정하려고 돌린 내부 실험은 싣지 않았습니다.',
 pgH:'첫날부터 지금까지, 날짜별 기록.',
 n6:'공개 시험 데이터',
 n5:'시험과 판정기는 저희가 만들었고 외부 검토는 아직 받지 않았습니다. 실제 보드 시험도 아직 하지 않았습니다.',
@@ -480,7 +480,7 @@ lim1:'부팅만으로는 수정된 코드 경로가 실행되지 않습니다. �
 lim2:'부팅 검사는 QEMU에서 합니다. 실제 보드에서는 아직 검증하지 않았습니다.',
 lim3:'검증된 패치를 독립된 커널 엔지니어가 검토한 적은 아직 없습니다. 블라인드 검토가 다음 단계입니다.',
 pH:'귀사의 장비 밖으로 나가는 것.',
-pP:'Portwright는 귀사의 리눅스 호스트에서 돌아가는 명령줄 도구이며 호스팅 서비스가 아닙니다. 밖과 통신하는 부분은 모델뿐입니다.',
+pP:'Portwright는 귀사의 리눅스 호스트에서 돌아가는 명령줄 도구이며 호스팅 서비스가 아닙니다. 스캔 중에 밖과 통신하는 부분은 모델뿐입니다. 취약점 정보 수신과 알림은 귀사가 켤 때만 외부에 접속합니다.',
 p1t:'모델을 켜면',p1d:'패치 도구로 옮기지 못한 수정마다, 그 수정이 건드리는 벤더 파일과 수정 내용이 귀사가 지정한 모델 주소로만 전송됩니다. 트리의 나머지는 보내지 않습니다.',
 p2d:'아무것도 밖으로 나가지 않습니다. 공개 평가 600건에서 이 모드만으로 수정의 40.3%를 정상적으로 옮겼습니다.',
 p3t:'아직 지원하지 않음',p3d:'직접 운영하는 로컬 모델. 2027년 하반기 계획입니다.',
@@ -512,7 +512,7 @@ fine:'2026년 12월 24일 기준입니다. Portwright는 직접 설치해 쓰는
 ctH:'무료 진단으로 시작합니다.',
 ctP:'BSP 트리 하나를 주시면 빠진 보안 수정과 영향 여부를 보고서로 드리고, 적용 가능한 패치 일부를 함께 드립니다. 결과가 맞으면 디자인 파트너로서 무료 시범 적용을 진행하고, 이후에는 제품 릴리스(BSP 버전) 단위 연간 구독으로 계약합니다. 더 자세한 내용이나 최근 시험 데이터가 필요하시면 메일을 주세요. 정리해서 보내 드리겠습니다.',
 askT:'보내실 내용',ask1:'SoC와 보드',ask2:'BSP 브랜치·태그 또는 커널 버전',ask3:'defconfig',ask4:'아키텍처',
-mailT:'보내실 곳',mailN:'링크를 누르면 네 항목이 들어 있는 메일이 열립니다.',copy:'복사',mailBtn:'요청 메일 쓰기',
+mailT:'보내실 곳',mailN:'링크를 누르면 이 항목들과 커널 트리의 공개 여부를 묻는 칸이 들어 있는 메일이 열립니다.',copy:'복사',mailBtn:'요청 메일 쓰기',
 ftBy:'<b>Portwright</b>는 <a href="https://team-pj-lab.github.io">TeamPJ</a>가 만듭니다.'};
 const UI={en:{copied:'Copied',selected:'Selected'},
  ko:{copied:'복사됨',selected:'선택됨'}};

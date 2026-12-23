@@ -6,7 +6,7 @@ Portwright by TeamPJ finds the CVE fixes a SoC vendor's Linux kernel is missing,
 
 - **Site:** https://team-pj-lab.github.io/portwright-site/
 - **Sample output of one real scan:** [`sample/rpi-6.12/`](sample/rpi-6.12/)
-- **Every test by date since 8 November 2026:** https://team-pj-lab.github.io/portwright-site/progress.html
+- **Tests by date since 8 November 2026:** https://team-pj-lab.github.io/portwright-site/progress.html
 - **Public test data:** https://team-pj-lab.github.io/portwright-data
 - **Built by TeamPJ:** https://team-pj-lab.github.io/
 
