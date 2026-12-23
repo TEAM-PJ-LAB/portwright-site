@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Portwright by Team PJ: security backports for vendor BSP kernels</title>
-<meta name="description" content="Portwright by Team PJ finds the CVE fixes a SoC vendor BSP kernel is missing, ports each one to your tree, checks that it applies and builds under your board configuration, and writes the patches, a report and a VEX file.">
+<title>Portwright by TeamPJ: security backports for vendor BSP kernels</title>
+<meta name="description" content="Portwright by TeamPJ finds the CVE fixes a SoC vendor BSP kernel is missing, ports each one to your tree, checks that it applies and builds under your board configuration, and writes the patches, a report and a VEX file.">
 <meta name="theme-color" content="#0A0F15">
-<meta property="og:site_name" content="Portwright by Team PJ">
-<meta property="og:title" content="Portwright by Team PJ: security backports for vendor BSP kernels">
+<meta property="og:site_name" content="Portwright by TeamPJ">
+<meta property="og:title" content="Portwright by TeamPJ: security backports for vendor BSP kernels">
 <meta property="og:description" content="Upstream Linux security fixes, ported to the vendor kernel you ship. Patches, a verdict and a reason for every CVE, and a VEX file.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://team-pj-lab.github.io/portwright-site/">
 <meta property="og:image" content="https://team-pj-lab.github.io/portwright-site/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Portwright by Team PJ: upstream Linux security fixes, ported to the vendor kernel you ship.">
+<meta property="og:image:alt" content="Portwright by TeamPJ: upstream Linux security fixes, ported to the vendor kernel you ship.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="application-name" content="Portwright by Team PJ">
+<meta name="application-name" content="Portwright by TeamPJ">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"WebSite","@id":"https://team-pj-lab.github.io/portwright-site/#website","url":"https://team-pj-lab.github.io/portwright-site/","name":"Portwright by Team PJ","alternateName":"Portwright","inLanguage":["en","ko"],"publisher":{"@id":"https://team-pj-lab.github.io/#organization"}},
-{"@type":"SoftwareApplication","@id":"https://team-pj-lab.github.io/portwright-site/#software","name":"Portwright by Team PJ","alternateName":"Portwright","url":"https://team-pj-lab.github.io/portwright-site/","image":"https://team-pj-lab.github.io/portwright-site/og.png","applicationCategory":"SecurityApplication","operatingSystem":"Linux","description":"Portwright by Team PJ finds the CVE fixes a SoC vendor BSP kernel is missing, ports each one to that kernel, checks that it applies and builds under the board configuration, and writes the patches, a report and a VEX file.","author":{"@type":"Organization","@id":"https://team-pj-lab.github.io/#organization","name":"Team PJ","url":"https://team-pj-lab.github.io/"}}
+{"@type":"WebSite","@id":"https://team-pj-lab.github.io/portwright-site/#website","url":"https://team-pj-lab.github.io/portwright-site/","name":"Portwright by TeamPJ","alternateName":"Portwright","inLanguage":["en","ko"],"publisher":{"@id":"https://team-pj-lab.github.io/#organization"}},
+{"@type":"SoftwareApplication","@id":"https://team-pj-lab.github.io/portwright-site/#software","name":"Portwright by TeamPJ","alternateName":"Portwright","url":"https://team-pj-lab.github.io/portwright-site/","image":"https://team-pj-lab.github.io/portwright-site/og.png","applicationCategory":"SecurityApplication","operatingSystem":"Linux","description":"Portwright by TeamPJ finds the CVE fixes a SoC vendor BSP kernel is missing, ports each one to that kernel, checks that it applies and builds under the board configuration, and writes the patches, a report and a VEX file.","author":{"@type":"Organization","@id":"https://team-pj-lab.github.io/#organization","name":"TeamPJ","alternateName":"Team PJ","url":"https://team-pj-lab.github.io/"}}
 ]}
 </script>
 <link rel="canonical" href="https://team-pj-lab.github.io/portwright-site/">
@@ -28,305 +28,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
-<style>
-/* Dark product page: night background, one orange glow, glass panels. The scan result is the hero; the evidence is drawn. */
-:root{
-  --bg:#0A0F15;--bg-2:#0D131A;--panel:rgba(255,255,255,.035);--panel-2:rgba(255,255,255,.06);--solid:#111820;
-  --ink:#EEF2F6;--ink-2:#C3CCD6;--muted:#8D99A7;--rule:rgba(255,255,255,.1);--rule-2:rgba(255,255,255,.065);
-  --signal:#FF6A1A;--signal-2:#FFB020;--signal-ink:#FF9A5C;
-  --ok:#4ADE80;--rev:#F5B94A;--bad:#F87171;--na:#9AA8B8;--other:#3D4956;
-  --add:rgba(74,222,128,.1);--add-ink:#8EF0B4;--del:rgba(248,113,113,.12);--del-ink:#FCA5A5;--code:rgba(255,255,255,.07);
-  --f-head:"Manrope","IBM Plex Sans KR",system-ui,sans-serif;
-  --f-body:"Manrope","IBM Plex Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  --wrap:76rem;--measure:46rem;--r:12px;
-  color-scheme:dark;
-}
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:4.5rem;-webkit-text-size-adjust:100%;background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--f-body);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
-html[lang="ko"] body{word-break:keep-all;line-height:1.75;font-size:1rem}
-a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
-a:hover{color:var(--signal-ink)}
-button{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--signal);outline-offset:3px;border-radius:3px}
-p{margin:0}
-ul,ol{margin:0;padding:0}
-code,pre,.mono{font-family:var(--f-mono)}
-code{font-size:.85em;background:var(--code);padding:.1em .35em;border-radius:4px;overflow-wrap:anywhere;color:var(--ink)}
-sup{line-height:0;white-space:nowrap;font-size:.72em}
-sup a{text-decoration:none;color:var(--signal-ink);margin-left:.1em}
-h1,h2,h3{font-family:var(--f-head);margin:0;text-wrap:balance}
-h1{font-size:clamp(2.6rem,4.9vw,4.05rem);font-weight:800;line-height:1.03;letter-spacing:-.035em}
-h2{font-size:clamp(2rem,3.4vw,2.9rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
-h3{font-size:1.2rem;font-weight:700;line-height:1.25;letter-spacing:-.01em}
-html[lang="ko"] h1,html[lang="ko"] h2,html[lang="ko"] h3{letter-spacing:-.03em;line-height:1.25;font-weight:700}
-html[lang="ko"] h1{font-size:clamp(2.2rem,4.4vw,3.5rem)}
-html[lang="ko"] h2{font-size:clamp(1.7rem,3vw,2.4rem)}
-.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:max(20px,env(safe-area-inset-left,0px))}
-.lede{font-size:1.18rem;color:var(--ink-2);max-width:var(--measure)}
-.muted{color:var(--muted)}
-.small{font-size:.9rem}
-
-/* header */
-.top{position:sticky;top:0;z-index:10;background:rgba(10,15,21,.72);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border-bottom:1px solid var(--rule-2)}
-.top .wrap{display:flex;align-items:center;gap:1.6rem;height:4rem}
-.brand{display:flex;align-items:baseline;gap:.55rem;text-decoration:none;margin-right:auto}
-.brand b{font:800 1.35rem/1 var(--f-head);letter-spacing:-.02em}
-.brand span{font-size:.86rem;color:var(--muted)}
-.nav{display:flex;gap:1.5rem}
-.nav a{text-decoration:none;font-size:.94rem;color:var(--muted);transition:color .15s}
-.nav a:hover,.nav a[aria-current="true"]{color:var(--ink)}
-@media (max-width:1060px){.nav{display:none}}
-.lang{display:inline-flex;border:1px solid var(--rule);border-radius:999px;padding:2px}
-.lang button{border:0;background:none;padding:.28rem .6rem;border-radius:999px;font:700 .76rem/1 var(--f-body);color:var(--muted);cursor:pointer}
-.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
-.btn{display:inline-flex;align-items:center;justify-content:center;padding:.9rem 1.35rem;border-radius:10px;font:700 1rem/1 var(--f-body);text-decoration:none;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.02);color:var(--ink);cursor:pointer;transition:background-color .15s,border-color .15s,transform .15s,box-shadow .2s}
-.btn:hover{border-color:rgba(255,255,255,.45);color:var(--ink);background:rgba(255,255,255,.06)}
-.btn.go{background:var(--signal);border-color:var(--signal);color:#0A0F15;box-shadow:0 10px 30px -12px rgba(255,106,26,.8)}
-.btn.go:hover{background:#FF7E38;border-color:#FF7E38;color:#0A0F15;transform:translateY(-1px)}
-.top .btn{padding:.6rem .95rem;font-size:.9rem}
-@media (max-width:560px){.brand span{display:none}.top .wrap{gap:.7rem}.top .btn{padding:.5rem .7rem;font-size:.84rem}}
-.btn{white-space:nowrap}
-@media (max-width:440px){.top .btn{display:none}}
-
-/* hero */
-.hero{position:relative;overflow:hidden;padding-block:clamp(2.75rem,6vw,4.75rem) clamp(3.5rem,7vw,5.5rem);isolation:isolate}
-.hero::before{content:"";position:absolute;inset:0;z-index:-2;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse 75% 75% at 72% 32%,#000 10%,transparent 72%);mask-image:radial-gradient(ellipse 75% 75% at 72% 32%,#000 10%,transparent 72%)}
-.hero::after{content:"";position:absolute;z-index:-1;width:62rem;height:48rem;right:-16rem;top:-10rem;background:radial-gradient(closest-side,rgba(255,106,26,.30),rgba(255,106,26,.08) 55%,transparent);pointer-events:none}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,.84fr);gap:clamp(2rem,5vw,4.5rem);align-items:center}
-.hero .wrap>*{min-width:0}
-@media (max-width:980px){.hero .wrap{grid-template-columns:1fr}}
-.hero-copy{display:grid;gap:1.5rem;align-content:start;justify-items:start}
-.pill{display:inline-flex;gap:.5rem;align-items:center;font-size:.86rem;font-weight:600;color:#FFB48A;border:1px solid rgba(255,140,70,.35);background:rgba(255,106,26,.08);padding:.4rem .8rem;border-radius:999px}
-.pill::before{content:"";width:.45rem;height:.45rem;border-radius:50%;background:var(--signal);box-shadow:0 0 0 3px rgba(255,106,26,.25)}
-.hero h1 .hl{background:linear-gradient(95deg,var(--signal) 10%,var(--signal-2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.ctas{display:flex;flex-wrap:wrap;gap:.75rem}
-.stats{display:flex;flex-wrap:wrap;gap:1.2rem 2.4rem;width:100%;padding-top:1.4rem;margin-top:.4rem;border-top:1px solid var(--rule)}
-.stats[hidden]{display:none}
-.stats div{display:grid;gap:.2rem}
-.stats b{font:800 2.1rem/1 var(--f-head);letter-spacing:-.03em}
-.stats div:first-child b{color:var(--ok)}
-.stats span{font-size:.84rem;color:var(--muted)}
-.state{font-size:.9rem;color:var(--muted)}
-
-/* hero scan card */
-.card-scan{margin:0;background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:1.6rem 1.75rem 1.3rem;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 40px 90px -30px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.08);position:relative}
-.cs-head{display:grid;gap:.6rem;margin-bottom:1.15rem}
-.cs-head h3{font-size:1.05rem}
-.chips{display:flex;flex-wrap:wrap;gap:.35rem}
-.chips code{background:rgba(255,255,255,.06);color:var(--muted);font-size:.74rem;padding:.22rem .45rem}
-.stack{display:flex;height:12px;border-radius:6px;overflow:hidden;background:rgba(255,255,255,.06);margin-bottom:1rem;gap:2px}
-.stack i{display:block;height:100%;flex:0 0 auto;width:0;transition:width 1s cubic-bezier(.2,.7,.2,1)}
-.k-ok{background:#3DBA6A}.k-na{background:#6F7C88}.k-rev{background:#E2A63E}.k-skip{background:repeating-linear-gradient(135deg,rgba(255,255,255,.1) 0 4px,rgba(255,255,255,.04) 4px 8px)}
-.rows{list-style:none;display:grid}
-.rows li{display:grid;grid-template-columns:4.4rem minmax(0,1fr) auto;gap:1rem;align-items:center;padding:.6rem 0;border-top:1px solid var(--rule-2)}
-.rows li:first-child{border-top:0;padding-top:0}
-.rows .n{font:800 2.3rem/1 var(--f-head);text-align:right;letter-spacing:-.03em}
-.rows .l{color:var(--ink-2);font-size:.96rem;line-height:1.35}
-.rows .total .l{color:var(--ink);font-weight:600}
-.rows .ok .n{color:var(--ok)}.rows .na .n{color:#B4C0CC}.rows .rev .n{color:var(--rev)}.rows .skip .n{color:#5F6B78;font-size:1.8rem}.rows .skip .l{color:var(--muted);font-size:.9rem}
-.seal{display:inline-grid;justify-items:center;padding:.38rem .6rem .34rem;color:var(--ok);border:2px solid currentColor;border-radius:6px;box-shadow:0 0 18px -4px rgba(74,222,128,.55);transform:rotate(-5deg)}
-.seal b{font:600 .9rem/1 var(--f-mono)}
-.cs-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 1rem;margin-top:1rem;padding-top:.9rem;border-top:1px solid var(--rule-2);font-size:.86rem;color:var(--muted)}
-.cs-foot a{color:var(--signal-ink)}
-.hero .card-scan{animation:rise .8s cubic-bezier(.2,.7,.2,1) .15s both}
-@keyframes rise{from{opacity:0;transform:translateY(16px)}}
-@media (max-width:520px){.rows li{grid-template-columns:3.3rem minmax(0,1fr)}.rows .n{font-size:1.9rem}.rows li>.seal{grid-column:2;justify-self:start}}
-
-/* sections */
-main>section{padding-block:clamp(4rem,8vw,6.5rem);border-top:1px solid var(--rule-2)}
-main>section.hero{border-top:0}
-.alt{background:var(--bg-2)}
-.head{display:grid;gap:1.1rem;margin-bottom:2.6rem;max-width:var(--measure)}
-.block{margin-top:2.6rem}
-.block>h3{margin-bottom:1rem}
-.glass{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r)}
-
-/* results */
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:0}
-.kpis>div{padding:1.35rem 1.35rem 1.2rem;border-radius:var(--r);background:var(--panel);border:1px solid var(--rule);display:grid;gap:.4rem;align-content:start}
-.kpis dt{font:800 clamp(2.2rem,3.4vw,2.9rem)/1 var(--f-head);letter-spacing:-.035em}
-.kpis>div:first-child{background:linear-gradient(160deg,rgba(74,222,128,.10),rgba(255,255,255,.02));border-color:rgba(74,222,128,.3)}
-.kpis>div:first-child dt{color:var(--ok)}
-.kpis dd{margin:0}
-.kpis .lb{font-weight:700}
-.kpis .nt{font-size:.85rem;color:var(--muted);line-height:1.45}
-@media (max-width:900px){.kpis{grid-template-columns:1fr 1fr}}
-@media (max-width:440px){.kpis{grid-template-columns:1fr}}
-.scope{margin-top:.8rem;font-size:.85rem;color:var(--muted)}
-.charts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem}
-@media (max-width:900px){.charts{grid-template-columns:1fr}}
-.chart{border:1px solid var(--rule);border-radius:var(--r);padding:1.35rem 1.4rem 1.2rem;background:var(--panel);min-width:0}
-.chart h3{font-size:1.08rem}
-.chart .sub{display:block;font-size:.85rem;color:var(--muted);margin-top:.3rem}
-.bars{display:grid;gap:.55rem;margin-top:1.1rem}
-.bars .grp{display:grid;gap:.4rem;padding-top:.7rem;border-top:1px solid var(--rule-2)}
-.bars .grp:first-child{border-top:0;padding-top:0}
-.bars .gl{font-size:.85rem;color:var(--muted)}
-.bars .gl b{color:var(--ink);font-weight:700;margin-right:.4rem}
-.bar{display:grid;grid-template-columns:10.5rem minmax(0,1fr) 4.6rem;gap:.75rem;align-items:center;font-size:.9rem}
-.bar .who{color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bar .trk{height:10px;border-radius:5px;background:rgba(255,255,255,.06);overflow:hidden}
-.bar .fil{display:block;height:100%;border-radius:5px;background:var(--other);width:0;transition:width .9s cubic-bezier(.2,.7,.2,1)}
-.bar.me .fil{background:linear-gradient(90deg,var(--signal),var(--signal-2));box-shadow:0 0 14px -2px rgba(255,106,26,.6)}
-.bar.me .who{font-weight:700;color:var(--ink)}
-.bar.wr .fil{background:var(--bad)}
-.bar .v{font:500 .86rem var(--f-mono);text-align:right;white-space:nowrap;color:var(--ink-2)}
-.bar .v.zero{color:var(--ok)}
-#c2 .bar{grid-template-columns:6.5rem minmax(0,1fr) auto}
-#c2 .v{min-width:8.5rem}
-@media (max-width:520px){.bar .who{white-space:normal;line-height:1.2}.bar{grid-template-columns:6.5rem minmax(0,1fr) 4rem}#c2 .bar{grid-template-columns:5.5rem minmax(0,1fr) auto}#c2 .v{min-width:7rem}}
-.seg{display:inline-flex;border:1px solid var(--rule);border-radius:10px;padding:3px;background:var(--panel)}
-.seg button{border:0;background:none;padding:.45rem .8rem;border-radius:7px;font-size:.88rem;font-weight:600;color:var(--muted);cursor:pointer}
-.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
-details.more{margin-top:1rem;border:1px solid var(--rule);border-radius:var(--r);background:var(--panel)}
-details.more>summary{cursor:pointer;padding:.95rem 1.2rem;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:1rem}
-details.more>summary::-webkit-details-marker{display:none}
-details.more>summary::after{content:"+";font:500 1.2rem/1 var(--f-mono);color:var(--signal-ink)}
-details.more[open]>summary::after{content:"–"}
-details.more .tw{border:0;border-top:1px solid var(--rule);border-radius:0;background:transparent}
-.tw{overflow-x:auto;border:1px solid var(--rule);border-radius:var(--r);background:var(--panel)}
-table{width:100%;border-collapse:collapse;font-size:.94rem}
-caption{caption-side:top;text-align:left;padding:.8rem 1.1rem;font-size:.85rem;color:var(--muted);border-bottom:1px solid var(--rule)}
-th,td{text-align:left;padding:.7rem 1.1rem;border-bottom:1px solid var(--rule-2);vertical-align:top}
-thead th{font-weight:600;font-size:.84rem;color:var(--muted);border-bottom:1px solid var(--rule);white-space:nowrap}
-tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
-td.n,th.n{text-align:right;white-space:nowrap}
-td.n b{font:500 1rem/1.4 var(--f-mono)}
-.sub2{display:block;font-size:.8rem;color:var(--muted);font-weight:400}
-.vm{display:none}
-@media (max-width:640px){.vm{display:block}#m-sets th:nth-child(3),#m-sets td:nth-child(3){display:none}}
-.self{background:rgba(255,106,26,.07)}
-.bad-n{color:var(--bad)}.zero{color:var(--ok)}
-.notes{display:grid;gap:.55rem;margin-top:1.2rem;max-width:var(--measure);font-size:.9rem;color:var(--muted)}
-.notes li{list-style:none;padding-left:1rem;position:relative}
-.notes li::before{content:"";position:absolute;left:0;top:.75em;width:.4rem;height:1px;background:var(--muted)}
-.notes b{color:var(--ink-2)}
-.aside{margin-top:2.2rem;display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.4rem;align-items:start;padding:1.4rem 1.5rem;border-radius:var(--r);background:linear-gradient(120deg,rgba(255,106,26,.14),rgba(255,106,26,.03) 60%);border:1px solid rgba(255,140,70,.3)}
-.aside .big{font:800 2.8rem/1 var(--f-head);letter-spacing:-.03em;background:linear-gradient(95deg,var(--signal),var(--signal-2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.aside p+p{margin-top:.45rem}
-@media (max-width:560px){.aside{grid-template-columns:1fr}}
-#m-load{color:var(--muted);font-size:.95rem}
-
-/* sheets, stamps, code */
-.sheet{margin:0;background:var(--solid);border:1px solid var(--rule);border-radius:var(--r);box-shadow:0 30px 60px -40px rgba(0,0,0,.9);min-width:0;overflow:hidden}
-.sheet .barh{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;padding:.65rem 1.1rem;border-bottom:1px solid var(--rule);font:500 .8rem/1.3 var(--f-mono);color:var(--muted);background:rgba(255,255,255,.025)}
-.sheet .barh a{color:var(--signal-ink)}
-.stamp{display:inline-flex;align-items:center;font:500 .76rem/1 var(--f-mono);padding:.32rem .5rem;border-radius:5px;border:1px solid currentColor;background:color-mix(in srgb,currentColor 10%,transparent);white-space:nowrap}
-.stamp.ok{color:var(--ok)}.stamp.rev{color:var(--rev)}.stamp.na{color:var(--na)}
-.scan-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:1rem;align-items:start}
-@media (max-width:960px){.scan-grid{grid-template-columns:1fr}}
-.files{display:flex;flex-wrap:wrap;gap:.3rem 1rem;padding:.85rem 1.1rem;border-top:1px solid var(--rule);font:400 .8rem/1.5 var(--f-mono)}
-.files a{color:var(--signal-ink)}
-.files .cost{flex-basis:100%;font-family:var(--f-body);font-size:.86rem;color:var(--muted)}
-pre.json{margin:0;padding:1rem 1.1rem 1.05rem;font:400 .76rem/1.7 var(--f-mono);white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink-2)}
-pre.json .k{color:var(--signal-ink)}pre.json .ok{color:var(--ok);font-weight:500}pre.json .na{color:var(--na);font-weight:500}pre.json .dim{color:var(--muted)}
-.vexnote{display:grid;gap:.6rem;padding:.9rem 1.1rem 1.05rem;border-top:1px solid var(--rule);font-size:.88rem;color:var(--muted)}
-.vexnote b{color:var(--ink);font-weight:700}
-.mail{padding:1rem 1.1rem .4rem;font:400 .8rem/1.65 var(--f-mono);display:grid;gap:.35rem;color:var(--ink-2)}
-.mail .h b{font-weight:500;color:var(--muted)}
-.mail .pw{border-left:3px solid var(--signal);padding:.4rem .65rem;background:rgba(255,106,26,.09);color:var(--ink)}
-.diff{margin:0;padding:.55rem 0 1rem;font:400 .78rem/1.75 var(--f-mono);overflow-x:auto;tab-size:4;white-space:pre;color:var(--ink-2)}
-.diff span{display:block;padding:0 1.1rem;min-width:max-content}
-.diff .hk{color:var(--muted)}.diff .a{background:var(--add);color:var(--add-ink)}.diff .d{background:var(--del);color:var(--del-ink)}.diff .f{color:var(--muted);font-style:italic}
-.patch-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:1.25rem 2.2rem;align-items:start;margin-top:1.25rem}
-@media (max-width:960px){.patch-row{grid-template-columns:1fr}}
-.facts{display:grid;gap:1.3rem}
-.facts>div{display:grid;gap:.4rem;padding-left:1.1rem;border-left:2px solid var(--rule)}
-.facts>div.g{border-left-color:var(--ok)}
-.facts p{color:var(--muted);font-size:.95rem}
-
-/* how */
-.steps{list-style:none;counter-reset:st;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
-.steps li{counter-increment:st;padding:1.35rem 1.3rem 1.35rem;display:grid;gap:.55rem;align-content:start;border-radius:var(--r);background:var(--panel);border:1px solid var(--rule)}
-.steps li::before{content:counter(st);display:grid;place-items:center;width:2.1rem;height:2.1rem;border-radius:50%;background:rgba(255,255,255,.08);color:var(--ink);font:800 .95rem/1 var(--f-head);margin-bottom:.35rem;border:1px solid var(--rule)}
-.steps li:last-child::before{background:linear-gradient(135deg,var(--signal),var(--signal-2));color:#0A0F15;border-color:transparent}
-.steps p{color:var(--muted);font-size:.95rem}
-@media (max-width:900px){.steps{grid-template-columns:1fr 1fr}}
-@media (max-width:540px){.steps{grid-template-columns:1fr}}
-.illus{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:1.5rem 2.2rem;align-items:start}
-@media (max-width:900px){.illus{grid-template-columns:1fr}}
-.term{margin:0;padding:.8rem 1.1rem;font:400 .76rem/1.7 var(--f-mono);background:rgba(0,0,0,.25);border-bottom:1px solid var(--rule);white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink-2)}
-.term .ps{color:var(--signal-ink)}
-.code{margin:0;padding:.5rem 0 .8rem;font:400 .78rem/1.8 var(--f-mono);overflow-x:auto;tab-size:4;color:var(--ink-2)}
-.code li{list-style:none;display:grid;grid-template-columns:3rem max-content max-content;align-items:center;white-space:pre;padding-right:1rem}
-.code .ln{color:var(--muted);opacity:.7;text-align:right;padding-right:1rem;user-select:none}
-.code .x{background:var(--del)}.code .x .tx{color:var(--del-ink)}
-.code .g{background:var(--add)}.code .g .tx{color:var(--add-ink)}
-.code .hot .tx{color:var(--bad)}
-.code .fold .tx{color:var(--muted);font-style:italic}
-.code .tag{justify-self:start;margin-left:1rem;font:600 .7rem/1 var(--f-body);padding:.2rem .45rem;border-radius:999px;border:1px solid currentColor}
-.code .x .tag,.code .hot .tag{color:var(--bad)}.code .g .tag{color:var(--ok)}
-.checks{list-style:none;display:grid;border:1px solid var(--rule);border-radius:var(--r);background:var(--panel)}
-.checks li{display:grid;grid-template-columns:7rem minmax(0,1fr) auto;gap:1rem;padding:.95rem 1.2rem;align-items:baseline}
-.checks li+li{border-top:1px solid var(--rule-2)}
-.checks .id{font:500 .82rem/1.4 var(--f-mono);color:var(--signal-ink)}
-.checks p{color:var(--ink-2);font-size:.95rem}
-.when{font-size:.78rem;font-weight:600;padding:.22rem .55rem;border-radius:999px;background:var(--add);color:var(--ok);white-space:nowrap}
-.when.req{background:rgba(255,255,255,.07);color:var(--muted)}
-@media (max-width:620px){.checks li{grid-template-columns:1fr}.when{justify-self:start}}
-.limits{margin-top:1.5rem;max-width:var(--measure)}
-.limits h3{font-size:1.02rem;margin-bottom:.4rem}
-
-/* your data */
-.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
-@media (max-width:560px){.tiles{grid-template-columns:1fr}}
-.tile{padding:1.4rem 1.4rem 1.3rem;border-radius:var(--r);background:var(--panel);border:1px solid var(--rule);display:grid;gap:.55rem;align-content:start}
-.tile .ic{width:2.4rem;height:2.4rem;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.05);border:1px solid var(--rule)}
-.tile .ic svg{width:1.25rem;height:1.25rem;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.tile.warn .ic{background:rgba(255,106,26,.12);border-color:rgba(255,140,70,.35)}.tile.warn .ic svg{stroke:var(--signal-ink)}
-.tile.safe .ic{background:rgba(74,222,128,.1);border-color:rgba(74,222,128,.3)}.tile.safe .ic svg{stroke:var(--ok)}
-.tile p{color:var(--muted);font-size:.95rem}
-.tile h3 code{font-size:.9em}
-
-/* outputs, status */
-dl.spec{margin:0;border:1px solid var(--rule);border-radius:var(--r);background:var(--panel);overflow:hidden}
-dl.spec>div{display:grid;grid-template-columns:13rem minmax(0,1fr);gap:1.25rem;padding:1rem 1.25rem;border-bottom:1px solid var(--rule-2)}
-dl.spec>div:last-child{border-bottom:0}
-dl.spec dt{font-weight:700}
-dl.spec dd{margin:0;color:var(--muted);max-width:var(--measure)}
-@media (max-width:700px){dl.spec>div{grid-template-columns:1fr;gap:.25rem}}
-.status{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-@media (max-width:760px){.status{grid-template-columns:1fr}}
-.status>div{padding:1.4rem;border-radius:var(--r);background:var(--panel);border:1px solid var(--rule)}
-.status ul{list-style:none;display:grid;gap:.65rem;margin-top:.9rem}
-.status li{padding-left:1.4rem;position:relative;color:var(--ink-2)}
-.status li::before{content:"";position:absolute;left:0;top:.55em;width:.62rem;height:.62rem;border-radius:50%;background:var(--ok);box-shadow:0 0 10px -1px rgba(74,222,128,.7)}
-.status .next li::before{background:transparent;border:2px solid var(--na);box-shadow:none}
-.fine{font-size:.86rem;color:var(--muted);margin-top:1.5rem}
-
-/* contact band */
-.band{position:relative;overflow:hidden;isolation:isolate}
-.band::after{content:"";position:absolute;z-index:-1;width:60rem;height:40rem;left:50%;bottom:-24rem;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,106,26,.28),transparent);pointer-events:none}
-.ask{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem;align-items:start}
-@media (max-width:820px){.ask{grid-template-columns:1fr}}
-.ask>div{padding:1.5rem;border-radius:var(--r);background:var(--panel);border:1px solid var(--rule)}
-.ask ol{list-style:none;counter-reset:a}
-.ask ol li{counter-increment:a;padding:.65rem 0;border-bottom:1px solid var(--rule-2);display:grid;grid-template-columns:1.9rem 1fr}
-.ask ol li:last-child{border-bottom:0}
-.ask ol li::before{content:counter(a);font:600 .85rem/1.75 var(--f-mono);color:var(--signal-ink)}
-.mailbox{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-top:1rem}
-.mailbox a{font:500 1.08rem var(--f-mono);overflow-wrap:anywhere}
-
-footer{border-top:1px solid var(--rule-2);padding-block:2.5rem 3rem;font-size:.86rem;color:var(--muted)}
-footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:2rem}
-@media (max-width:760px){footer .wrap{grid-template-columns:1fr}}
-footer ol{padding-left:1.4rem;display:grid;gap:.35rem}
-footer b{color:var(--ink)}
-footer p+p{margin-top:.35rem}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#" aria-label="Portwright by Team PJ"><b>Portwright</b><span>by Team PJ</span></a>
+    <a class="brand" href="#" aria-label="Portwright by TeamPJ"><b>Portwright</b><span>by TeamPJ</span></a>
     <nav class="nav" aria-label="Sections">
-      <a href="#results" data-i18n="t1">Results</a><a href="#scan" data-i18n="t2">A real scan</a><a href="#how" data-i18n="t3">How it works</a><a href="#data" data-i18n="t4">Your source code</a><a href="#cra" data-i18n="t5">The CRA</a><a href="#status" data-i18n="t7">Status</a>
+      <a href="#results" data-i18n="t1">Results</a><a href="progress.html" data-i18n="t8">Test log</a><a href="#scan" data-i18n="t2">Sample scan</a><a href="#how" data-i18n="t3">How it works</a><a href="#data" data-i18n="t4">Your code</a><a href="#cra" data-i18n="t5">The CRA</a><a href="#status" data-i18n="t7">Status</a>
     </nav>
     <div class="lang" role="group" aria-label="Language"><button type="button" data-lang-btn="en" aria-pressed="true">EN</button><button type="button" data-lang-btn="ko" aria-pressed="false">KO</button></div>
-    <a class="btn go" href="#contact" data-i18n="navCta">Request a gap report</a>
+    <a class="btn go" href="#contact" data-i18n="navCta">Request an assessment</a>
   </div>
 </header>
 
@@ -338,15 +50,20 @@ footer p+p{margin-top:.35rem}
       <h1 data-i18n="heroH">Upstream Linux security fixes, ported to <span class="hl">the vendor kernel you ship.</span></h1>
       <p class="lede" data-i18n="heroP">Portwright finds the CVE fixes your SoC vendor's BSP kernel is missing, ports each one to your tree and checks that it builds for your board.</p>
       <div class="ctas">
-        <a class="btn go" href="#contact" data-i18n="heroC1">Request a free gap report</a>
+        <a class="btn go" href="#contact" data-i18n="heroC1">Request a free assessment</a>
         <a class="btn" href="#scan" data-i18n="heroC2">Read a real scan</a>
       </div>
-      <div class="stats" id="stats" hidden></div>
-      <p class="state" data-i18n="heroState">A pre-release command-line tool that runs on your Linux host. Free gap reports are open for public kernel trees.</p>
+      <div class="stats">
+        <div><b>0</b><span data-i18n="hs1">wrong patches</span></div>
+        <div><b>244/297</b><span data-i18n="hs2">fixes ported and verified</span></div>
+        <div><b data-i18n="tm1">44.6 min</b><span data-i18n="hs3">for the whole release</span></div>
+      </div>
+      <p class="state" data-i18n="hsN">All 297 security fixes of Linux 6.6.163 on NXP's 6.6 kernel, 7 December 2026.</p>
+      <p class="state" data-i18n="heroState">A pre-release tool that you install and run on your own infrastructure. We are looking for our first design partners.</p>
     </div>
     <figure class="card-scan" aria-labelledby="cs-t">
       <div class="cs-head">
-        <h3 id="cs-t" data-i18n="csT">One scan of a Raspberry Pi kernel</h3>
+        <h3 id="cs-t" data-i18n="csT">Sample output: one scan of a Raspberry Pi kernel, November 2026</h3>
         <div class="chips"><code>rpi-6.12.y</code><code>bcm2711_defconfig</code><code>arm64</code></div>
       </div>
       <div class="stack" aria-hidden="true"><i class="k-ok" data-w="10"></i><i class="k-na" data-w="14"></i><i class="k-rev" data-w="2"></i><i class="k-skip" data-w="40"></i></div>
@@ -365,45 +82,61 @@ footer p+p{margin-top:.35rem}
 <section id="results" class="alt">
   <div class="wrap">
     <div class="head">
-      <h2 data-i18n="mH">Measured on fixes the engine was not developed on.</h2>
-      <p class="lede" data-i18n="mP">Every task is one upstream CVE fix that does not apply to a vendor tree as published. A port counts as correct only if the system claimed it, it compiles under the board configuration, and an automated judge finds the upstream change in it. No model judges any result.</p>
+      <h2 data-i18n="mH">What we have measured so far.</h2>
+      <p class="lede" data-i18n="mP">Figures are as of 24 December 2026 and match our product brief. A port counts as correct only if it builds and carries the same change as the fix made by the Linux stable maintainers. No AI model judges any result.</p>
     </div>
-    <p id="m-load" data-i18n="mLoad">The numbers load from the file our evaluation publishes. If they don't appear, see <a href="https://team-pj-lab.github.io/live/">all runs, method and limits</a>.</p>
-    <div id="m-box" hidden>
-      <dl class="kpis" id="m-kpis"></dl>
-      <p class="scope" id="m-scope"></p>
-      <div class="seg block" role="group" aria-label="Which run"><button type="button" data-v="1" aria-pressed="true" data-i18n="vFirst">First run on each set</button><button type="button" data-v="0" aria-pressed="false" data-i18n="vLatest">Latest engine</button></div>
-      <div class="charts" style="margin-top:1rem">
-        <div class="chart"><h3 data-i18n="c1T">Newest held-out set</h3><span class="sub" id="c1-sub"></span><div class="bars" id="c1"></div></div>
-        <div class="chart"><h3 data-i18n="c2T">Against PortGPT, on the sets both ran</h3><span class="sub" data-i18n="c2S">Share of each set's tasks ported correctly, and wrong patches claimed as done.</span><div class="bars" id="c2"></div></div>
-      </div>
-      <details class="more">
-        <summary data-i18n="setsH">Every held-out set, as a table</summary>
-        <div class="tw"><table id="m-sets"></table></div>
-      </details>
-      <ul class="notes">
-        <li data-i18n="nFirst">The first run is the strict number: the engine had not seen the set. Later runs on a set come after engine changes.</li>
-        <li id="m-total"></li>
-        <li data-i18n="nCmp">General coding agent: a general-purpose AI coding agent with file tools and one build command, asked to backport the fix with the same budget as Portwright ($1.50, 40 turns and 30 minutes a task) and the same model. PortGPT: the published research system (OS3Lab/patch-backporting).</li>
-        <li data-i18n="nLim">The benchmark, the judge and the runs are our own, and the repository is private, so these numbers cannot yet be reproduced from outside. A correct port matches the reference fix and compiles; it is not proof that the bug is gone on a device.</li>
-        <li><a href="https://team-pj-lab.github.io/live/" data-i18n="mLink">All runs, method and limits</a></li>
-      </ul>
+    <div class="charts">
+      <div class="chart"><h3 data-i18n="c1T">A whole release on an NXP kernel</h3><span class="sub" data-i18n="c1S">All 297 security fixes of Linux 6.6.163 on NXP lf-6.6.y. Engine 0.94.0, 7 December 2026.</span>
+        <div class="bars">
+          <div class="grp"><span class="gl"><b data-i18n="gOk">Ported correctly</b></span>
+            <div class="bar me"><span class="who">Portwright</span><span class="trk"><span class="fil" data-w="82.2"></span></span><span class="v">244</span></div>
+            <div class="bar"><span class="who" data-i18n="agent">AI coding agent</span><span class="trk"><span class="fil" data-w="66"></span></span><span class="v">196</span></div></div>
+          <div class="grp"><span class="gl"><b data-i18n="gBad">Wrong patches reported as done</b></span>
+            <div class="bar me wr"><span class="who">Portwright</span><span class="trk"><span class="fil" data-w="0"></span></span><span class="v zero">0</span></div>
+            <div class="bar wr"><span class="who" data-i18n="agent">AI coding agent</span><span class="trk"><span class="fil" data-w="26.6"></span></span><span class="v">79</span></div></div>
+          <div class="grp"><span class="gl"><b data-i18n="gTime">Time</b></span>
+            <div class="bar me"><span class="who">Portwright</span><span class="trk"><span class="fil" data-w="46.9"></span></span><span class="v" data-i18n="tm1">44.6 min</span></div>
+            <div class="bar"><span class="who" data-i18n="agent">AI coding agent</span><span class="trk"><span class="fil" data-w="100"></span></span><span class="v" data-i18n="tm2">95 min</span></div></div>
+        </div></div>
+      <div class="chart"><h3 data-i18n="c2T">Public evaluation, 600 external tasks</h3><span class="sub" data-i18n="c2S">Portwright ran without an AI model, on an engine before 0.101.2. December 2026.</span>
+        <div class="bars">
+          <div class="grp"><span class="gl"><b data-i18n="gOk">Ported correctly</b></span>
+            <div class="bar me"><span class="who">Portwright</span><span class="trk"><span class="fil" data-w="40.3"></span></span><span class="v">242</span></div>
+            <div class="bar"><span class="who">git am -3</span><span class="trk"><span class="fil" data-w="31.3"></span></span><span class="v">188</span></div>
+            <div class="bar"><span class="who">TSBPort</span><span class="trk"><span class="fil" data-w="21.7"></span></span><span class="v">130</span></div></div>
+          <div class="grp"><span class="gl"><b data-i18n="gRate">Wrong share of patches reported as done</b></span>
+            <div class="bar me wr"><span class="who">Portwright</span><span class="trk"><span class="fil" data-w="7.3"></span></span><span class="v">7.3%</span></div>
+            <div class="bar wr"><span class="who">git am -3</span><span class="trk"><span class="fil" data-w="34.3"></span></span><span class="v">34.3%</span></div>
+            <div class="bar wr"><span class="who">TSBPort</span><span class="trk"><span class="fil" data-w="72.5"></span></span><span class="v">72.5%</span></div></div>
+        </div></div>
     </div>
-    <div class="aside">
-      <span class="big">15/15</span>
-      <div>
-        <p data-i18n="preH"><b>Earlier, pre-registered.</b> On NXP <code>linux-imx</code> <code>lf-5.15.y</code> (arm64), 15 of 40 recent upstream fixes did not apply or compile as published. Portwright ported all 15 (95% interval 80–100%). The fixes were committed after the model's training cutoff, and the plan was registered before the run.</p>
-        <p class="small muted" data-i18n="preN">An earlier pipeline, and one vendor tree. <a href="https://team-pj-lab.github.io/portwright/">Method and both rounds</a></p>
-      </div>
-    </div>
+    <ul class="notes">
+      <li data-i18n="n1">NXP test: of the 53 fixes not patched, 32 were excluded because the board configuration does not build the code, and the rest went to an engineer. We had used this kernel in early development, but these 297 fixes were new.</li>
+      <li data-i18n="n2">The AI coding agent's run was interrupted by a server restart. Without it, we estimate about 88 minutes instead of 95.</li>
+      <li data-i18n="n3">Public evaluation: our checker judged 19 of 261 submitted patches wrong. Reading each one by hand found 10 real errors (3.8%), and 9 of those have since been fixed.</li>
+      <li data-i18n="n4">Finding which fixes are missing is weaker than porting them. In our first public comparison a free version-based tool did better, most clearly on router SDK kernels.</li>
+      <li data-i18n="n5">The tests and the checker are our own and have not been reviewed externally. Nothing has been tested on a real board yet.</li>
+      <li><a href="https://team-pj-lab.github.io/portwright-data" data-i18n="n6">Public test data</a></li>
+    </ul>
   </div>
 </section>
 
-<section id="scan">
+<section id="progress">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-i18n="pgH">Every step since day one, by date.</h2>
+      <p class="lede" data-i18n="pgP">We started on 8 November 2026. The log shows each test, what it was compared with and how it ended, including the ones we lost.</p>
+    </div>
+    <ol class="tl" id="tl"></ol>
+    <p style="margin-top:1.6rem"><a class="btn" href="progress.html" data-i18n="pgL">See the full test log</a></p>
+  </div>
+</section>
+
+<section id="scan" class="alt">
   <div class="wrap">
     <div class="head">
       <h2 data-i18n="rH">One scan of a public vendor kernel, start to finish.</h2>
-      <p class="lede" data-i18n="rP">Raspberry Pi's <code>rpi-6.12.y</code> at <code>2569533d</code>, <code>bcm2711_defconfig</code>, arm64, November 2026. Everything here is from that one scan, including what it could not finish.</p>
+      <p class="lede" data-i18n="rP">Raspberry Pi's <code>rpi-6.12.y</code> at <code>2569533d</code>, <code>bcm2711_defconfig</code>, arm64, 21 November 2026. This is an example of what you receive, made with an earlier engine (0.37.0). It includes what the scan could not finish.</p>
     </div>
     <div class="scan-grid">
       <figure class="sheet">
@@ -467,7 +200,7 @@ footer p+p{margin-top:.35rem}
   </div>
 </section>
 
-<section id="how" class="alt">
+<section id="how">
   <div class="wrap">
     <div class="head">
       <h2 data-i18n="hH">The fix exists. It doesn't fit your tree.</h2>
@@ -529,49 +262,49 @@ Applied patch drivers/net/ring.c cleanly.</pre>
   </div>
 </section>
 
-<section id="data">
+<section id="data" class="alt">
   <div class="wrap">
     <div class="head">
       <h2 data-i18n="pH">What leaves your machine.</h2>
       <p class="lede" data-i18n="pP">Portwright is a command-line tool that runs on your Linux host, not a hosted service. The model is the only part that talks to the outside.</p>
     </div>
     <div class="tiles">
-      <div class="tile warn"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 12h12M12 6l6 6-6 6"/><path d="M20 4v16"/></svg></span><h3 data-i18n="p1t">With the model on</h3><p data-i18n="p1d">For each fix that patch tools can't place, the vendor files the fix touches and the fix itself go to a hosted LLM API. The rest of your tree is not sent. Ask us which provider it is and what its data terms are.</p></div>
-      <div class="tile safe"><span class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><h3><code>--no-llm</code></h3><p data-i18n="p2d">Nothing leaves the machine. Only the deterministic stages run, so fewer fixes get ported.</p></div>
+      <div class="tile warn"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 12h12M12 6l6 6-6 6"/><path d="M20 4v16"/></svg></span><h3 data-i18n="p1t">With the model on</h3><p data-i18n="p1d">For each fix that patch tools can't place, the vendor files the fix touches and the fix itself go to the model endpoint you choose. The rest of your tree is not sent.</p></div>
+      <div class="tile safe"><span class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><h3><code>--no-llm</code></h3><p data-i18n="p2d">Nothing leaves the machine. In our public evaluation of 600 tasks, this mode alone ported 40.3% of the fixes correctly.</p></div>
       <div class="tile safe"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="12" r="2"/><path d="M6 8v8M8 6h4a4 4 0 0 1 4 4v0"/></svg></span><h3 data-i18n="p5t">What you keep</h3><p data-i18n="p5d">The patches are ordinary git commits in your tree. If you stop using Portwright, everything you received keeps working.</p></div>
-      <div class="tile"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/></svg></span><h3 data-i18n="p4t">Free gap report</h3><p data-i18n="p4d">For a public branch we run the scan on our machine, so you send no source code. For a private tree, the pilot runs on your machine.</p></div>
+      <div class="tile"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/></svg></span><h3 data-i18n="p4t">Free assessment</h3><p data-i18n="p4d">For a public branch we run the scan on our machine, so you send no source code. For a private tree, the pilot runs on your machine.</p></div>
     </div>
-    <ul class="notes"><li><b data-i18n="p3t">Not supported yet</b>: <span data-i18n="p3d">pointing Portwright at a model you host yourself.</span></li></ul>
+    <ul class="notes"><li><b data-i18n="p3t">Not supported yet</b>: <span data-i18n="p3d">a local model that you host yourself. Planned for the second half of 2027.</span></li></ul>
   </div>
 </section>
 
-<section id="cra" class="alt">
+<section id="cra">
   <div class="wrap">
     <div class="head">
       <h2 data-i18n="kH">Where it fits in the Cyber Resilience Act.</h2>
-      <p class="lede" data-i18n="kP">Under the EU Cyber Resilience Act, actively exploited vulnerabilities must be reported from 11 September 2026, and most other obligations apply from 11 December 2027.<sup><a href="#ref2">[2]</a><a href="#ref3">[3]</a></sup> Annex I, Part II lists eight vulnerability-handling requirements for manufacturers. Portwright covers the kernel part of some of them. It does not make a product compliant on its own.</p>
+      <p class="lede" data-i18n="kP">Under the EU Cyber Resilience Act, actively exploited vulnerabilities must be reported from 11 September 2026, and most other obligations apply from 11 December 2027.<sup><a href="#ref2">[2]</a><a href="#ref3">[3]</a></sup> Annex I, Part II lists eight vulnerability-handling requirements for manufacturers. Portwright prepares the patches, drafts and records. Submission and legal responsibility stay with you.</p>
     </div>
     <div class="tw">
       <table>
         <caption data-i18n="kCap">Regulation (EU) 2024/2847, Annex I, Part II, requirements paraphrased</caption>
         <thead><tr><th>#</th><th data-i18n="kc1">Requirement</th><th data-i18n="kc2">Portwright's part</th></tr></thead>
         <tbody>
-          <tr><td class="mono">1</td><td data-i18n="k1r">Identify and document vulnerabilities and components, including an SBOM</td><td><span class="stamp rev" data-i18n="part">partly</span> <span data-i18n="k1p">Lists every kernel CVE fix your branch lacks, with a verdict and a reason, and writes VEX. It does not produce an SBOM.</span></td></tr>
+          <tr><td class="mono">1</td><td data-i18n="k1r">Identify and document vulnerabilities and components, including an SBOM</td><td><span class="stamp rev" data-i18n="part">partly</span> <span data-i18n="k1p">Lists the kernel CVE fixes your branch lacks, with a verdict and a reason. Writes VEX and an SBOM for each release.</span></td></tr>
           <tr><td class="mono">2</td><td data-i18n="k2r">Address and remediate vulnerabilities without delay, including by security updates, kept separate from feature updates where feasible</td><td><span class="stamp ok" data-i18n="help">helps</span> <span data-i18n="k2p">Ports and checks the fixes as security-only commits; <code>portwright watch</code> picks up new kernel CVEs. Your team reviews and ships the update.</span></td></tr>
           <tr><td class="mono">3</td><td data-i18n="k3r">Apply effective and regular tests and reviews of the product's security</td><td><span class="stamp rev" data-i18n="part">partly</span> <span data-i18n="k3p">Records the apply, build and optional boot checks for each patch. It is not a security test of your product.</span></td></tr>
           <tr><td class="mono">4</td><td data-i18n="k4r">Disclose information about fixed vulnerabilities once an update is available</td><td><span class="stamp rev" data-i18n="inp">input</span> <span data-i18n="k4p">The <code>fixed</code> statements in the VEX can feed your advisory.</span></td></tr>
-          <tr><td class="mono">5</td><td data-i18n="k5r">Have and enforce a coordinated vulnerability disclosure policy</td><td><span class="stamp na" data-i18n="no">not covered</span></td></tr>
-          <tr><td class="mono">6</td><td data-i18n="k6r">Make it easy to report vulnerabilities, including a contact address</td><td><span class="stamp na" data-i18n="no">not covered</span></td></tr>
+          <tr><td class="mono">5</td><td data-i18n="k5r">Have and enforce a coordinated vulnerability disclosure policy</td><td><span class="stamp rev" data-i18n="part">partly</span> <span data-i18n="k5p">Records and tracks incoming reports. The policy is yours.</span></td></tr>
+          <tr><td class="mono">6</td><td data-i18n="k6r">Make it easy to report vulnerabilities, including a contact address</td><td><span class="stamp ok" data-i18n="help">helps</span> <span data-i18n="k6p">Vulnerability report intake.</span></td></tr>
           <tr><td class="mono">7</td><td data-i18n="k7r">Distribute updates securely</td><td><span class="stamp na" data-i18n="no">not covered</span></td></tr>
           <tr><td class="mono">8</td><td data-i18n="k8r">Release security updates without delay and free of charge, with advisory messages</td><td><span class="stamp na" data-i18n="no">not covered</span></td></tr>
         </tbody>
       </table>
     </div>
-    <ul class="notes"><li data-i18n="kN">Reporting actively exploited vulnerabilities and severe incidents under Article 14 is not covered either.</li></ul>
+    <ul class="notes"><li data-i18n="kN">Drafts of the notifications for actively exploited vulnerabilities (Article 14) are prepared within the 24-hour and 72-hour deadlines. You review and submit them. We do not give legal advice or file on your behalf.</li></ul>
   </div>
 </section>
 
-<section id="output">
+<section id="output" class="alt">
   <div class="wrap">
     <div class="head">
       <h2 data-i18n="oH">Patches your engineers can review, and records your auditor can read.</h2>
@@ -581,12 +314,13 @@ Applied patch drivers/net/ring.c cleanly.</pre>
       <div><dt><code>report.md</code></dt><dd data-i18n="o2">A verdict and a reason for every CVE, including the fixes not run and why, and what was not tested.</dd></div>
       <div><dt data-i18n="o3t">VEX</dt><dd data-i18n="o3">OpenVEX 0.2.0 and CycloneDX 1.6, checked against the official schemas.</dd></div>
       <div><dt><code>portwright export</code></dt><dd data-i18n="o4">A quilt or <code>git am</code> series and a Buildroot patch directory. A Yocto layer is generated too, but it has not been run through bitbake yet.</dd></div>
+      <div><dt data-i18n="o6t">CRA records</dt><dd data-i18n="o6">SBOM per release, priority by known exploitation and EPSS, user-space package status, alerts, draft CRA notifications, a technical documentation outline and an audit log. Built, but not yet used by a customer.</dd></div>
       <div><dt><code>portwright watch</code></dt><dd data-i18n="o5">Run from cron or a systemd timer. Each run scans your trees for the kernel CVEs published since the last run, under a spend cap you set.</dd></div>
     </dl>
   </div>
 </section>
 
-<section id="status" class="alt">
+<section id="status">
   <div class="wrap">
     <div class="head">
       <h2 data-i18n="stH">Where Portwright is today.</h2>
@@ -596,31 +330,33 @@ Applied patch drivers/net/ring.c cleanly.</pre>
         <h3 data-i18n="nowH">Working now</h3>
         <ul>
           <li data-i18n="now1">Command-line tool: <code>scan</code>, <code>review</code>, <code>approve</code>, <code>vex</code>, <code>export</code>, <code>watch</code></li>
-          <li data-i18n="now2">Kernel series 5.4 to 6.12, built for arm64</li>
-          <li data-i18n="now3">Run on public kernel trees from NXP, TI, Renesas, Marvell, ST, Rockchip, Raspberry Pi, Altera and AMD (Xilinx)</li>
+          <li data-i18n="now2">Linux 5.4 to 6.12, on 64-bit and 32-bit ARM, and U-Boot</li>
+          <li data-i18n="now3">Tested on kernels from NXP, TI, Renesas, Marvell, Raspberry Pi, AMD Xilinx and Intel</li>
           <li data-i18n="now4">Patch, report and VEX output, with a QEMU boot check on request</li>
+          <li data-i18n="now5">Vulnerability-handling platform: SBOM, prioritisation, alerts, draft notifications, audit log. Not yet used by a customer</li>
         </ul>
       </div>
       <div class="next">
         <h3 data-i18n="nextH">Next</h3>
         <ul>
-          <li data-i18n="next1">Validation on physical boards</li>
+          <li data-i18n="next1">Validation on real boards, during a pilot on your hardware</li>
           <li data-i18n="next2">Blind review of verified patches by independent kernel engineers</li>
           <li data-i18n="next3">Runtime tests that exercise the fixed code path</li>
+          <li data-i18n="next6">Other CRA functions: risk assessment, requirements checklist, conformity path, draft declaration (in development, 2027)</li>
           <li data-i18n="next4">A Yocto layer tested with bitbake</li>
-          <li data-i18n="next5">32-bit ARM and other architectures</li>
+          <li data-i18n="next5">Router SDK kernels: retest the step that finds missing fixes</li>
         </ul>
       </div>
     </div>
-    <p class="fine" data-i18n="fine">Portwright is pre-release software and not a hosted service. It is not affiliated with any of the companies named on this page.</p>
+    <p class="fine" data-i18n="fine">Status as of 24 December 2026. Portwright is pre-release software that you run yourself, not a hosted service. It is not affiliated with any of the companies named on this page.</p>
   </div>
 </section>
 
 <section id="contact" class="band">
   <div class="wrap">
     <div class="head">
-      <h2 data-i18n="ctH">Send a kernel version. Get the list back.</h2>
-      <p class="lede" data-i18n="ctP">If the branch is public, we scan it and send back the missing CVE fixes, the ports Portwright verified and the VEX file. No source code is needed. For a private tree, we set up a pilot that runs on your machine.</p>
+      <h2 data-i18n="ctH">Start with a free assessment.</h2>
+      <p class="lede" data-i18n="ctP">Give us one BSP tree. We send back a report of the missing security fixes and whether each one affects you, with some patches you can apply. If the results hold up, we run a free pilot with you as a design partner. After that, Portwright is licensed as an annual subscription per product release (BSP version). If you want more detail or more recent test data, email us and we will prepare it for you.</p>
     </div>
     <div class="ask">
       <div>
@@ -635,11 +371,11 @@ Applied patch drivers/net/ring.c cleanly.</pre>
       <div>
         <h3 data-i18n="mailT">Where to send it</h3>
         <div class="mailbox">
-          <a id="mail" href="mailto:pj.southkorea@gmail.com?subject=Portwright%20gap%20report&amp;body=SoC%20and%20board%3A%20%0ABSP%20branch%20or%20tag%20(or%20kernel%20version)%3A%20%0Adefconfig%3A%20%0AArchitecture%3A%20%0AIs%20the%20kernel%20tree%20public%3F%20">pj.southkorea@gmail.com</a>
+          <a id="mail" href="mailto:pj.southkorea@gmail.com?subject=Portwright%20free%20assessment&amp;body=SoC%20and%20board%3A%20%0ABSP%20branch%20or%20tag%20(or%20kernel%20version)%3A%20%0Adefconfig%3A%20%0AArchitecture%3A%20%0AIs%20the%20kernel%20tree%20public%3F%20">pj.southkorea@gmail.com</a>
           <button class="btn" type="button" id="copy" data-i18n="copy">Copy</button>
         </div>
         <p class="small" style="margin-top:.8rem" data-i18n="mailN">The link opens an email with these four fields already in it.</p>
-        <p style="margin-top:1.4rem"><a class="btn go" href="mailto:pj.southkorea@gmail.com?subject=Portwright%20gap%20report&amp;body=SoC%20and%20board%3A%20%0ABSP%20branch%20or%20tag%20(or%20kernel%20version)%3A%20%0Adefconfig%3A%20%0AArchitecture%3A%20%0AIs%20the%20kernel%20tree%20public%3F%20" data-i18n="mailBtn">Write the request</a></p>
+        <p style="margin-top:1.4rem"><a class="btn go" href="mailto:pj.southkorea@gmail.com?subject=Portwright%20free%20assessment&amp;body=SoC%20and%20board%3A%20%0ABSP%20branch%20or%20tag%20(or%20kernel%20version)%3A%20%0Adefconfig%3A%20%0AArchitecture%3A%20%0AIs%20the%20kernel%20tree%20public%3F%20" data-i18n="mailBtn">Write the request</a></p>
       </div>
     </div>
   </div>
@@ -648,7 +384,7 @@ Applied patch drivers/net/ring.c cleanly.</pre>
 
 <footer>
   <div class="wrap">
-    <div><p data-i18n="ftBy"><b>Portwright</b> is built by <a href="https://team-pj-lab.github.io">Team PJ</a>.</p><p>© 2026 Team PJ</p></div>
+    <div><p data-i18n="ftBy"><b>Portwright</b> is built by <a href="https://team-pj-lab.github.io">TeamPJ</a>.</p><p>© 2026 TeamPJ</p></div>
     <ol>
       <li id="ref1"><a href="https://docs.kernel.org/process/cve.html">Linux kernel documentation: CVEs</a></li>
       <li id="ref2"><a href="https://www.mccannfitzgerald.com/knowledge/data-privacy-and-cyber-risk/cyber-resilience-act-reporting-obligations-apply-from-11-september-2026">McCann FitzGerald: CRA reporting obligations apply from 11 September 2026</a></li>
@@ -656,6 +392,7 @@ Applied patch drivers/net/ring.c cleanly.</pre>
     </ol>
   </div>
 </footer>
+<script src="log.js"></script>
 <script>
 (()=>{
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -663,26 +400,54 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- i18n: English lives in the markup, Korean here ---------- */
 const KO={
+next6:'기타 CRA 기능: 위험 평가, 요구사항 체크리스트, 적합성 평가 경로, 선언서 초안(개발 중, 2027년)',
+now5:'취약점 처리 플랫폼: SBOM, 우선순위, 알림, 신고 초안, 감사 기록. 고객 사용 전',
+o6:'릴리스별 SBOM, 악용 여부와 EPSS 기반 우선순위, 사용자 공간 패키지 상태, 알림, CRA 신고 초안, 기술 문서 골격, 감사 기록입니다. 구현은 마쳤고 고객이 사용한 적은 아직 없습니다.',
+o6t:'CRA 기록',
+k6p:'취약점 제보 접수 기능이 있습니다.',
+k5p:'들어온 제보를 기록하고 추적합니다. 정책은 제조사가 정합니다.',
+pgL:'전체 실험 기록 보기',
+pgP:'2026년 11월 8일에 시작했습니다. 어떤 시험을 했고, 무엇과 비교했고, 어떻게 끝났는지 진 시험까지 모두 적습니다.',
+pgH:'첫날부터 지금까지, 날짜별 기록.',
+n6:'공개 시험 데이터',
+n5:'시험과 판정기는 저희가 만들었고 외부 검토는 아직 받지 않았습니다. 실제 보드 시험도 아직 하지 않았습니다.',
+n4:'빠진 수정을 찾는 단계는 이식보다 약합니다. 첫 공개 비교에서 버전 기반 무료 도구에 뒤졌고, 라우터 SDK 커널에서 차이가 특히 컸습니다.',
+n3:'공개 평가: 제출한 261건 중 19건을 판정기가 오류로 봤습니다. 사람이 하나씩 읽어 보니 실제 오류는 10건(3.8%)이었고, 그중 9건은 고쳤습니다.',
+n2:'AI 코딩 에이전트 시험은 도중 서버가 재시작됐습니다. 이 영향을 빼면 95분이 아니라 약 88분으로 추정합니다.',
+n1:'NXP 시험: 패치하지 않은 53건 중 32건은 보드 설정이 해당 코드를 빌드하지 않아 제외했고, 나머지는 엔지니어에게 넘겼습니다. 이 커널은 초기 개발에도 사용했지만, 297건은 이 시험에서 처음 처리했습니다.',
+gRate:'완료로 제출한 패치 중 틀린 비율',
+tm2:'95분',
+tm1:'44.6분',
+agent:'AI 코딩 에이전트',
+gTime:'소요 시간',
+gBad:'완료로 제출한 틀린 패치',
+gOk:'정상 이식',
+c1S:'Linux 6.6.163의 보안 수정 297건 전부를 NXP lf-6.6.y에 적용. 엔진 0.94.0, 2026년 12월 7일.',
+hsN:'Linux 6.6.163의 보안 수정 297건 전부를 NXP 6.6 커널에 적용한 결과, 2026년 12월 7일.',
+hs3:'릴리스 전체 처리 시간',
+hs2:'이식하고 검증한 수정',
+hs1:'틀린 패치',
+t8:'실험 기록',
 navCta:'무료 진단 요청',t1:'측정 결과',t2:'실제 스캔',t3:'작동 방식',t4:'소스 코드',t5:'CRA',t7:'현황',
 heroH:'업스트림 리눅스 보안 수정을, <span class="hl">실제로 출하하는 벤더 커널에</span> 옮깁니다.',
-heroP:'Portwright는 SoC 벤더 BSP 커널에 빠진 CVE 수정을 찾아 여러분의 트리에 하나씩 옮기고, 보드 설정에서 빌드되는지 확인합니다.',
+heroP:'Portwright는 SoC 벤더 BSP 커널에 빠진 CVE 수정을 찾아 귀사의 트리에 하나씩 옮기고, 보드 설정에서 빌드되는지 확인합니다.',
 heroPill:'CRA 취약점 신고 의무, 2026년 9월 11일부터 적용 중',heroC1:'무료 진단 요청하기',heroC2:'실제 스캔 보기',
-heroState:'여러분의 리눅스 호스트에서 돌아가는 출시 전 명령줄 도구입니다. 공개 커널 트리는 무료 진단을 받고 있습니다.',
-csT:'Raspberry Pi 커널 한 번 스캔',cs1:'브랜치에 빠져 있던 CVE 수정',cs2:'이식·빌드·업스트림 일치 확인',cs3:'이 보드에 영향 없음',cs4:'엔지니어에게 넘김',cs5:'실행 안 함: 이식 12건에서 스캔 종료',
+heroState:'귀사 내부 장비에 설치해 쓰는 출시 전 소프트웨어입니다. 첫 디자인 파트너를 모집하고 있습니다.',
+csT:'출력 예시: Raspberry Pi 커널 스캔 1회, 2026년 11월',cs1:'브랜치에 빠져 있던 CVE 수정',cs2:'이식·빌드·업스트림 일치 확인',cs3:'이 보드에 영향 없음',cs4:'엔지니어에게 넘김',cs5:'실행 안 함: 이식 12건에서 스캔 종료',
 csCost:'스캔 전체 모델 비용: 0.19달러',csLink:'보고서와 패치 보기',
-mH:'엔진 개발에 쓰지 않은 수정으로 측정했습니다.',
-mP:'모든 태스크는 벤더 트리에 그대로 적용되지 않는 업스트림 CVE 수정 1건입니다. 시스템이 성공이라고 주장했고, 보드 설정으로 컴파일되며, 자동 판정기가 그 안에서 업스트림 변경을 찾았을 때만 올바른 이식으로 셉니다. 결과 판정에 모델은 쓰지 않습니다.',
-mLoad:'수치는 평가가 내보낸 파일에서 불러옵니다. 보이지 않으면 <a href="https://team-pj-lab.github.io/live/">전체 실행, 방법, 한계</a>를 보세요.',
-c1T:'가장 최근 held-out 세트',c2T:'PortGPT와 둘 다 돌린 세트에서 비교',c2S:'세트별로 올바르게 옮긴 비율과, 틀린 패치를 끝냈다고 한 수.',
-setsH:'held-out 세트 전체를 표로 보기',vFirst:'세트별 첫 실행',vLatest:'최신 엔진',
-nFirst:'첫 실행이 가장 엄격한 수치입니다. 엔진이 그 세트를 본 적이 없을 때의 결과이고, 이후 실행은 엔진을 고친 뒤의 결과입니다.',
-nCmp:'범용 코딩 에이전트: 파일 도구와 빌드 명령 하나를 가진 범용 AI 코딩 에이전트에게 같은 예산($1.50, 40턴, 태스크당 30분)과 같은 모델로 백포팅을 맡긴 것입니다. PortGPT: 공개된 연구 시스템(OS3Lab/patch-backporting)입니다.',
-nLim:'벤치마크, 판정기, 실행은 모두 저희가 만든 것이고 저장소가 비공개라, 아직 외부에서 재현할 수 없습니다. 올바른 이식은 기준 수정과 일치하고 컴파일된다는 뜻이며, 실제 기기에서 버그가 사라졌다는 증명은 아닙니다.',
-mLink:'전체 실행, 방법, 한계',
-preH:'<b>앞서 사전등록한 실험.</b> NXP <code>linux-imx</code> <code>lf-5.15.y</code>(arm64)에서 최근 업스트림 수정 40건 중 15건이 그대로는 적용되거나 컴파일되지 않았습니다. Portwright는 15건을 모두 이식했습니다(95% 구간 80~100%). 모델 학습 시점 이후에 커밋된 수정만 썼고, 실행 전에 계획을 등록했습니다.',
-preN:'초기 파이프라인, 벤더 트리 하나. <a href="https://team-pj-lab.github.io/portwright/">방법과 두 라운드</a>',
+mH:'지금까지 측정한 결과입니다.',
+mP:'수치는 2026년 12월 24일 기준이며 제품 소개서와 같습니다. 빌드가 되고, 리눅스 stable 관리자가 만든 수정과 같은 변경이 들어 있을 때만 정상 이식으로 셉니다. 결과 판정에 AI 모델은 쓰지 않습니다.',
+
+c1T:'NXP 커널에 릴리스 하나를 통째로 적용',c2T:'공개 평가, 외부 과제 600건',c2S:'Portwright는 AI 모델 없이, 0.101.2 이전 엔진으로 실행. 2026년 12월.',
+
+
+
+
+
+
+
 rH:'공개된 벤더 커널 하나를 처음부터 끝까지 스캔한 결과.',
-rP:'Raspberry Pi <code>rpi-6.12.y</code> 브랜치 <code>2569533d</code> 커밋, <code>bcm2711_defconfig</code>(arm64), 2026년 11월. 여기 있는 것은 모두 그 스캔 한 번의 결과이며, 끝내지 못한 것도 그대로 실었습니다.',
+rP:'Raspberry Pi <code>rpi-6.12.y</code> 브랜치 <code>2569533d</code> 커밋, <code>bcm2711_defconfig</code>(arm64), 2026년 11월 21일. 초기 엔진(0.37.0)으로 만든 출력 예시이며, 끝내지 못한 것도 그대로 실었습니다.',
 th1:'판정',th2:'CVE 수',th3:'보고서에 적힌 이유',
 rr1:'적용되고, 빌드되고, 업스트림의 변경을 담고 있음',rr2:'수정 대상 파일이 벤더 defconfig에서 컴파일되지 않음',
 rr3:'CVE-2026-89556: <code>kernel/module/main.c</code>의 hunk 2개를 옮기지 못함',
@@ -695,11 +460,11 @@ pxH:'검증된 패치의 모습',pxP:'평범한 메일 형식 패치입니다. �
 f1h:'자기 패치 두 개가 서로 충돌했습니다',f1p:'CVE-2026-98682와 CVE-2026-98685는 각각은 통과했지만 둘 다 <code>cifs_remap_file_range()</code>를 고칩니다. 스캔은 뒤의 것을 앞의 패치 위에서 다시 옮겼고, 보고서에 적용 순서가 적혀 있습니다.',
 f2h:'10개가 함께 적용됩니다',f2p:'검증된 패치 10개는 스캔한 커밋 위에 <code>git am</code>으로 순서대로 적용됩니다.',
 f3h:'패치한 커널이 QEMU에서 부팅됩니다',f3p:'스캔 뒤 따로 돌린 검사에서, 기준 커널과 패치 커널을 QEMU의 Raspberry Pi 3·Pi 4 머신에서 각각 3번씩 부팅했습니다. 패치된 SMB·netfs 모듈 6개가 로드·언로드됐고, 기준 커널에 없던 새 경고는 나오지 않았습니다. QEMU용으로 장치 트리 노드 하나를 껐고, USB·이더넷·SD는 확인하지 못했습니다.',
-hH:'수정은 이미 있습니다. 여러분의 트리에 맞지 않을 뿐입니다.',
+hH:'수정은 이미 있습니다. 귀사의 트리에 맞지 않을 뿐입니다.',
 hP:'커널 CVE 팀은 stable 트리의 버그 수정에 CVE를 부여하고, stable 업데이트를 모두 받으라고 권합니다.<sup><a href="#ref1">[1]</a></sup> LTS에서 갈라져 자체 코드를 더한 벤더 커널은 그럴 수 없어서, 수정을 하나씩 이식합니다. 멀어질수록 업스트림 패치가 그대로 적용되지 않습니다.',
 s1h:'분류',s1p:'트리에 없는, CVE가 붙은 stable 수정을 찾습니다. 보드에 영향을 줄 수 없는 것은 이유를 적어 제외합니다.',
 s2h:'이식',s2p:'3-way 적용, <code>patch</code>, <code>wiggle</code>이 먼저이고, 그래도 안 되는 hunk만 LLM 에이전트가 다시 씁니다. 트리가 건너뛴 앞선 변경이 필요하면 그것부터 옮깁니다.',
-s3h:'검사',s3p:'적용되고, 여러분의 설정에서 새 경고 없이 크로스 컴파일되어야 하며, 업스트림의 변경과 비교합니다.',
+s3h:'검사',s3p:'적용되고, 귀사의 설정에서 새 경고 없이 크로스 컴파일되어야 하며, 업스트림의 변경과 비교합니다.',
 s4h:'보고',s4p:'수정마다 verified, review, not verified로 나누고, 보고서 한 줄과 VEX 진술을 만듭니다.',
 dH:'적용됐다고 고쳐진 것은 아닙니다',
 dP:'hunk가 엉뚱한 함수에 들어가도 경고 없이 적용될 수 있습니다. 이 예에서는 벤더 변경으로 줄이 밀려 <code>git apply</code>가 3줄 위에서 같은 문맥을 찾았고, 이미 lock을 잡고 있는 <code>ring_reset()</code>에 lock을 넣었습니다. Portwright는 두 함수를 모두 읽고 수정을 <code>ring_stop()</code>에 넣습니다. 깨끗한 적용은 첫 번째 검사일 뿐입니다.',
@@ -714,23 +479,23 @@ limT:'이 검사들이 아직 증명하지 못하는 것',
 lim1:'부팅만으로는 수정된 코드 경로가 실행되지 않습니다. 재현 테스트, KUnit, kselftest는 아직 돌리지 않습니다.',
 lim2:'부팅 검사는 QEMU에서 합니다. 실제 보드에서는 아직 검증하지 않았습니다.',
 lim3:'검증된 패치를 독립된 커널 엔지니어가 검토한 적은 아직 없습니다. 블라인드 검토가 다음 단계입니다.',
-pH:'여러분의 장비 밖으로 나가는 것.',
-pP:'Portwright는 여러분의 리눅스 호스트에서 돌아가는 명령줄 도구이며 호스팅 서비스가 아닙니다. 밖과 통신하는 부분은 모델뿐입니다.',
-p1t:'모델을 켜면',p1d:'패치 도구로 옮기지 못한 수정마다, 그 수정이 건드리는 벤더 파일과 수정 내용이 호스팅 LLM API로 갑니다. 트리의 나머지는 보내지 않습니다. 어느 업체인지, 데이터 조건이 어떤지는 물어보시면 알려 드립니다.',
-p2d:'아무것도 밖으로 나가지 않습니다. 결정적인 단계만 돌기 때문에 옮겨지는 수정이 줄어듭니다.',
-p3t:'아직 지원하지 않음',p3d:'직접 운영하는 모델에 Portwright를 연결하는 것.',
-p4t:'무료 진단',p4d:'공개 브랜치는 저희 장비에서 스캔하므로 소스 코드를 보내지 않아도 됩니다. 비공개 트리는 여러분의 장비에서 파일럿을 돌립니다.',
-p5t:'남는 것',p5d:'패치는 여러분의 트리에 들어가는 평범한 git 커밋입니다. Portwright를 그만 써도 받은 것은 모두 그대로 작동합니다.',
-kH:'사이버 복원력법(CRA)에서 맡는 부분.',
-kP:'EU 사이버 복원력법(CRA)에 따라 2026년 9월 11일부터 실제로 악용된 취약점을 신고해야 하고, 나머지 의무 대부분은 2027년 12월 11일부터 적용됩니다.<sup><a href="#ref2">[2]</a><a href="#ref3">[3]</a></sup> 부속서 I 2부는 제조사의 취약점 처리 요건 8가지를 정합니다. Portwright는 그중 일부의 커널 부분을 맡습니다. Portwright만으로 제품이 규정을 충족하지는 않습니다.',
+pH:'귀사의 장비 밖으로 나가는 것.',
+pP:'Portwright는 귀사의 리눅스 호스트에서 돌아가는 명령줄 도구이며 호스팅 서비스가 아닙니다. 밖과 통신하는 부분은 모델뿐입니다.',
+p1t:'모델을 켜면',p1d:'패치 도구로 옮기지 못한 수정마다, 그 수정이 건드리는 벤더 파일과 수정 내용이 귀사가 지정한 모델 주소로만 전송됩니다. 트리의 나머지는 보내지 않습니다.',
+p2d:'아무것도 밖으로 나가지 않습니다. 공개 평가 600건에서 이 모드만으로 수정의 40.3%를 정상적으로 옮겼습니다.',
+p3t:'아직 지원하지 않음',p3d:'직접 운영하는 로컬 모델. 2027년 하반기 계획입니다.',
+p4t:'무료 진단',p4d:'공개 브랜치는 저희 장비에서 스캔하므로 소스 코드를 보내지 않아도 됩니다. 비공개 트리는 귀사의 장비에서 파일럿을 돌립니다.',
+p5t:'남는 것',p5d:'패치는 귀사의 트리에 들어가는 평범한 git 커밋입니다. Portwright를 그만 써도 받은 것은 모두 그대로 작동합니다.',
+kH:'사이버복원력법(CRA)에서 맡는 부분.',
+kP:'EU 사이버복원력법(CRA)에 따라 2026년 9월 11일부터 실제로 악용된 취약점을 신고해야 하고, 나머지 의무 대부분은 2027년 12월 11일부터 적용됩니다.<sup><a href="#ref2">[2]</a><a href="#ref3">[3]</a></sup> 부속서 I 2부는 제조사의 취약점 처리 요건 8가지를 정합니다. Portwright는 패치와 초안, 기록을 준비하며, 제출과 법적 책임은 제조사에 있습니다.',
 kCap:'규정(EU) 2024/2847 부속서 I 2부, 요건은 요약한 것',kc1:'요건',kc2:'Portwright가 맡는 부분',
 part:'일부',help:'도움',inp:'입력 자료',no:'해당 없음',
-k1r:'취약점과 구성 요소를 파악하고 기록하기(SBOM 포함)',k1p:'브랜치에 빠진 커널 CVE 수정을 판정·이유와 함께 모두 적고 VEX를 만듭니다. SBOM은 만들지 않습니다.',
-k2r:'취약점을 지체 없이 해결하기(보안 업데이트 포함, 가능하면 기능 업데이트와 분리)',k2p:'수정을 보안 전용 커밋으로 옮기고 검사합니다. <code>portwright watch</code>가 새 커널 CVE를 잡습니다. 검토와 배포는 여러분의 팀이 합니다.',
+k1r:'취약점과 구성 요소를 파악하고 기록하기(SBOM 포함)',k1p:'브랜치에 빠진 커널 CVE 수정을 판정, 이유와 함께 적고, 릴리스마다 VEX와 SBOM을 만듭니다.',
+k2r:'취약점을 지체 없이 해결하기(보안 업데이트 포함, 가능하면 기능 업데이트와 분리)',k2p:'수정을 보안 전용 커밋으로 옮기고 검사합니다. <code>portwright watch</code>가 새 커널 CVE를 잡습니다. 검토와 배포는 귀사의 팀이 합니다.',
 k3r:'제품 보안을 효과적이고 정기적으로 시험·검토하기',k3p:'패치마다 적용·빌드·(선택) 부팅 검사를 기록합니다. 제품 자체의 보안 시험은 아닙니다.',
 k4r:'업데이트가 나오면 고친 취약점 정보를 공개하기',k4p:'VEX의 <code>fixed</code> 진술을 공지 자료로 쓸 수 있습니다.',
 k5r:'조율된 취약점 공개 정책을 두고 지키기',k6r:'취약점 신고를 쉽게 하기(연락처 제공 포함)',k7r:'업데이트를 안전하게 배포하기',k8r:'보안 업데이트를 지체 없이, 무료로, 안내문과 함께 배포하기',
-kN:'제14조의 실제 악용된 취약점·중대 사고 신고도 맡지 않습니다.',
+kN:'제14조의 악용된 취약점 신고는 24시간, 72시간 기한에 맞춰 초안을 준비합니다. 검토와 제출은 제조사가 하며, 법률 자문이나 신고 대행은 하지 않습니다.',
 oH:'엔지니어가 검토할 패치, 심사자가 읽을 기록.',
 o1:'신뢰 수준별로 나뉩니다. <code>verified</code> 패치는 <code>git am</code>으로 적용됩니다. <code>review</code> 패치는 고쳐서 옮긴 것이라 다른 줄이 모두 함께 오고, 엔지니어가 이름을 남기고 승인해야 수정으로 칩니다. 끝내지 못한 것은 <code>not-verified/</code>에 출발점으로만 둡니다.',
 o2:'CVE마다 판정과 이유를 적습니다. 실행하지 않은 수정과 그 이유, 시험하지 않은 항목도 적습니다.',
@@ -739,20 +504,18 @@ o4:'quilt 또는 <code>git am</code> 시리즈와 Buildroot 패치 디렉터리�
 o5:'cron이나 systemd 타이머로 돌립니다. 실행할 때마다 지난 실행 이후 공개된 커널 CVE만 골라 스캔하고, 비용 상한은 직접 정합니다.',
 stH:'Portwright의 현재 상태.',nowH:'지금 되는 것',nextH:'다음 단계',
 now1:'명령줄 도구: <code>scan</code>, <code>review</code>, <code>approve</code>, <code>vex</code>, <code>export</code>, <code>watch</code>',
-now2:'커널 5.4~6.12 시리즈, arm64 빌드',
-now3:'NXP, TI, Renesas, Marvell, ST, Rockchip, Raspberry Pi, Altera, AMD(Xilinx)의 공개 커널 트리에서 실행',
-now4:'패치·보고서·VEX 출력, 요청 시 QEMU 부팅 검사',
-next1:'실제 보드에서의 검증',next2:'독립된 커널 엔지니어의 블라인드 검토',next3:'수정된 코드 경로를 실제로 실행하는 시험',next4:'bitbake로 검증한 Yocto 레이어',next5:'32비트 ARM 등 다른 아키텍처',
-fine:'Portwright는 출시 전 소프트웨어이며 호스팅 서비스가 아닙니다. 이 페이지에 언급된 어떤 회사와도 관련이 없습니다.',
-ctH:'커널 버전을 보내 주세요. 목록을 보내 드립니다.',
-ctP:'공개 브랜치면 저희가 스캔해 빠진 CVE 수정, Portwright가 검증한 이식, VEX 파일을 보내 드립니다. 소스 코드는 필요 없습니다. 비공개 트리는 여러분의 장비에서 돌아가는 파일럿을 준비합니다.',
+now2:'Linux 5.4~6.12, 64비트 및 32비트 ARM, U-Boot',
+now3:'NXP, TI, Renesas, Marvell, Raspberry Pi, AMD Xilinx, Intel 커널에서 시험',
+now4:'패치, 보고서, VEX 출력과 요청 시 QEMU 부팅 검사',
+next1:'실제 보드 검증, 파일럿에서 귀사 하드웨어로 진행',next2:'독립된 커널 엔지니어의 블라인드 검토',next3:'수정된 코드 경로를 실제로 실행하는 시험',next4:'bitbake로 검증한 Yocto 레이어',next5:'라우터 SDK 커널에서 누락 수정 탐지 재시험',
+fine:'2026년 12월 24일 기준입니다. Portwright는 직접 설치해 쓰는 출시 전 소프트웨어이며 호스팅 서비스가 아닙니다. 이 페이지에 언급된 어떤 회사와도 관련이 없습니다.',
+ctH:'무료 진단으로 시작합니다.',
+ctP:'BSP 트리 하나를 주시면 빠진 보안 수정과 영향 여부를 보고서로 드리고, 적용 가능한 패치 일부를 함께 드립니다. 결과가 맞으면 디자인 파트너로서 무료 시범 적용을 진행하고, 이후에는 제품 릴리스(BSP 버전) 단위 연간 구독으로 계약합니다. 더 자세한 내용이나 최근 시험 데이터가 필요하시면 메일을 주세요. 정리해서 보내 드리겠습니다.',
 askT:'보내실 내용',ask1:'SoC와 보드',ask2:'BSP 브랜치·태그 또는 커널 버전',ask3:'defconfig',ask4:'아키텍처',
 mailT:'보내실 곳',mailN:'링크를 누르면 네 항목이 들어 있는 메일이 열립니다.',copy:'복사',mailBtn:'요청 메일 쓰기',
-ftBy:'<b>Portwright</b>는 <a href="https://team-pj-lab.github.io">Team PJ</a>가 만듭니다.'};
-const UI={en:{copied:'Copied',selected:'Selected',sys:{},tasks:n=>n+' tasks',set:'Set',kern:'Kernel',vend:'Vendors',wrong:'wrong',
-  correct:'ported correctly',wrongL:'wrong patches claimed as done'},
- ko:{copied:'복사됨',selected:'선택됨',sys:{'General coding agent':'범용 코딩 에이전트'},tasks:n=>n+'건',set:'세트',kern:'커널',vend:'벤더',wrong:'틀림',
-  correct:'올바르게 옮긴 수정',wrongL:'틀린 패치를 끝냈다고 한 수'}};
+ftBy:'<b>Portwright</b>는 <a href="https://team-pj-lab.github.io">TeamPJ</a>가 만듭니다.'};
+const UI={en:{copied:'Copied',selected:'Selected'},
+ ko:{copied:'복사됨',selected:'선택됨'}};
 const EN={},nodes=$$('[data-i18n]');
 nodes.forEach(el=>{const k=el.dataset.i18n;if(!(k in EN))EN[k]=el.innerHTML});
 let lang='en';const onLang=[];
@@ -787,64 +550,11 @@ addEventListener('scroll',()=>{if(!tick)tick=requestAnimationFrame(mark)},{passi
     requestAnimationFrame(step)},450);
 })();
 
-/* ---------- results: every number is read from the file the evaluation publishes ---------- */
-(()=>{
-  const box=$('#m-box'),load=$('#m-load'),kp=$('#m-kpis'),scope=$('#m-scope'),c1=$('#c1'),c1s=$('#c1-sub'),c2=$('#c2'),sets=$('#m-sets'),total=$('#m-total'),stats=$('#stats');
-  let D=null,V=1,shown=false;
-  const L=o=>(o&&(o[lang]||o.en))||'';
-  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const el=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e};
-  const sys=n=>esc(UI[lang].sys[n]||n);
-  const parse=sub=>{const p=String(sub||'').split(' · ');return{n:parseInt(p[0],10)||0,k:p[1]||'',v:p[2]||''}};
-  const grp=(b,v,label)=>{const va=(b.variants||[])[v]||(b.variants||[])[0];return va&&va.groups.find(g=>g.label===label)};
-  const bar=(g,name)=>g&&g.bars.find(x=>x.name===name);
-  const ORDER=['Portwright','PortGPT','General coding agent'];
-  const bline=(name,val,max,text,cls)=>{const r=el('div','bar'+(name==='Portwright'?' me':'')+(cls?' '+cls:''));
-    r.append(el('span','who',sys(name)));const tr=el('span','trk'),f=el('span','fil');f.dataset.w=max?Math.max(0,Math.min(100,val/max*100)).toFixed(2):'0';tr.append(f);r.append(tr);
-    r.append(el('span','v'+(cls==='wr'&&+text===0?' zero':''),esc(text)));return r};
-  const grow=root=>{const fs=$$('.fil',root);const go=()=>fs.forEach(f=>f.style.width=f.dataset.w+'%');
-    if(RM||shown){go();return}requestAnimationFrame(()=>requestAnimationFrame(go))};
-  function draw(){
-    if(!D)return;const U=UI[lang],B=D.blocks.filter(b=>b.type==='bars');const [cor,wro]=B;
-    /* KPIs straight from the file */
-    kp.textContent='';D.kpis.slice(0,4).forEach((k,i)=>{const d=el('div');d.append(el('dt',null,esc(k.value)),el('dd','lb',esc(L(k.label))),el('dd','nt',esc(L(k.note))));kp.append(d)});
-    scope.textContent=L(D.kpi_scope);
-    /* chart 1: newest set */
-    const g0=(cor.variants[V]||cor.variants[0]).groups[0],w0=grp(wro,V,g0.label),n0=parse(g0.sub).n;
-    c1s.textContent=g0.label+', '+parse(g0.sub).k+', '+U.tasks(n0);
-    c1.textContent='';
-    const gA=el('div','grp');gA.append(el('span','gl','<b>'+esc(U.correct)+'</b>'));
-    const gB=el('div','grp');gB.append(el('span','gl','<b>'+esc(U.wrongL)+'</b>'));
-    ORDER.forEach(n=>{const x=bar(g0,n),y=bar(w0,n);if(x)gA.append(bline(n,parseFloat(x.text),n0,x.text));if(y)gB.append(bline(n,+y.text,n0,y.text,'wr'))});
-    c1.append(gA,gB);grow(c1);
-    /* chart 2: sets where PortGPT ran */
-    c2.textContent='';
-    cor.variants[V].groups.filter(g=>bar(g,'PortGPT')).forEach(g=>{const p=parse(g.sub),w=grp(wro,V,g.label),gr=el('div','grp');
-      gr.append(el('span','gl','<b>'+esc(g.label)+'</b>'+esc(p.k)+', '+esc(U.tasks(p.n))));
-      ['Portwright','PortGPT'].forEach(n=>{const x=bar(g,n),y=bar(w,n);if(x)gr.append(bline(n,x.v,100,x.text+(y?', '+y.text+' '+U.wrong:''),''))});
-      c2.append(gr)});
-    grow(c2);
-    /* full table */
-    sets.textContent='';
-    const all=[];cor.variants[V].groups.forEach(g=>g.bars.forEach(x=>{if(!all.includes(x.name))all.push(x.name)}));
-    const order=ORDER.filter(n=>all.includes(n)).concat(all.filter(n=>!ORDER.includes(n)));
-    const h=el('thead'),r0=el('tr');[U.set,U.kern,U.vend].forEach(x=>r0.append(el('th',null,esc(x))));order.forEach(n=>r0.append(el('th','n'+(n==='Portwright'?' self':''),sys(n))));h.append(r0);sets.append(h);
-    const b2=el('tbody');
-    cor.variants[V].groups.forEach(g=>{const p=parse(g.sub),r=el('tr'),w=grp(wro,V,g.label);
-      r.append(el('td','mono',esc(g.label)),el('td',null,esc(p.k)+'<span class="sub2">'+esc(U.tasks(p.n))+'</span><span class="sub2 vm">'+esc(p.v)+'</span>'),el('td',null,esc(p.v)));
-      order.forEach(n=>{const x=bar(g,n),y=bar(w,n),c=el('td','n'+(n==='Portwright'?' self':''));
-        c.innerHTML=x?'<b>'+esc(x.text)+'</b><span class="sub2 '+(y&&y.text==='0'?'zero':'bad-n')+'">'+(y?esc(y.text)+' '+U.wrong:'')+'</span>':'<span class="sub2">–</span>';r.append(c)});
-      b2.append(r)});
-    sets.append(b2);
-    total.textContent=L(wro.sub);
-    /* one line in the hero */
-    stats.textContent='';D.kpis.slice(0,3).forEach(k=>{const d=el('div');d.append(el('b',null,esc(k.value)),el('span',null,esc(L(k.label))));stats.append(d)});stats.hidden=!D.kpis.length;
-    box.hidden=false;load.hidden=true;shown=true;
-  }
-  $$('.seg button').forEach(b=>b.addEventListener('click',()=>{V=+b.dataset.v;$$('.seg button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));draw()}));
-  onLang.push(draw);
-  if(window.fetch)fetch('/live/data/portwright.json').then(r=>r.ok?r.json():null).then(d=>{if(d&&Array.isArray(d.blocks)&&d.blocks.length>1&&Array.isArray(d.kpis)){D=d;draw()}}).catch(()=>{});
-})();
+/* ---------- results: bars drawn from the markup ---------- */
+$$('.fil').forEach(f=>{const go=()=>f.style.width=f.dataset.w+'%';RM?go():requestAnimationFrame(()=>requestAnimationFrame(go))});
+
+/* ---------- log: the newest entries of progress.json ---------- */
+fetch('progress.json').then(r=>r.json()).then(d=>{const draw=()=>drawLog($('#tl'),d.entries.slice(0,6),lang);onLang.push(draw);draw()}).catch(()=>{});
 
 /* ---------- initial language ---------- */
 let init='en';
