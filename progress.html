@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portwright test log: every test since 8 November 2026</title>
+<meta name="description" content="Every Portwright test by date since day one: what was tested, what it was compared with and how it ended, including the tests we lost.">
+<meta name="theme-color" content="#0A0F15">
+<meta property="og:site_name" content="Portwright by TeamPJ">
+<meta property="og:title" content="Portwright test log">
+<meta property="og:description" content="Every test by date since 8 November 2026, including the ones we lost.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://team-pj-lab.github.io/portwright-site/progress.html">
+<meta property="og:image" content="https://team-pj-lab.github.io/portwright-site/og.png">
+<link rel="canonical" href="https://team-pj-lab.github.io/portwright-site/progress.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F1B2A'/%3E%3Cpath d='M9 24V8h8a5 5 0 0 1 0 10h-8' fill='none' stroke='%23E8590C' stroke-width='3.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Portwright by TeamPJ"><b>Portwright</b><span>by TeamPJ</span></a>
+    <nav class="nav" aria-label="Sections"><a href="index.html" data-ko="제품 소개">Product</a><a href="#log" data-ko="날짜별 기록">By date</a><a href="#curve" data-ko="엔진 변화">Engine over time</a><a href="#runs" data-ko="전체 실행">All runs</a></nav>
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-lang-btn="en" aria-pressed="true">EN</button><button type="button" data-lang-btn="ko" aria-pressed="false">KO</button></div>
+    <a class="btn go" href="index.html#contact" data-ko="무료 진단 요청">Request an assessment</a>
+  </div>
+</header>
+<main>
+<section>
+  <div class="wrap">
+    <div class="head" style="margin-bottom:0">
+      <h1 style="font-size:clamp(2.2rem,4vw,3.3rem)" data-ko="첫날부터 지금까지의 시험 기록">Every test since day one</h1>
+      <p class="lede" data-ko="Portwright는 2026년 11월 8일에 시작했습니다. 이 페이지는 어떤 시험을 했고, 무엇과 비교했고, 어떻게 끝났는지를 날짜순으로 적습니다. 진 시험도 지우지 않습니다.">Portwright started on 8 November 2026. This page records each test by date: what was tested, what it was compared with and how it ended. Tests we lost stay on the page.</p>
+    </div>
+  </div>
+</section>
+<section id="log" class="alt">
+  <div class="wrap">
+    <div class="head"><h2 data-ko="날짜별 기록">By date</h2></div>
+    <div class="key-note"><span><i style="background:linear-gradient(90deg,var(--signal),var(--signal-2))"></i><span data-ko="Portwright 정상 이식">Portwright, ported correctly</span></span><span><i style="background:#7C8896"></i><span data-ko="다른 도구 정상 이식">Other tool, ported correctly</span></span><span><i style="background:var(--bad)"></i><span data-ko="완료로 제출했지만 틀린 패치">Reported as done but wrong</span></span></div>
+    <div class="seg" role="group" aria-label="Order" style="margin-bottom:1rem"><button type="button" data-o="0" aria-pressed="true" data-ko="최신순">Newest first</button><button type="button" data-o="1" aria-pressed="false" data-ko="처음부터">From day one</button></div>
+    <ol class="tl" id="tl"></ol>
+    <noscript><p><a href="progress.json">progress.json</a></p></noscript>
+    <ul class="notes">
+      <li data-ko="막대의 전체 길이는 그 시험의 수정 수입니다. 빈 부분은 도구가 완료했다고 하지 않은 수정입니다.">A full bar is every fix in that test. The empty part is fixes the tool did not report as done.</li>
+      <li data-ko="정상 여부는 저희가 만든 자동 판정기가 정합니다. 외부 검토는 아직 받지 않았고, 실제 보드 시험도 하지 않았습니다.">Our own automated checker decides what is correct. It has not been reviewed externally, and nothing has been tested on a real board yet.</li>
+      <li data-ko="AI 코딩 에이전트는 파일 도구와 빌드 명령을 가진 범용 에이전트입니다. PortGPT와 TSBPort는 공개된 연구 도구이고, git am -3는 표준 git 명령입니다.">The AI coding agent is a general-purpose agent with file tools and a build command. PortGPT and TSBPort are published research tools. git am -3 is the standard git command.</li>
+    </ul>
+  </div>
+</section>
+<section id="curve">
+  <div class="wrap">
+    <div class="head"><h2 data-ko="같은 수정 100건으로 본 엔진의 변화">The engine over time, on the same 100 fixes</h2><p class="lede" data-ko="개발하면서 반복해서 쓰는 Linux 5.10 수정 100건 중 정상 이식한 수입니다. 개발에 쓰는 세트라서 위 시험들보다 후한 수치입니다.">Fixes ported correctly out of 100 Linux 5.10 fixes that we reuse during development. Because we develop against this set, it is more flattering than the tests above.</p></div>
+    <div class="plot" id="plot"></div>
+  </div>
+</section>
+<section id="runs" class="alt">
+  <div class="wrap">
+    <div class="head"><h2 data-ko="시험 세트의 전체 실행 목록">Every complete run on the test sets</h2><p class="lede" id="runs-p"></p></div>
+    <details class="more"><summary data-ko="표 펼치기">Open the table</summary><div class="tw"><table id="rt"></table></div></details>
+    <ul class="notes"><li data-ko="날짜는 UTC라서 위 기록(한국 시간)과 하루 다를 수 있습니다. 이 표와 그래프는 저장소가 내보내는 평가 파일에서 불러옵니다. 공개 평가와 탐지 시험은 아래 공개 시험 데이터에 있습니다.">Dates are in UTC and can differ by a day from the log above, which uses Korean time. The table and chart load from the file our repository publishes. The public evaluation and the detection tests are in the public test data below.</li>
+    <li><a href="https://team-pj-lab.github.io/portwright-data" data-ko="공개 시험 데이터">Public test data</a></li></ul>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><div><p><b>Portwright</b> by <a href="https://team-pj-lab.github.io">TeamPJ</a></p><p>© 2026 TeamPJ</p></div><p><a href="mailto:pj.southkorea@gmail.com">pj.southkorea@gmail.com</a></p></div></footer>
+<script src="log.js"></script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const nodes=$$('[data-ko]').map(e=>[e,e.textContent,e.dataset.ko]);
+let lang='en',order=0,P=null,L=null;
+const NS='http://www.w3.org/2000/svg';
+const sv=(t,a,x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;return e};
+function log(){if(P)drawLog($('#tl'),order?[...P.entries].reverse():P.entries,lang)}
+function live(){
+  if(!L)return;const ko=lang==='ko';
+  const ln=L.blocks.find(b=>b.type==='line'),W=1000,H=330,l=44,r=30,top=26,bot=34;
+  const ts=ln.series.flatMap(s=>s.points.map(p=>Date.parse(p.t+'Z'))),a=Math.min(...ts),b=Math.max(...ts);
+  const X=t=>l+(t-a)/(b-a)*(W-l-r),Y=v=>top+(90-v)/40*(H-top-bot);
+  const g=sv('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':ln.sub.en});
+  [50,60,70,80,90].forEach(v=>{g.append(sv('line',{x1:l,x2:W-r,y1:Y(v),y2:Y(v),stroke:'rgba(255,255,255,.08)'}),sv('text',{x:l-10,y:Y(v)+4,'text-anchor':'end'},v))});
+  ['2026-11-20','2026-11-25','2026-11-30','2026-12-05'].forEach(d=>g.append(sv('text',{x:X(Date.parse(d)),y:H-8,'text-anchor':'middle'},d.slice(5).replace('-','. '))));
+  ln.series.forEach((s,i)=>{const c=i?'#9AA8B8':'#FF8A2A',pt=s.points.map(p=>[X(Date.parse(p.t+'Z')),Y(p.v),p]);
+    g.append(sv('polyline',{points:pt.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' '),fill:'none',stroke:c,'stroke-width':2.5,'stroke-linejoin':'round'}));
+    pt.forEach(p=>{const o=sv('circle',{cx:p[0],cy:p[1],r:3.6,fill:c});o.append(sv('title',{},p[2].t.slice(0,10)+' · '+p[2].tip));g.append(o)});
+    const f=pt[0],z=pt[pt.length-1];
+    if(!i)g.append(sv('text',{x:f[0]+8,y:f[1]+18,class:'val'},f[2].v),sv('text',{x:z[0],y:Y(88),'text-anchor':'end',class:'val'},z[2].v+(ko?'  AI 모델 사용':'  with an AI model')));
+    else g.append(sv('text',{x:z[0]+10,y:z[1]+5,class:'val'},z[2].v+(ko?'  AI 모델 없이':'  no AI model')))});
+  $('#plot').replaceChildren(g);
+  const tb=L.blocks.filter(b=>b.type==='table').pop(),pick=[0,1,2,3,5,6,8,9],mk=(t,x,c)=>{const e=document.createElement(t);if(c)e.className=c;e.textContent=x;return e};
+  const hd=ko?['날짜(UTC)','세트','도구','버전','수정 수','제출','정상','오류']:['Date (UTC)','Set','Tool','Version','Fixes','Reported done','Correct','Wrong'];
+  const T=$('#rt'),h=document.createElement('thead'),hr=document.createElement('tr'),y=document.createElement('tbody');
+  hd.forEach((x,i)=>hr.append(mk('th',x,i>3?'n':'')));h.append(hr);
+  tb.rows.forEach(r=>{const tr=document.createElement('tr');pick.forEach((k,i)=>{let v=r[k];if(k===2){const m=/no model/.test(v)&&/^Portwright/.test(v);v=String(v).split(' · ')[0];v=v.replace('General coding agent',ko?'AI 코딩 에이전트':'AI coding agent');if(m)v+=ko?' (모델 없음)':' (no model)'}
+    tr.append(mk('td',v,(i>3?'n':'')+(k===9&&+v>0?' bad-n':'')+(k===0||k===1?' mono':'')))});y.append(tr)});
+  T.replaceChildren(h,y);
+  $('#runs-p').textContent=ko?`${L.through}까지 완주한 ${tb.rows.length}회입니다. 개발용 실행은 넣지 않았습니다.`:`${tb.rows.length} runs up to ${L.through}. Development runs are not included.`;
+}
+function set(l,save){lang=l==='ko'?'ko':'en';document.documentElement.lang=lang;nodes.forEach(([e,en,k])=>e.textContent=lang==='ko'?k:en);
+  $$('[data-lang-btn]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.langBtn===lang)));log();live();if(save)try{localStorage.setItem('pw-lang',lang)}catch(e){}}
+$$('[data-lang-btn]').forEach(b=>b.addEventListener('click',()=>set(b.dataset.langBtn,true)));
+$$('[data-o]').forEach(b=>b.addEventListener('click',()=>{order=+b.dataset.o;$$('[data-o]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));log()}));
+let init='en';try{init=new URLSearchParams(location.search).get('lang')||localStorage.getItem('pw-lang')||'en'}catch(e){}
+set(init,false);
+fetch('progress.json').then(r=>r.json()).then(d=>{P=d;log()});
+fetch('/live/data/portwright.json').then(r=>r.json()).then(d=>{L=d;live()}).catch(()=>{$('#curve').hidden=$('#runs').hidden=true});
+})();
+</script>
+</body>
+</html>
