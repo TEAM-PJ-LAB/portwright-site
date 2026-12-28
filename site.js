@@ -124,13 +124,17 @@
       const r = story.getBoundingClientRect(), span = r.height - stage.offsetHeight;
       return shape((span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0) * N);
     };
-    const frame = () => {
+    /* the drawing follows the scroll position with a short lag, measured in time, not in frames:
+       a browser that draws only now and then (a background tab, a power-saving phone) still arrives at once */
+    let last = 0;
+    const frame = (now) => {
       raf = 0;
+      const dt = last ? Math.min(1000, now - last) : 16;
       const d = target - cur;
-      cur = Math.abs(d) < .002 ? target : cur + d * .2;
+      cur = Math.abs(d) < .002 ? target : cur + d * (1 - Math.exp(-dt / 90));
       draw(cur);
       show(Math.round(cur));
-      if (cur !== target) raf = requestAnimationFrame(frame);
+      if (cur !== target) { last = now; raf = requestAnimationFrame(frame); } else last = 0;
     };
     const move = () => { target = wanted(); if (!raf) raf = requestAnimationFrame(frame); };
     measure();
