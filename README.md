@@ -56,4 +56,4 @@ When a new version of the documents is written, add a `doc` entry. The chart and
 
 ### Languages
 
-English is at `/`, Korean at `/ko/`. A first visit follows the browser's language; the EN and KO links store the reader's choice in the browser (`pw-lang`) and that choice wins from then on. `?lang=en` or `?lang=ko` on any page does the same.
+English is at `/`, Korean at `/ko/`. A first visit follows the language the company site last showed (`pj-lang`, same host) or else the browser's language; the EN and KO links store the reader's choice in the browser (`pw-lang`) and that choice wins from then on. `?lang=en` or `?lang=ko` on any page does the same.

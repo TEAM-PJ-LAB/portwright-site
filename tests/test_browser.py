@@ -130,6 +130,21 @@ def test_first_visit_follows_the_browser_language(open_page, base):
     assert page.url == base + "ko/" and page.evaluate("localStorage.getItem('pw-lang')") == "ko"
 
 
+def test_language_follows_the_company_site_until_the_reader_chooses_here(base, browser):
+    """Both sites are on one host. The company site stores the language it showed as pj-lang."""
+    ctx = browser.new_context(locale="en-US")
+    ctx.add_init_script("try { if (!sessionStorage.getItem('seeded')) { localStorage.setItem('pj-lang', 'ko'); sessionStorage.setItem('seeded', '1') } } catch (e) {}")
+    page = ctx.new_page()
+    page.goto(base + "#cra", wait_until="networkidle")
+    assert page.url == base + "ko/#cra", "an English browser that read the company site in Korean gets Korean here"
+    page.locator(".lang a[data-lang='en']").click()
+    page.wait_for_url(base)
+    assert page.evaluate("[localStorage.getItem('pw-lang'), localStorage.getItem('pj-lang')]") == ["en", "ko"]
+    page.goto(base + "progress.html", wait_until="networkidle")
+    assert page.url == base + "progress.html", "the choice made here wins"
+    ctx.close()
+
+
 def test_a_broken_stored_value_cannot_cause_a_redirect_loop(open_page, base, browser):
     ctx = browser.new_context(locale="en-US")
     ctx.add_init_script("try { localStorage.setItem('pw-lang', 'fr') } catch (e) {}")

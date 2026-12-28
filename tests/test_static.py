@@ -345,8 +345,10 @@ def test_the_privacy_note_stays_true():
     js = read("site.js")
     head_scripts = "".join(re.findall(r"<script>(.*?)</script>", read("index.html") + read("progress.html"), re.S))
     assert "document.cookie" not in js + head_scripts
-    keys = set(re.findall(r"localStorage\.(?:get|set)Item\(\"([^\"]+)\"", head_scripts)) | set(re.findall(r"localStorage\.\w+\('([^']+)'", js))
-    assert keys == {"pw-lang"}, keys
+    written = set(re.findall(r"localStorage\.setItem\(\"([^\"]+)\"", head_scripts)) | set(re.findall(r"localStorage\.setItem\('([^']+)'", js))
+    assert written == {"pw-lang"}, written
+    read_only = set(re.findall(r"localStorage\.getItem\(\"([^\"]+)\"", head_scripts)) | set(re.findall(r"localStorage\.getItem\('([^']+)'", js))
+    assert read_only == {"pw-lang", "pj-lang"}, "pj-lang is the company site's own language choice, on the same host; it is read, never written"
     assert "sessionStorage" not in js + head_scripts and "indexedDB" not in js + head_scripts
     fetched = set(re.findall(r"fetch\('([^']+)'", js))
     assert fetched == {"/live/data/portwright.json"}, "only the team's own data file is fetched, from the same host"
