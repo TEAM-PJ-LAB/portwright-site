@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-alt="ko/">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -10,6 +10,8 @@
 <meta property="og:title" content="Portwright by TeamPJ: security backports for vendor BSP kernels">
 <meta property="og:description" content="Upstream Linux security fixes, ported to the vendor kernel you ship. Patches, a verdict and a reason for every CVE, and a VEX file.">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
 <meta property="og:url" content="https://team-pj-lab.github.io/portwright-site/">
 <meta property="og:image" content="https://team-pj-lab.github.io/portwright-site/og.png">
 <meta property="og:image:width" content="1200">
@@ -23,26 +25,36 @@
 {"@type":"SoftwareApplication","@id":"https://team-pj-lab.github.io/portwright-site/#software","name":"Portwright by TeamPJ","alternateName":"Portwright","url":"https://team-pj-lab.github.io/portwright-site/","image":"https://team-pj-lab.github.io/portwright-site/og.png","applicationCategory":"SecurityApplication","operatingSystem":"Linux","description":"Portwright by TeamPJ finds the CVE fixes a SoC vendor BSP kernel is missing, ports each one to that kernel, checks that it applies and builds under the board configuration, and writes the patches, a report and a VEX file.","author":{"@type":"Organization","@id":"https://team-pj-lab.github.io/#organization","name":"TeamPJ","alternateName":"Team PJ","url":"https://team-pj-lab.github.io/"}}
 ]}
 </script>
+<!-- build:faq-ld -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "Is Portwright a hosted service?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is a command-line tool that you install on a Linux x86-64 host of your own, with two or more CPU cores and no GPU. It needs git, the kernel's usual build tools and a cross compiler for your target. It is not a new operating system: it works on the vendor BSP you already ship."}}, {"@type": "Question", "name": "Does my kernel source leave my network?", "acceptedAnswer": {"@type": "Answer", "text": "Not unless you turn the model on. With --no-llm nothing leaves the machine. With the model on, only the vendor files a fix touches and the fix itself go to the model endpoint you choose. A model that you host yourself is not supported yet. It is planned for the second half of 2027."}}, {"@type": "Question", "name": "Which kernels does it support?", "acceptedAnswer": {"@type": "Answer", "text": "Linux 5.4 to 6.12 on 64-bit and 32-bit ARM, and U-Boot. It has been tested on kernels from NXP, TI, Renesas, Marvell, Raspberry Pi, AMD Xilinx and Intel. On 4.4 and 4.19 router SDK kernels, the step that finds missing fixes failed. The cause has been fixed, but those kernels have not been retested."}}, {"@type": "Question", "name": "How do I know a patch is right?", "acceptedAnswer": {"@type": "Answer", "text": "A patch is marked verified only if it applies to a clean checkout, every file it touches builds under your defconfig with no new warning, and it contains the change upstream made. A patch that had to be adapted is marked review and comes with every line that differs. These checks do not run the fixed code, and no independent kernel engineer has reviewed the patches yet."}}, {"@type": "Question", "name": "How is this different from a CVE scanner or a CRA compliance platform?", "acceptedAnswer": {"@type": "Answer", "text": "Those tell you which vulnerabilities affect you. They do not produce the fix for your vendor kernel. Portwright ports the fix, checks it, and writes the VEX and the records from the result. At finding which fixes are missing, free scanners did better than Portwright in our tests. The test log has each result."}}, {"@type": "Question", "name": "Does Portwright make my product CRA compliant?", "acceptedAnswer": {"@type": "Answer", "text": "Not by itself. It covers part of the vulnerability handling in Annex I, Part II, as the table above shows. It drafts the 24-hour and 72-hour notifications, and you review and submit them. Risk assessment, the conformity path and the declaration are in development for 2027. We do not give legal advice."}}, {"@type": "Question", "name": "Does the CRA apply to my product?", "acceptedAnswer": {"@type": "Answer", "text": "The regulation covers products with digital elements placed on the EU market. Routers, modems for internet connection and switches are listed in Annex III as important products, Class I. Whether and how it applies to your product is a question for your own counsel."}}, {"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "The assessment and the pilot are free. After the pilot, Portwright is licensed as an annual subscription per product release, meaning per BSP version, so the cost does not rise with the number of CVEs. Write to us for a quote."}}, {"@type": "Question", "name": "Is this related to other products called Portwright?", "acceptedAnswer": {"@type": "Answer", "text": "No. Portwright by TeamPJ is not related to other projects or companies that use the name."}}]}</script>
+<!-- /build:faq-ld -->
 <link rel="canonical" href="https://team-pj-lab.github.io/portwright-site/">
+<link rel="alternate" hreflang="en" href="https://team-pj-lab.github.io/portwright-site/">
+<link rel="alternate" hreflang="ko" href="https://team-pj-lab.github.io/portwright-site/ko/">
+<link rel="alternate" hreflang="x-default" href="https://team-pj-lab.github.io/portwright-site/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F1B2A'/%3E%3Cpath d='M9 24V8h8a5 5 0 0 1 0 10h-8' fill='none' stroke='%23E8590C' stroke-width='3.5'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="preload" href="fonts/manrope-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<!-- build:preload-ko -->
 <link rel="stylesheet" href="style.css">
+<script>(function(){var d=document.documentElement;d.className="js";try{var u=new URLSearchParams(location.search),q=u.get("lang"),s=localStorage.getItem("pw-lang");if(q==="ko"||q==="en"){s=q;localStorage.setItem("pw-lang",q);u.delete("lang");history.replaceState(null,"",location.pathname+(u.toString()?"?"+u:"")+location.hash)}var w=s==="ko"||s==="en"?s:(navigator.language||"").slice(0,2)==="ko"?"ko":"en";if(w!==d.lang)location.replace(d.getAttribute("data-alt")+location.hash)}catch(e){}})()</script>
+<script src="site.js" defer></script>
 </head>
 <body>
+<a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#" aria-label="Portwright by TeamPJ"><b>Portwright</b><span>by TeamPJ</span></a>
-    <nav class="nav" aria-label="Sections">
-      <a href="#results" data-i18n="t1">Results</a><a href="progress.html" data-i18n="t8">Test log</a><a href="#scan" data-i18n="t2">Sample scan</a><a href="#how" data-i18n="t3">How it works</a><a href="#data" data-i18n="t4">Your code</a><a href="#cra" data-i18n="t5">The CRA</a><a href="#status" data-i18n="t7">Status</a>
+    <a class="brand" href="./" aria-label="Portwright by TeamPJ"><b>Portwright</b><span>by TeamPJ</span></a>
+    <nav class="nav" id="nav" aria-label="Sections" data-i18n-attrs="aria-label=navLabel">
+      <a href="#results" data-i18n="t1">Results</a><a href="progress.html" data-i18n="t8">Test log</a><a href="#scan" data-i18n="t2">Sample scan</a><a href="#how" data-i18n="t3">How it works</a><a href="#data" data-i18n="t4">Your code</a><a href="#cra" data-i18n="t5">The CRA</a><a href="#status" data-i18n="t7">Status</a><a href="#faq" data-i18n="t9">FAQ</a>
+      <a class="btn go nav-cta" href="#contact" data-i18n="heroC1">Request a free assessment</a>
     </nav>
-    <div class="lang" role="group" aria-label="Language"><button type="button" data-lang-btn="en" aria-pressed="true">EN</button><button type="button" data-lang-btn="ko" aria-pressed="false">KO</button></div>
-    <a class="btn go" href="#contact" data-i18n="navCta">Request an assessment</a>
+    <div class="lang" role="group" aria-label="Language" data-i18n-attrs="aria-label=langLabel"><a data-lang="en" href="./" hreflang="en" lang="en" aria-current="true">EN</a><a data-lang="ko" href="ko/?lang=ko" hreflang="ko" lang="ko">KO</a></div>
+    <a class="btn go top-cta" href="#contact" data-i18n="navCta">Request an assessment</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu" data-i18n-attrs="aria-label=menu"><span></span></button>
   </div>
 </header>
 
-<main>
+<main id="main">
 <section class="hero">
   <div class="wrap">
     <div class="hero-copy">
@@ -59,14 +71,14 @@
         <div><b data-i18n="tm1">44.6 min</b><span data-i18n="hs3">for the whole release</span></div>
       </div>
       <p class="state" data-i18n="hsN">All 297 security fixes of Linux 6.6.163 on NXP's 6.6 kernel, 7 December 2026.</p>
-      <p class="state" data-i18n="heroState">A pre-release tool that you install and run on your own infrastructure. We are looking for our first design partners.</p>
+      <p class="state" data-i18n="heroState">Built for manufacturers that sell routers, switches, gateways and other connected devices in the EU on a vendor kernel. Pre-release: you install and run it on your own infrastructure, and we are looking for our first design partners.</p>
     </div>
     <figure class="card-scan" aria-labelledby="cs-t">
       <div class="cs-head">
-        <h3 id="cs-t" data-i18n="csT">Sample output: one scan of a Raspberry Pi kernel, November 2026</h3>
+        <h2 id="cs-t" data-i18n="csT">Sample output: one scan of a Raspberry Pi kernel, November 2026</h2>
         <div class="chips"><code>rpi-6.12.y</code><code>bcm2711_defconfig</code><code>arm64</code></div>
       </div>
-      <div class="stack" aria-hidden="true"><i class="k-ok" data-w="10"></i><i class="k-na" data-w="14"></i><i class="k-rev" data-w="2"></i><i class="k-skip" data-w="40"></i></div>
+      <div class="stack" aria-hidden="true"><i class="k-ok" style="--n:10"></i><i class="k-na" style="--n:14"></i><i class="k-rev" style="--n:2"></i><i class="k-skip" style="--n:40"></i></div>
       <ul class="rows">
         <li class="total"><span class="n" data-count="66">66</span><span class="l" data-i18n="cs1">CVE fixes the branch was missing</span></li>
         <li class="ok"><span class="n" data-count="10">10</span><span class="l" data-i18n="cs2">ported, built, matched upstream</span><span class="seal"><b>verified</b></span></li>
@@ -83,38 +95,38 @@
   <div class="wrap">
     <div class="head">
       <h2 data-i18n="mH">What we have measured so far.</h2>
-      <p class="lede" data-i18n="mP">Figures are as of 24 December 2026 and match our product brief. A port counts as correct only if it builds and carries the same change as the fix made by the Linux stable maintainers. No AI model judges any result.</p>
+      <p class="lede" data-i18n="mP">Figures are as of 24 December 2026 and match our <a href="https://team-pj-lab.github.io/assets/deck/Portwright_Product_Brief_EN.pdf">product brief</a>. A port counts as correct only if it builds and carries the same change as the fix made by the Linux stable maintainers. No AI model judges any result.</p>
     </div>
     <div class="charts">
       <div class="chart"><h3 data-i18n="c1T">A whole release on an NXP kernel</h3><span class="sub" data-i18n="c1S">All 297 security fixes of Linux 6.6.163 on NXP lf-6.6.y. Engine 0.94.0, 7 December 2026.</span>
         <div class="bars">
           <div class="grp"><span class="gl"><b data-i18n="gOk">Ported correctly</b></span>
-            <div class="bar me"><span class="who">Portwright</span><span class="trk"><span class="fil" data-w="82.2"></span></span><span class="v">244</span></div>
-            <div class="bar"><span class="who" data-i18n="agent">AI coding agent</span><span class="trk"><span class="fil" data-w="66"></span></span><span class="v">196</span></div></div>
+            <div class="bar me"><span class="who">Portwright</span><span class="trk"><span class="fil" style="--w:82.2%"></span></span><span class="v">244</span></div>
+            <div class="bar"><span class="who" data-i18n="agent">AI coding agent</span><span class="trk"><span class="fil" style="--w:66%"></span></span><span class="v">196</span></div></div>
           <div class="grp"><span class="gl"><b data-i18n="gBad">Wrong patches reported as done</b></span>
-            <div class="bar me wr"><span class="who">Portwright</span><span class="trk"><span class="fil" data-w="0"></span></span><span class="v zero">0</span></div>
-            <div class="bar wr"><span class="who" data-i18n="agent">AI coding agent</span><span class="trk"><span class="fil" data-w="26.6"></span></span><span class="v">79</span></div></div>
+            <div class="bar me wr"><span class="who">Portwright</span><span class="trk"><span class="fil" style="--w:0%"></span></span><span class="v zero">0</span></div>
+            <div class="bar wr"><span class="who" data-i18n="agent">AI coding agent</span><span class="trk"><span class="fil" style="--w:26.6%"></span></span><span class="v">79</span></div></div>
           <div class="grp"><span class="gl"><b data-i18n="gTime">Time</b></span>
-            <div class="bar me"><span class="who">Portwright</span><span class="trk"><span class="fil" data-w="46.9"></span></span><span class="v" data-i18n="tm1">44.6 min</span></div>
-            <div class="bar"><span class="who" data-i18n="agent">AI coding agent</span><span class="trk"><span class="fil" data-w="100"></span></span><span class="v" data-i18n="tm2">95 min</span></div></div>
+            <div class="bar me"><span class="who">Portwright</span><span class="trk"><span class="fil" style="--w:46.9%"></span></span><span class="v" data-i18n="tm1">44.6 min</span></div>
+            <div class="bar"><span class="who" data-i18n="agent">AI coding agent</span><span class="trk"><span class="fil" style="--w:100%"></span></span><span class="v" data-i18n="tm2">95 min</span></div></div>
         </div></div>
       <div class="chart"><h3 data-i18n="c2T">Public evaluation, 600 external tasks</h3><span class="sub" data-i18n="c2S">Portwright ran without an AI model, on an engine before 0.101.2. December 2026.</span>
         <div class="bars">
           <div class="grp"><span class="gl"><b data-i18n="gOk">Ported correctly</b></span>
-            <div class="bar me"><span class="who">Portwright</span><span class="trk"><span class="fil" data-w="40.3"></span></span><span class="v">242</span></div>
-            <div class="bar"><span class="who">git am -3</span><span class="trk"><span class="fil" data-w="31.3"></span></span><span class="v">188</span></div>
-            <div class="bar"><span class="who">TSBPort</span><span class="trk"><span class="fil" data-w="21.7"></span></span><span class="v">130</span></div></div>
+            <div class="bar me"><span class="who">Portwright</span><span class="trk"><span class="fil" style="--w:40.3%"></span></span><span class="v">242</span></div>
+            <div class="bar"><span class="who">git am -3</span><span class="trk"><span class="fil" style="--w:31.3%"></span></span><span class="v">188</span></div>
+            <div class="bar"><span class="who">TSBPort</span><span class="trk"><span class="fil" style="--w:21.7%"></span></span><span class="v">130</span></div></div>
           <div class="grp"><span class="gl"><b data-i18n="gRate">Wrong share of patches reported as done</b></span>
-            <div class="bar me wr"><span class="who">Portwright</span><span class="trk"><span class="fil" data-w="7.3"></span></span><span class="v">7.3%</span></div>
-            <div class="bar wr"><span class="who">git am -3</span><span class="trk"><span class="fil" data-w="34.3"></span></span><span class="v">34.3%</span></div>
-            <div class="bar wr"><span class="who">TSBPort</span><span class="trk"><span class="fil" data-w="72.5"></span></span><span class="v">72.5%</span></div></div>
+            <div class="bar me wr"><span class="who">Portwright</span><span class="trk"><span class="fil" style="--w:7.3%"></span></span><span class="v">7.3%</span></div>
+            <div class="bar wr"><span class="who">git am -3</span><span class="trk"><span class="fil" style="--w:34.3%"></span></span><span class="v">34.3%</span></div>
+            <div class="bar wr"><span class="who">TSBPort</span><span class="trk"><span class="fil" style="--w:72.5%"></span></span><span class="v">72.5%</span></div></div>
         </div></div>
     </div>
     <ul class="notes">
       <li data-i18n="n1">NXP test: of the 53 fixes not patched, 32 were excluded because the board configuration does not build the code, and the rest went to an engineer. We had used this kernel in early development, but these 297 fixes were new.</li>
       <li data-i18n="n2">The AI coding agent's run was interrupted by a server restart. Without it, we estimate about 88 minutes instead of 95.</li>
       <li data-i18n="n3">Public evaluation: our checker judged 19 of 261 submitted patches wrong. Reading each one by hand found 10 real errors (3.8%), and 9 of those have since been fixed.</li>
-      <li data-i18n="n4">Finding which fixes are missing is weaker than porting them. In our first public comparison a free version-based tool did better, most clearly on router SDK kernels.</li>
+      <li data-i18n="n4">Finding which fixes are missing is weaker than porting them. In our first public comparison a free version-based tool did better, most clearly on router SDK kernels: all 339 fixes Portwright wrongly ruled out there were on 4.4 and 4.19 kernels. The detection tests since then are in the log below.</li>
       <li data-i18n="n5">The tests and the checker are our own and have not been reviewed externally. Nothing has been tested on a real board yet.</li>
       <li><a href="https://team-pj-lab.github.io/portwright-data" data-i18n="n6">Public test data</a></li>
     </ul>
@@ -127,8 +139,17 @@
       <h2 data-i18n="pgH">Our tests since day one, by date.</h2>
       <p class="lede" data-i18n="pgP">We started on 8 November 2026. The log shows what we tested, what it was compared with and how it ended, including the tests we lost. Internal tuning runs are not listed.</p>
     </div>
-    <ol class="tl" id="tl"></ol>
-    <p style="margin-top:1.6rem"><a class="btn" href="progress.html" data-i18n="pgL">See the full test log</a></p>
+    <ol class="tl" id="tl">
+<!-- build:log 6 -->
+<li class="test"><time datetime="2026-12-26">2026. 12. 26<small>engine &lt; 0.101.2</small></time><span class="dot"></span><div class="body"><h3>Public evaluation with the AI model on: 32 new tasks on Microchip and ST kernels<span class="tag">Test</span></h3><div class="duel"><div class="me"><span>Portwright</span><span class="trk"><i style="width:71.88%"></i><i class="w" style="width:0.00%"></i></span><span class="v">23 right, 0 wrong</span></div><div class="me"><span>Portwright (no model)</span><span class="trk"><i style="width:62.50%"></i><i class="w" style="width:0.00%"></i></span><span class="v">20 right, 0 wrong</span></div><div><span>AI coding agent</span><span class="trk"><i style="width:18.75%"></i><i class="w" style="width:65.62%"></i></span><span class="v">6 right, 21 wrong</span></div><div><span>PortGPT</span><span class="trk"><i style="width:25.00%"></i><i class="w" style="width:75.00%"></i></span><span class="v">8 right, 24 wrong</span></div></div><p>A new set, kept apart from development, where git am -3 ported nothing. Portwright made no wrong claim with or without the model, and a repeat run gave the same result. The AI coding agent got 21 of its 27 submissions wrong, and PortGPT 24 of 32.</p></div></li>
+<li class="lost"><time datetime="2026-12-26">2026. 12. 26<small>engine &lt; 0.101.2</small></time><span class="dot"></span><div class="body"><h3>Public evaluation with the AI model on, 350 external tasks: fewest wrong, but not the most correct<span class="tag">Lost or no clear win</span></h3><div class="duel"><div class="me"><span>Portwright</span><span class="trk"><i style="width:42.00%"></i><i class="w" style="width:4.57%"></i></span><span class="v">147 right, 16 wrong</span></div><div class="me"><span>Portwright (no model)</span><span class="trk"><i style="width:38.00%"></i><i class="w" style="width:4.29%"></i></span><span class="v">133 right, 15 wrong</span></div><div><span>AI coding agent</span><span class="trk"><i style="width:69.14%"></i><i class="w" style="width:28.57%"></i></span><span class="v">242 right, 100 wrong</span></div><div><span>PortGPT</span><span class="trk"><i style="width:66.86%"></i><i class="w" style="width:32.00%"></i></span><span class="v">234 right, 112 wrong</span></div></div><p>Three sets: 100 mixed tasks, a sample of 100 from the FixMorph set and 150 CIP backports to 4.4 and 4.19. Portwright ported 147 correctly and got 16 wrong, 9.8% of what it submitted. The AI coding agent ported 242 but got 100 wrong (29.2%), and PortGPT 234 with 112 wrong (32.4%). No decision rule was registered in advance for the FixMorph sample.</p></div></li>
+<li class="lost"><time datetime="2026-12-25">2026. 12. 25<small>engine 0.107.0</small></time><span class="dot"></span><div class="body"><h3>Finding missing fixes, six more end-of-life vendor kernels: precision fixed, still no win<span class="tag">Lost or no clear win</span></h3><p>Registered on 23 December, before any tool read the trees (4.19 to 5.10). 97.5% of what Portwright flagged was really missing, up from 55.0% on the first set; the best free tools reached 99.9%. It found 93.3% of the missing fixes and they found 96.2%. It wrongly called 26 missing fixes "not affected", about half as many as those tools (53 to 55), but our registered hypothesis, no worse than every tool, did not hold. Preliminary: automatic scoring only.</p></div></li>
+<li class="doc"><time datetime="2026-12-24">2026. 12. 24</time><span class="dot"></span><div class="body"><h3>Product brief and business plan written<span class="tag">Documents</span></h3><p>Figures in both documents are as of this date. Results added after this line are newer than the documents.</p></div></li>
+<li class="lost"><time datetime="2026-12-22">2026. 12. 22<small>engine 0.105.0</small></time><span class="dot"></span><div class="body"><h3>150 fixes from a third-party dataset: fewest wrong, but not the most correct<span class="tag">Lost or no clear win</span></h3><div class="duel"><div class="me"><span>Portwright</span><span class="trk"><i style="width:24.67%"></i><i class="w" style="width:0.00%"></i></span><span class="v">37 right, 0 wrong</span></div><div><span>git am -3</span><span class="trk"><i style="width:30.00%"></i><i class="w" style="width:10.67%"></i></span><span class="v">45 right, 16 wrong</span></div><div><span>TSBPort</span><span class="trk"><i style="width:18.67%"></i><i class="w" style="width:46.00%"></i></span><span class="v">28 right, 69 wrong</span></div></div><p>Run without an AI model on fixes drawn after development was frozen. Portwright made no wrong claim, but plain git am ported more fixes correctly. Portwright held back 14 fixes that it had in fact ported exactly.</p></div></li>
+<li class="prelim"><time datetime="2026-12-22">2026. 12. 22<small>engine 0.105.0</small></time><span class="dot"></span><div class="body"><h3>Finding missing fixes, retest on five end-of-life vendor kernels<span class="tag">Preliminary</span></h3><p>Portwright found 99.9% of the missing fixes (best free tool: 96.0%) and called none of them "not affected". Only 55.0% of what it flagged was really missing (free tool: 100%). Preliminary: automatic scoring only.</p></div></li>
+<!-- /build:log -->
+    </ol>
+    <p class="after"><a class="btn" href="progress.html" data-i18n="pgL">See the full test log</a></p>
   </div>
 </section>
 
@@ -141,15 +162,15 @@
     <div class="scan-grid">
       <figure class="sheet">
         <div class="barh"><span>report.md</span><span>engine 0.37.0</span></div>
-        <table>
+        <div class="tw-in"><table class="verdicts">
           <thead><tr><th data-i18n="th1">Verdict</th><th class="n" data-i18n="th2">CVEs</th><th data-i18n="th3">Reason in the report</th></tr></thead>
           <tbody>
-            <tr><td><span class="stamp ok">verified</span></td><td class="n"><b>10</b></td><td data-i18n="rr1">applies, builds and contains upstream's change</td></tr>
-            <tr><td><span class="stamp na">not_affected</span></td><td class="n"><b>14</b></td><td data-i18n="rr2">no touched file is compiled under the vendor defconfig</td></tr>
-            <tr><td><span class="stamp rev">incomplete</span></td><td class="n"><b>1</b></td><td data-i18n="rr3">CVE-2026-89556: 2 hunks not ported, in <code>kernel/module/main.c</code></td></tr>
-            <tr><td><span class="stamp rev">unverified</span></td><td class="n"><b>1</b></td><td data-i18n="rr4">CVE-2026-98228: the fix touches <code>arch/mips/Kconfig</code>, which is not compiled under the vendor defconfig</td></tr>
+            <tr><td><span class="stamp ok">verified</span></td><td class="n" data-label="CVEs" data-i18n-attrs="data-label=th2"><b>10</b></td><td data-i18n="rr1">applies, builds and contains upstream's change</td></tr>
+            <tr><td><span class="stamp na">not_affected</span></td><td class="n" data-label="CVEs" data-i18n-attrs="data-label=th2"><b>14</b></td><td data-i18n="rr2">no touched file is compiled under the vendor defconfig</td></tr>
+            <tr><td><span class="stamp rev">incomplete</span></td><td class="n" data-label="CVEs" data-i18n-attrs="data-label=th2"><b>1</b></td><td data-i18n="rr3">CVE-2026-89556: 2 hunks not ported, in <code>kernel/module/main.c</code></td></tr>
+            <tr><td><span class="stamp rev">unverified</span></td><td class="n" data-label="CVEs" data-i18n-attrs="data-label=th2"><b>1</b></td><td data-i18n="rr4">CVE-2026-98228: the fix touches <code>arch/mips/Kconfig</code>, which is not compiled under the vendor defconfig</td></tr>
           </tbody>
-        </table>
+        </table></div>
         <div class="files">
           <span data-i18n="rFiles">Files from this scan:</span>
           <a href="sample/rpi-6.12/report.md">report.md</a>
@@ -203,9 +224,26 @@
 <section id="how">
   <div class="wrap">
     <div class="head">
-      <h2 data-i18n="hH">The fix exists. It doesn't fit your tree.</h2>
+      <h2 data-i18n="hH"><span class="ib">The fix exists.</span> <span class="ib">It doesn't fit your tree.</span></h2>
       <p class="lede" data-i18n="hP">The kernel CVE team assigns CVEs to the bug fixes it identifies in stable trees and recommends taking every stable update.<sup><a href="#ref1">[1]</a></sup> A vendor kernel that branched from an LTS release and added its own code can't, so its fixes are ported one at a time. The further it drifts, the more upstream patches fail to apply as written.</p>
     </div>
+    <div class="opts">
+      <h3 data-i18n="optH">What manufacturers do today</h3>
+      <div class="tw"><table class="cmp">
+        <thead><tr><th data-i18n="optC1">Approach</th><th data-i18n="optC2">Keeps your BSP</th><th data-i18n="optC3">Produces the fix</th><th data-i18n="optC4">Limit</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" data-i18n="opt1">Switch to a maintained OS, such as Wind River Linux or Ubuntu Core</th><td data-label="Keeps your BSP" data-i18n-attrs="data-label=optC2"><span class="stamp na" data-i18n="no2">no</span></td><td data-label="Produces the fix" data-i18n-attrs="data-label=optC3"><span class="stamp ok" data-i18n="yes">yes</span></td><td data-i18n="opt1l">Hard to apply to products already shipped</td></tr>
+          <tr><th scope="row" data-i18n="opt2">Apply stable kernel updates in bulk</th><td data-label="Keeps your BSP" data-i18n-attrs="data-label=optC2"><span class="stamp ok" data-i18n="yes">yes</span></td><td data-label="Produces the fix" data-i18n-attrs="data-label=optC3"><span class="stamp na" data-i18n="no2">no</span></td><td data-i18n="opt2l">Vendor kernels carry many changes of their own, so the updates do not apply cleanly</td></tr>
+          <tr><th scope="row" data-i18n="opt3">Port in-house, or outsource the maintenance</th><td data-label="Keeps your BSP" data-i18n-attrs="data-label=optC2"><span class="stamp ok" data-i18n="yes">yes</span></td><td data-label="Produces the fix" data-i18n-attrs="data-label=optC3"><span class="stamp ok" data-i18n="yes">yes</span></td><td data-i18n="opt3l">Quarterly work, and the cost grows with the number of CVEs</td></tr>
+          <tr><th scope="row" data-i18n="opt4">CRA compliance platforms and CVE scanners</th><td data-label="Keeps your BSP" data-i18n-attrs="data-label=optC2"><span class="stamp ok" data-i18n="yes">yes</span></td><td data-label="Produces the fix" data-i18n-attrs="data-label=optC3"><span class="stamp na" data-i18n="no2">no</span></td><td data-i18n="opt4l">Detection only</td></tr>
+          <tr><th scope="row" data-i18n="opt5">General AI coding tools</th><td data-label="Keeps your BSP" data-i18n-attrs="data-label=optC2"><span class="stamp ok" data-i18n="yes">yes</span></td><td data-label="Produces the fix" data-i18n-attrs="data-label=optC3"><span class="stamp rev" data-i18n="part">partly</span></td><td data-i18n="opt5l">29 to 70% of the patches they submitted were wrong in our tests</td></tr>
+          <tr class="self"><th scope="row">Portwright</th><td data-label="Keeps your BSP" data-i18n-attrs="data-label=optC2"><span class="stamp ok" data-i18n="yes">yes</span></td><td data-label="Produces the fix" data-i18n-attrs="data-label=optC3"><span class="stamp ok" data-i18n="yes">yes</span></td><td data-i18n="opt6l">Not yet validated on real hardware</td></tr>
+        </tbody>
+      </table></div>
+      <p class="small muted" data-i18n="optN">From our <a href="https://team-pj-lab.github.io/assets/deck/Portwright_Product_Brief_EN.pdf">product brief</a> of 24 December 2026, table 1.</p>
+    </div>
+
+    <h3 class="over" data-i18n="stepsH">What Portwright does instead</h3>
     <ol class="steps">
       <li><h3 data-i18n="s1h">Triage</h3><p data-i18n="s1p">Find the stable fixes with a CVE that your tree lacks. Those that can't affect your board are set aside, each with a stated reason.</p></li>
       <li><h3 data-i18n="s2h">Port</h3><p data-i18n="s2p">A three-way apply, <code>patch</code> and <code>wiggle</code> go first. An LLM agent rewrites only the hunks they cannot place. If a fix depends on an earlier change your tree skipped, that change is ported first.</p></li>
@@ -215,7 +253,7 @@
 
     <div class="block">
       <div class="illus">
-        <div class="head" style="margin:0"><h3 data-i18n="dH">Applying is not the same as fixing</h3><p class="muted" data-i18n="dP">A hunk can land in the wrong function and still apply without a warning. Here, vendor changes moved the file, so <code>git apply</code> found the same context 3 lines earlier and put the lock into <code>ring_reset()</code>, which already holds it. Portwright reads both functions and puts the fix in <code>ring_stop()</code>. A clean apply is its first check, not its last.</p></div>
+        <div class="head flush"><h3 data-i18n="dH">Applying is not the same as fixing</h3><p class="muted" data-i18n="dP">A hunk can land in the wrong function and still apply without a warning. Here, vendor changes moved the file, so <code>git apply</code> found the same context 3 lines earlier and put the lock into <code>ring_reset()</code>, which already holds it. Portwright reads both functions and puts the fix in <code>ring_stop()</code>. A clean apply is its first check, not its last.</p></div>
         <figure class="sheet" aria-label="Illustration of a hunk applied to the wrong function">
           <div class="barh"><span>drivers/net/ring.c</span><span data-i18n="ill">illustration</span></div>
 <pre class="term"><span class="ps">$</span> git apply -v fix.patch
@@ -250,13 +288,24 @@ Applied patch drivers/net/ring.c cleanly.</pre>
         <li><span class="id" data-i18n="c3i">match</span><p data-i18n="c3p">Contains upstream's change: <code>verified</code>. Adapted: <code>review</code>, with every differing line listed, and counted as fixed only after a named engineer approves it.</p><span class="when" data-i18n="wAll">every patch</span></li>
         <li><span class="id" data-i18n="c4i">L3 boot</span><p data-i18n="c4p">The patched kernel boots in QEMU and its patched modules load and unload. A new warning or crash fails the patch.</p><span class="when req" data-i18n="wReq">on request</span></li>
       </ol>
-      <div class="limits">
-        <h3 data-i18n="limT">What the checks don't prove yet</h3>
-        <ul class="notes">
-          <li data-i18n="lim1">A boot doesn't run the fixed code path. No reproducer, KUnit or kselftest is run against a fix yet.</li>
-          <li data-i18n="lim2">Boot checks run in QEMU. Nothing has been validated on a physical board yet.</li>
-          <li data-i18n="lim3">No independent kernel engineer has reviewed the verified patches yet. A blind review is the next step.</li>
-        </ul>
+      <div class="pair">
+        <div class="limits">
+          <h3 data-i18n="limT">What the checks don't prove yet</h3>
+          <ul class="notes">
+            <li data-i18n="lim1">A boot doesn't run the fixed code path. No reproducer, KUnit or kselftest is run against a fix yet.</li>
+            <li data-i18n="lim2">Boot checks run in QEMU. Nothing has been validated on a physical board yet.</li>
+            <li data-i18n="lim3">No independent kernel engineer has reviewed the verified patches yet. A blind review is the next step.</li>
+          </ul>
+        </div>
+        <div class="limits never">
+          <h3 data-i18n="nvT">What Portwright never does</h3>
+          <ul class="notes">
+            <li data-i18n="nv1">Mark a fix it could not verify as fixed. That fix goes to an engineer instead.</li>
+            <li data-i18n="nv2">Add a <code>Signed-off-by</code> line or send a patch anywhere. Review, sign-off and shipping stay with your engineers.</li>
+            <li data-i18n="nv3">Claim a check that did not run. A report states only the checks that ran and passed.</li>
+            <li data-i18n="nv4">Send a notification to an authority, or file anything on your behalf.</li>
+          </ul>
+        </div>
       </div>
     </div>
   </div>
@@ -284,19 +333,24 @@ Applied patch drivers/net/ring.c cleanly.</pre>
       <h2 data-i18n="kH">Where it fits in the Cyber Resilience Act.</h2>
       <p class="lede" data-i18n="kP">Under the EU Cyber Resilience Act, actively exploited vulnerabilities must be reported from 11 September 2026, and most other obligations apply from 11 December 2027.<sup><a href="#ref2">[2]</a><a href="#ref3">[3]</a></sup> Annex I, Part II lists eight vulnerability-handling requirements for manufacturers. Portwright prepares the patches, drafts and records. Submission and legal responsibility stay with you.</p>
     </div>
+    <ol class="dates">
+      <li class="past"><time datetime="2024-12-10" data-i18n="tl1d">10 December 2024</time><b data-i18n="tl1">The regulation entered into force</b></li>
+      <li class="now"><time datetime="2026-09-11" data-i18n="tl2d">11 September 2026</time><b data-i18n="tl2">Reporting applies</b><p data-i18n="tl2p">For an actively exploited vulnerability or a severe incident: an early warning within 24 hours and a notification within 72 hours.</p><span class="when" data-i18n="tl2w">in effect</span></li>
+      <li class="soon"><time datetime="2027-12-11" data-i18n="tl3d">11 December 2027</time><b data-i18n="tl3">Most other obligations apply</b><p data-i18n="tl3p">Among them the eight vulnerability-handling requirements below, for the whole support period.</p><span class="when req" data-until="2027-12-11" data-tpl="in {n} days" data-i18n-attrs="data-tpl=tl3tpl" data-i18n="tl3w">upcoming</span></li>
+    </ol>
     <div class="tw">
-      <table>
+      <table class="reqs">
         <caption data-i18n="kCap">Regulation (EU) 2024/2847, Annex I, Part II, requirements paraphrased</caption>
         <thead><tr><th>#</th><th data-i18n="kc1">Requirement</th><th data-i18n="kc2">Portwright's part</th></tr></thead>
         <tbody>
-          <tr><td class="mono">1</td><td data-i18n="k1r">Identify and document vulnerabilities and components, including an SBOM</td><td><span class="stamp rev" data-i18n="part">partly</span> <span data-i18n="k1p">Lists the kernel CVE fixes your branch lacks, with a verdict and a reason. Writes VEX and an SBOM for each release.</span></td></tr>
-          <tr><td class="mono">2</td><td data-i18n="k2r">Address and remediate vulnerabilities without delay, including by security updates, kept separate from feature updates where feasible</td><td><span class="stamp ok" data-i18n="help">helps</span> <span data-i18n="k2p">Ports and checks the fixes as security-only commits; <code>portwright watch</code> picks up new kernel CVEs. Your team reviews and ships the update.</span></td></tr>
-          <tr><td class="mono">3</td><td data-i18n="k3r">Apply effective and regular tests and reviews of the product's security</td><td><span class="stamp rev" data-i18n="part">partly</span> <span data-i18n="k3p">Records the apply, build and optional boot checks for each patch. It is not a security test of your product.</span></td></tr>
-          <tr><td class="mono">4</td><td data-i18n="k4r">Disclose information about fixed vulnerabilities once an update is available</td><td><span class="stamp rev" data-i18n="inp">input</span> <span data-i18n="k4p">The <code>fixed</code> statements in the VEX can feed your advisory.</span></td></tr>
-          <tr><td class="mono">5</td><td data-i18n="k5r">Have and enforce a coordinated vulnerability disclosure policy</td><td><span class="stamp rev" data-i18n="part">partly</span> <span data-i18n="k5p">Records and tracks incoming reports. The policy is yours.</span></td></tr>
-          <tr><td class="mono">6</td><td data-i18n="k6r">Make it easy to report vulnerabilities, including a contact address</td><td><span class="stamp ok" data-i18n="help">helps</span> <span data-i18n="k6p">Vulnerability report intake.</span></td></tr>
-          <tr><td class="mono">7</td><td data-i18n="k7r">Distribute updates securely</td><td><span class="stamp na" data-i18n="no">not covered</span></td></tr>
-          <tr><td class="mono">8</td><td data-i18n="k8r">Release security updates without delay and free of charge, with advisory messages</td><td><span class="stamp na" data-i18n="no">not covered</span></td></tr>
+          <tr><td class="mono">1</td><td data-i18n="k1r">Identify and document vulnerabilities and components, including an SBOM</td><td data-label="Portwright's part" data-i18n-attrs="data-label=kc2"><span class="stamp rev" data-i18n="part">partly</span> <span data-i18n="k1p">Lists the kernel CVE fixes your branch lacks, with a verdict and a reason. Writes VEX and an SBOM for each release.</span></td></tr>
+          <tr><td class="mono">2</td><td data-i18n="k2r">Address and remediate vulnerabilities without delay, including by security updates, kept separate from feature updates where feasible</td><td data-label="Portwright's part" data-i18n-attrs="data-label=kc2"><span class="stamp ok" data-i18n="help">helps</span> <span data-i18n="k2p">Ports and checks the fixes as security-only commits; <code>portwright watch</code> picks up new kernel CVEs. Your team reviews and ships the update.</span></td></tr>
+          <tr><td class="mono">3</td><td data-i18n="k3r">Apply effective and regular tests and reviews of the product's security</td><td data-label="Portwright's part" data-i18n-attrs="data-label=kc2"><span class="stamp rev" data-i18n="part">partly</span> <span data-i18n="k3p">Records the apply, build and optional boot checks for each patch. It is not a security test of your product.</span></td></tr>
+          <tr><td class="mono">4</td><td data-i18n="k4r">Disclose information about fixed vulnerabilities once an update is available</td><td data-label="Portwright's part" data-i18n-attrs="data-label=kc2"><span class="stamp rev" data-i18n="inp">input</span> <span data-i18n="k4p">The <code>fixed</code> statements in the VEX can feed your advisory.</span></td></tr>
+          <tr><td class="mono">5</td><td data-i18n="k5r">Have and enforce a coordinated vulnerability disclosure policy</td><td data-label="Portwright's part" data-i18n-attrs="data-label=kc2"><span class="stamp rev" data-i18n="part">partly</span> <span data-i18n="k5p">Records and tracks incoming reports. The policy is yours.</span></td></tr>
+          <tr><td class="mono">6</td><td data-i18n="k6r">Make it easy to report vulnerabilities, including a contact address</td><td data-label="Portwright's part" data-i18n-attrs="data-label=kc2"><span class="stamp ok" data-i18n="help">helps</span> <span data-i18n="k6p">Vulnerability report intake.</span></td></tr>
+          <tr><td class="mono">7</td><td data-i18n="k7r">Distribute updates securely</td><td data-label="Portwright's part" data-i18n-attrs="data-label=kc2"><span class="stamp na" data-i18n="no">not covered</span></td></tr>
+          <tr><td class="mono">8</td><td data-i18n="k8r">Release security updates without delay and free of charge, with advisory messages</td><td data-label="Portwright's part" data-i18n-attrs="data-label=kc2"><span class="stamp na" data-i18n="no">not covered</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -352,15 +406,39 @@ Applied patch drivers/net/ring.c cleanly.</pre>
   </div>
 </section>
 
+<section id="faq" class="alt">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-i18n="fqH">Questions we expect.</h2>
+    </div>
+    <div class="faq">
+      <details class="qa"><summary data-i18n="q1">Is Portwright a hosted service?</summary><div class="a" data-i18n="a1">No. It is a command-line tool that you install on a Linux x86-64 host of your own, with two or more CPU cores and no GPU. It needs <code>git</code>, the kernel's usual build tools and a cross compiler for your target. It is not a new operating system: it works on the vendor BSP you already ship.</div></details>
+      <details class="qa"><summary data-i18n="q2">Does my kernel source leave my network?</summary><div class="a" data-i18n="a2">Not unless you turn the model on. With <code>--no-llm</code> nothing leaves the machine. With the model on, only the vendor files a fix touches and the fix itself go to the model endpoint you choose. A model that you host yourself is not supported yet. It is planned for the second half of 2027.</div></details>
+      <details class="qa"><summary data-i18n="q3">Which kernels does it support?</summary><div class="a" data-i18n="a3">Linux 5.4 to 6.12 on 64-bit and 32-bit ARM, and U-Boot. It has been tested on kernels from NXP, TI, Renesas, Marvell, Raspberry Pi, AMD Xilinx and Intel. On 4.4 and 4.19 router SDK kernels, the step that finds missing fixes failed. The cause has been fixed, but those kernels have not been retested.</div></details>
+      <details class="qa"><summary data-i18n="q4">How do I know a patch is right?</summary><div class="a" data-i18n="a4">A patch is marked <code>verified</code> only if it applies to a clean checkout, every file it touches builds under your defconfig with no new warning, and it contains the change upstream made. A patch that had to be adapted is marked <code>review</code> and comes with every line that differs. These checks do not run the fixed code, and no independent kernel engineer has reviewed the patches yet.</div></details>
+      <details class="qa"><summary data-i18n="q5">How is this different from a CVE scanner or a CRA compliance platform?</summary><div class="a" data-i18n="a5">Those tell you which vulnerabilities affect you. They do not produce the fix for your vendor kernel. Portwright ports the fix, checks it, and writes the VEX and the records from the result. At finding which fixes are missing, free scanners did better than Portwright in our tests. The <a href="progress.html">test log</a> has each result.</div></details>
+      <details class="qa"><summary data-i18n="q6">Does Portwright make my product CRA compliant?</summary><div class="a" data-i18n="a6">Not by itself. It covers part of the vulnerability handling in Annex I, Part II, as the <a href="#cra">table above</a> shows. It drafts the 24-hour and 72-hour notifications, and you review and submit them. Risk assessment, the conformity path and the declaration are in development for 2027. We do not give legal advice.</div></details>
+      <details class="qa"><summary data-i18n="q7">Does the CRA apply to my product?</summary><div class="a" data-i18n="a7">The regulation covers products with digital elements placed on the EU market. Routers, modems for internet connection and switches are listed in Annex III as important products, Class I.<sup><a href="#ref3">[3]</a></sup> Whether and how it applies to your product is a question for your own counsel.</div></details>
+      <details class="qa"><summary data-i18n="q8">What does it cost?</summary><div class="a" data-i18n="a8">The assessment and the pilot are free. After the pilot, Portwright is licensed as an annual subscription per product release, meaning per BSP version, so the cost does not rise with the number of CVEs. Write to us for a quote.</div></details>
+      <details class="qa"><summary data-i18n="q9">Is this related to other products called Portwright?</summary><div class="a" data-i18n="a9">No. Portwright by TeamPJ is not related to other projects or companies that use the name.</div></details>
+    </div>
+  </div>
+</section>
+
 <section id="contact" class="band">
   <div class="wrap">
     <div class="head">
       <h2 data-i18n="ctH">Start with a free assessment.</h2>
-      <p class="lede" data-i18n="ctP">Give us one BSP tree. We send back a report of the missing security fixes and whether each one affects you, with some patches you can apply. If the results hold up, we run a free pilot with you as a design partner. After that, Portwright is licensed as an annual subscription per product release (BSP version). If you want more detail or more recent test data, email us and we will prepare it for you.</p>
+      <p class="lede" data-i18n="ctP">Three steps, and the first two cost nothing. If you want more detail or more recent test data first, email us and we will prepare it for you.</p>
     </div>
+    <ol class="steps start">
+      <li><h3 data-i18n="st1h">Free assessment</h3><p data-i18n="st1p">Give us one BSP tree. We send back a report of the missing security fixes and whether each one affects you, with some patches you can apply. For a public branch you send no source code.</p></li>
+      <li><h3 data-i18n="st2h">Free pilot</h3><p data-i18n="st2p">If the results hold up, we run a pilot with you as a design partner, on your machine and your hardware, and write up the outcome as a joint case study.</p></li>
+      <li><h3 data-i18n="st3h">Annual subscription</h3><p data-i18n="st3p">After the pilot, Portwright is licensed per product release, meaning per BSP version, by the year.</p></li>
+    </ol>
     <div class="ask">
       <div>
-        <h3 data-i18n="askT" style="margin-bottom:.8rem">What to send</h3>
+        <h3 data-i18n="askT">What to send</h3>
         <ol>
           <li data-i18n="ask1">SoC and board</li>
           <li data-i18n="ask2">BSP branch or tag, or kernel version</li>
@@ -374,8 +452,8 @@ Applied patch drivers/net/ring.c cleanly.</pre>
           <a id="mail" href="mailto:pj.southkorea@gmail.com?subject=Portwright%20free%20assessment&amp;body=SoC%20and%20board%3A%20%0ABSP%20branch%20or%20tag%20(or%20kernel%20version)%3A%20%0Adefconfig%3A%20%0AArchitecture%3A%20%0AIs%20the%20kernel%20tree%20public%3F%20">pj.southkorea@gmail.com</a>
           <button class="btn" type="button" id="copy" data-i18n="copy">Copy</button>
         </div>
-        <p class="small" style="margin-top:.8rem" data-i18n="mailN">The link opens an email with these fields and one question: is the tree public?</p>
-        <p style="margin-top:1.4rem"><a class="btn go" href="mailto:pj.southkorea@gmail.com?subject=Portwright%20free%20assessment&amp;body=SoC%20and%20board%3A%20%0ABSP%20branch%20or%20tag%20(or%20kernel%20version)%3A%20%0Adefconfig%3A%20%0AArchitecture%3A%20%0AIs%20the%20kernel%20tree%20public%3F%20" data-i18n="mailBtn">Write the request</a></p>
+        <p class="small note" data-i18n="mailN">The link opens an email with these fields and one question: is the tree public?</p>
+        <p class="after"><a class="btn go" href="mailto:pj.southkorea@gmail.com?subject=Portwright%20free%20assessment&amp;body=SoC%20and%20board%3A%20%0ABSP%20branch%20or%20tag%20(or%20kernel%20version)%3A%20%0Adefconfig%3A%20%0AArchitecture%3A%20%0AIs%20the%20kernel%20tree%20public%3F%20" data-i18n="mailBtn">Write the request</a></p>
       </div>
     </div>
   </div>
@@ -384,183 +462,40 @@ Applied patch drivers/net/ring.c cleanly.</pre>
 
 <footer>
   <div class="wrap">
-    <div><p data-i18n="ftBy"><b>Portwright</b> is built by <a href="https://team-pj-lab.github.io">TeamPJ</a>.</p><p>© 2026 TeamPJ</p></div>
-    <ol>
+    <div class="ft-id">
+      <p data-i18n="ftBy"><b>Portwright</b> is built by <a href="https://team-pj-lab.github.io">TeamPJ</a>.</p>
+      <p data-i18n="ftNot">Not related to other products named Portwright.</p>
+      <p>© 2026 TeamPJ</p>
+    </div>
+    <nav class="ft-links" aria-label="Evidence" data-i18n-attrs="aria-label=ftEv">
+      <h3 data-i18n="ftEv">Evidence</h3>
+      <ul>
+        <li><a href="progress.html" data-i18n="t8">Test log</a></li>
+        <li><a href="https://team-pj-lab.github.io/portwright-data" data-i18n="n6">Public test data</a></li>
+        <li><a href="https://github.com/TEAM-PJ-LAB/portwright-site/tree/main/sample/rpi-6.12" data-i18n="ftSample">Sample scan files</a></li>
+        <li data-i18n="ftBrief"><a href="https://team-pj-lab.github.io/assets/deck/Portwright_Product_Brief_EN.pdf">Product brief (PDF)</a></li>
+      </ul>
+    </nav>
+    <nav class="ft-links" aria-label="Contact" data-i18n-attrs="aria-label=ftCt">
+      <h3 data-i18n="ftCt">Contact</h3>
+      <ul>
+        <li><a href="mailto:pj.southkorea@gmail.com">pj.southkorea@gmail.com</a></li>
+        <li><a href="mailto:pj.southkorea@gmail.com?subject=Security%20report" data-i18n="ftSec">Report a security issue</a></li>
+        <li><a href="https://team-pj-lab.github.io" data-i18n="ftCo">TeamPJ company site</a></li>
+        <li><a href="https://github.com/TEAM-PJ-LAB/portwright-site" data-i18n="ftSrc">Source of this site</a></li>
+      </ul>
+    </nav>
+    <div class="ft-priv" id="privacy">
+      <h3 data-i18n="ftPr">Privacy</h3>
+      <p data-i18n="ftPrP">This site sets no cookies, runs no analytics and loads nothing from other servers. It keeps one value in your browser: the language you chose. It is hosted on GitHub Pages, which logs visitors' IP addresses for security.<sup><a href="#ref4">[4]</a></sup> Email you send us is handled by Gmail.</p>
+    </div>
+    <ol class="refs">
       <li id="ref1"><a href="https://docs.kernel.org/process/cve.html">Linux kernel documentation: CVEs</a></li>
       <li id="ref2"><a href="https://www.mccannfitzgerald.com/knowledge/data-privacy-and-cyber-risk/cyber-resilience-act-reporting-obligations-apply-from-11-september-2026">McCann FitzGerald: CRA reporting obligations apply from 11 September 2026</a></li>
       <li id="ref3"><a href="https://eur-lex.europa.eu/eli/reg/2024/2847/oj">Regulation (EU) 2024/2847 (Cyber Resilience Act), EUR-Lex</a></li>
+      <li id="ref4"><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Docs: What is GitHub Pages? Data collection</a></li>
     </ol>
   </div>
 </footer>
-<script src="log.js"></script>
-<script>
-(()=>{
-const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/* ---------- i18n: English lives in the markup, Korean here ---------- */
-const KO={
-next6:'기타 CRA 기능: 위험 평가, 요구사항 체크리스트, 적합성 평가 경로, 선언서 초안(개발 중, 2027년)',
-now5:'취약점 처리 플랫폼: SBOM, 우선순위, 알림, 신고 초안, 감사 기록. 고객 사용 전',
-o6:'릴리스별 SBOM, 악용 여부와 EPSS 기반 우선순위, 사용자 공간 패키지 상태, 알림, CRA 신고 초안, 기술 문서 골격, 감사 기록입니다. 구현은 마쳤고 고객이 사용한 적은 아직 없습니다.',
-o6t:'CRA 기록',
-k6p:'취약점 제보 접수 기능이 있습니다.',
-k5p:'들어온 제보를 기록하고 추적합니다. 정책은 제조사가 정합니다.',
-pgL:'전체 실험 기록 보기',
-pgP:'2026년 11월 8일에 시작했습니다. 어떤 시험을 했고, 무엇과 비교했고, 어떻게 끝났는지 진 시험까지 적습니다. 엔진을 조정하려고 돌린 내부 실험은 싣지 않았습니다.',
-pgH:'첫날부터 지금까지, 날짜별 기록.',
-n6:'공개 시험 데이터',
-n5:'시험과 판정기는 저희가 만들었고 외부 검토는 아직 받지 않았습니다. 실제 보드 시험도 아직 하지 않았습니다.',
-n4:'빠진 수정을 찾는 단계는 이식보다 약합니다. 첫 공개 비교에서 버전 기반 무료 도구에 뒤졌고, 라우터 SDK 커널에서 차이가 특히 컸습니다.',
-n3:'공개 평가: 제출한 261건 중 19건을 판정기가 오류로 봤습니다. 사람이 하나씩 읽어 보니 실제 오류는 10건(3.8%)이었고, 그중 9건은 고쳤습니다.',
-n2:'AI 코딩 에이전트 시험은 도중 서버가 재시작됐습니다. 이 영향을 빼면 95분이 아니라 약 88분으로 추정합니다.',
-n1:'NXP 시험: 패치하지 않은 53건 중 32건은 보드 설정이 해당 코드를 빌드하지 않아 제외했고, 나머지는 엔지니어에게 넘겼습니다. 이 커널은 초기 개발에도 사용했지만, 297건은 이 시험에서 처음 처리했습니다.',
-gRate:'완료로 제출한 패치 중 틀린 비율',
-tm2:'95분',
-tm1:'44.6분',
-agent:'AI 코딩 에이전트',
-gTime:'소요 시간',
-gBad:'완료로 제출한 틀린 패치',
-gOk:'정상 이식',
-c1S:'Linux 6.6.163의 보안 수정 297건 전부를 NXP lf-6.6.y에 적용. 엔진 0.94.0, 2026년 12월 7일.',
-hsN:'Linux 6.6.163의 보안 수정 297건 전부를 NXP 6.6 커널에 적용한 결과, 2026년 12월 7일.',
-hs3:'릴리스 전체 처리 시간',
-hs2:'이식하고 검증한 수정',
-hs1:'틀린 패치',
-t8:'실험 기록',
-navCta:'무료 진단 요청',t1:'측정 결과',t2:'실제 스캔',t3:'작동 방식',t4:'소스 코드',t5:'CRA',t7:'현황',
-heroH:'업스트림 리눅스 보안 수정을, <span class="hl">실제로 출하하는 벤더 커널에</span> 옮깁니다.',
-heroP:'Portwright는 SoC 벤더 BSP 커널에 빠진 CVE 수정을 찾아 귀사의 트리에 하나씩 옮기고, 보드 설정에서 빌드되는지 확인합니다.',
-heroPill:'CRA 취약점 신고 의무, 2026년 9월 11일부터 적용 중',heroC1:'무료 진단 요청하기',heroC2:'실제 스캔 보기',
-heroState:'귀사 내부 장비에 설치해 쓰는 출시 전 소프트웨어입니다. 첫 디자인 파트너를 모집하고 있습니다.',
-csT:'출력 예시: Raspberry Pi 커널 스캔 1회, 2026년 11월',cs1:'브랜치에 빠져 있던 CVE 수정',cs2:'이식·빌드·업스트림 일치 확인',cs3:'이 보드에 영향 없음',cs4:'엔지니어에게 넘김',cs5:'실행 안 함: 이식 12건에서 스캔 종료',
-csCost:'스캔 전체 모델 비용: 0.19달러',csLink:'보고서와 패치 보기',
-mH:'지금까지 측정한 결과입니다.',
-mP:'수치는 2026년 12월 24일 기준이며 제품 소개서와 같습니다. 빌드가 되고, 리눅스 stable 관리자가 만든 수정과 같은 변경이 들어 있을 때만 정상 이식으로 셉니다. 결과 판정에 AI 모델은 쓰지 않습니다.',
-
-c1T:'NXP 커널에 릴리스 하나를 통째로 적용',c2T:'공개 평가, 외부 과제 600건',c2S:'Portwright는 AI 모델 없이, 0.101.2 이전 엔진으로 실행. 2026년 12월.',
-
-
-
-
-
-
-
-rH:'공개된 벤더 커널 하나를 처음부터 끝까지 스캔한 결과.',
-rP:'Raspberry Pi <code>rpi-6.12.y</code> 브랜치 <code>2569533d</code> 커밋, <code>bcm2711_defconfig</code>(arm64), 2026년 11월 21일. 초기 엔진(0.37.0)으로 만든 출력 예시이며, 끝내지 못한 것도 그대로 실었습니다.',
-th1:'판정',th2:'CVE 수',th3:'보고서에 적힌 이유',
-rr1:'적용되고, 빌드되고, 업스트림의 변경을 담고 있음',rr2:'수정 대상 파일이 벤더 defconfig에서 컴파일되지 않음',
-rr3:'CVE-2026-89556: <code>kernel/module/main.c</code>의 hunk 2개를 옮기지 못함',
-rr4:'CVE-2026-98228: 수정이 건드리는 <code>arch/mips/Kconfig</code>가 벤더 defconfig에서 컴파일되지 않음',
-rFiles:'이 스캔의 실제 파일:',rCost:'스캔 전체의 모델 비용: 0.19달러. 나머지 40건은 이번 스캔이 이식 12건에서 멈춰 실행하지 않았고, 보고서에 모두 적혀 있습니다.',exc:'발췌',
-vx1:'<b>각 진술은 그 뒤에 있는 검사만 기록합니다.</b> 스캔은 적용과 빌드 검사를 했으므로 파일에는 “부팅 검사 없음”이라고 적힙니다. 아래 부팅 검사는 스캔이 끝난 뒤 따로 돌린 것입니다.',
-vx2:'<b>여기서 not_affected의 근거는 빌드입니다.</b> 그 파일은 <code>bcm2711_defconfig</code>에서 컴파일되지 않습니다. 다른 설정에서는 빌드될 수 있어서, 메모에 그렇게 적어 둡니다.',
-fullFile:'전체 파일',
-pxH:'검증된 패치의 모습',pxP:'평범한 메일 형식 패치입니다. 백포트한 업스트림 커밋, 어디에 옮겼고 무엇이 다른지 적은 Portwright의 한 줄, 그리고 diff가 들어 있습니다. <code>git am</code>으로 적용됩니다.',
-f1h:'자기 패치 두 개가 서로 충돌했습니다',f1p:'CVE-2026-98682와 CVE-2026-98685는 각각은 통과했지만 둘 다 <code>cifs_remap_file_range()</code>를 고칩니다. 스캔은 뒤의 것을 앞의 패치 위에서 다시 옮겼고, 보고서에 적용 순서가 적혀 있습니다.',
-f2h:'10개가 함께 적용됩니다',f2p:'검증된 패치 10개는 스캔한 커밋 위에 <code>git am</code>으로 순서대로 적용됩니다.',
-f3h:'패치한 커널이 QEMU에서 부팅됩니다',f3p:'스캔 뒤 따로 돌린 검사에서, 기준 커널과 패치 커널을 QEMU의 Raspberry Pi 3·Pi 4 머신에서 각각 3번씩 부팅했습니다. 패치된 SMB·netfs 모듈 6개가 로드·언로드됐고, 기준 커널에 없던 새 경고는 나오지 않았습니다. QEMU용으로 장치 트리 노드 하나를 껐고, USB·이더넷·SD는 확인하지 못했습니다.',
-hH:'수정은 이미 있습니다. 귀사의 트리에 맞지 않을 뿐입니다.',
-hP:'커널 CVE 팀은 stable 트리의 버그 수정에 CVE를 부여하고, stable 업데이트를 모두 받으라고 권합니다.<sup><a href="#ref1">[1]</a></sup> LTS에서 갈라져 자체 코드를 더한 벤더 커널은 그럴 수 없어서, 수정을 하나씩 이식합니다. 멀어질수록 업스트림 패치가 그대로 적용되지 않습니다.',
-s1h:'분류',s1p:'트리에 없는, CVE가 붙은 stable 수정을 찾습니다. 보드에 영향을 줄 수 없는 것은 이유를 적어 제외합니다.',
-s2h:'이식',s2p:'3-way 적용, <code>patch</code>, <code>wiggle</code>이 먼저이고, 그래도 안 되는 hunk만 LLM 에이전트가 다시 씁니다. 트리가 건너뛴 앞선 변경이 필요하면 그것부터 옮깁니다.',
-s3h:'검사',s3p:'적용되고, 귀사의 설정에서 새 경고 없이 크로스 컴파일되어야 하며, 업스트림의 변경과 비교합니다.',
-s4h:'보고',s4p:'수정마다 verified, review, not verified로 나누고, 보고서 한 줄과 VEX 진술을 만듭니다.',
-dH:'적용됐다고 고쳐진 것은 아닙니다',
-dP:'hunk가 엉뚱한 함수에 들어가도 경고 없이 적용될 수 있습니다. 이 예에서는 벤더 변경으로 줄이 밀려 <code>git apply</code>가 3줄 위에서 같은 문맥을 찾았고, 이미 lock을 잡고 있는 <code>ring_reset()</code>에 lock을 넣었습니다. Portwright는 두 함수를 모두 읽고 수정을 <code>ring_stop()</code>에 넣습니다. 깨끗한 적용은 첫 번째 검사일 뿐입니다.',
-ill:'예시',tagHeld:'이미 lock 보유',tagDead:'데드락',tagFix:'올바른 함수',fold:'84줄 생략',
-cH:'모든 패치에 세 가지 검사, 요청하면 네 번째',
-c1i:'L1 적용',c1p:'깨끗한 체크아웃에서 <code>git apply --check</code>를 통과하고, 바뀐 줄은 업스트림이 고친 함수에 들어가야 합니다.',
-c2i:'L2 빌드',c2p:'수정된 C 파일을 모두 defconfig로 크로스 컴파일합니다. 수정 전에 없던 경고는 실패입니다.',
-c3i:'비교',c3p:'업스트림의 변경을 그대로 담으면 <code>verified</code>, 고쳐서 옮겼으면 <code>review</code>입니다. review는 다른 줄을 모두 나열하고, 엔지니어가 이름을 남기고 승인해야 수정으로 칩니다.',
-c4i:'L3 부팅',c4p:'패치한 커널을 QEMU에서 부팅하고 패치된 모듈을 로드·언로드합니다. 새 경고나 크래시는 실패입니다.',
-wAll:'모든 패치',wReq:'요청 시',
-limT:'이 검사들이 아직 증명하지 못하는 것',
-lim1:'부팅만으로는 수정된 코드 경로가 실행되지 않습니다. 재현 테스트, KUnit, kselftest는 아직 돌리지 않습니다.',
-lim2:'부팅 검사는 QEMU에서 합니다. 실제 보드에서는 아직 검증하지 않았습니다.',
-lim3:'검증된 패치를 독립된 커널 엔지니어가 검토한 적은 아직 없습니다. 블라인드 검토가 다음 단계입니다.',
-pH:'귀사의 장비 밖으로 나가는 것.',
-pP:'Portwright는 귀사의 리눅스 호스트에서 돌아가는 명령줄 도구이며 호스팅 서비스가 아닙니다. 스캔 중에 밖과 통신하는 부분은 모델뿐입니다. 취약점 정보 수신과 알림은 귀사가 켤 때만 외부에 접속합니다.',
-p1t:'모델을 켜면',p1d:'패치 도구로 옮기지 못한 수정마다, 그 수정이 건드리는 벤더 파일과 수정 내용이 귀사가 지정한 모델 주소로만 전송됩니다. 트리의 나머지는 보내지 않습니다.',
-p2d:'아무것도 밖으로 나가지 않습니다. 공개 평가 600건에서 이 모드만으로 수정의 40.3%를 정상적으로 옮겼습니다.',
-p3t:'아직 지원하지 않음',p3d:'직접 운영하는 로컬 모델. 2027년 하반기 계획입니다.',
-p4t:'무료 진단',p4d:'공개 브랜치는 저희 장비에서 스캔하므로 소스 코드를 보내지 않아도 됩니다. 비공개 트리는 귀사의 장비에서 파일럿을 돌립니다.',
-p5t:'남는 것',p5d:'패치는 귀사의 트리에 들어가는 평범한 git 커밋입니다. Portwright를 그만 써도 받은 것은 모두 그대로 작동합니다.',
-kH:'사이버복원력법(CRA)에서 맡는 부분.',
-kP:'EU 사이버복원력법(CRA)에 따라 2026년 9월 11일부터 실제로 악용된 취약점을 신고해야 하고, 나머지 의무 대부분은 2027년 12월 11일부터 적용됩니다.<sup><a href="#ref2">[2]</a><a href="#ref3">[3]</a></sup> 부속서 I 2부는 제조사의 취약점 처리 요건 8가지를 정합니다. Portwright는 패치와 초안, 기록을 준비하며, 제출과 법적 책임은 제조사에 있습니다.',
-kCap:'규정(EU) 2024/2847 부속서 I 2부, 요건은 요약한 것',kc1:'요건',kc2:'Portwright가 맡는 부분',
-part:'일부',help:'도움',inp:'입력 자료',no:'해당 없음',
-k1r:'취약점과 구성 요소를 파악하고 기록하기(SBOM 포함)',k1p:'브랜치에 빠진 커널 CVE 수정을 판정, 이유와 함께 적고, 릴리스마다 VEX와 SBOM을 만듭니다.',
-k2r:'취약점을 지체 없이 해결하기(보안 업데이트 포함, 가능하면 기능 업데이트와 분리)',k2p:'수정을 보안 전용 커밋으로 옮기고 검사합니다. <code>portwright watch</code>가 새 커널 CVE를 잡습니다. 검토와 배포는 귀사의 팀이 합니다.',
-k3r:'제품 보안을 효과적이고 정기적으로 시험·검토하기',k3p:'패치마다 적용·빌드·(선택) 부팅 검사를 기록합니다. 제품 자체의 보안 시험은 아닙니다.',
-k4r:'업데이트가 나오면 고친 취약점 정보를 공개하기',k4p:'VEX의 <code>fixed</code> 진술을 공지 자료로 쓸 수 있습니다.',
-k5r:'조율된 취약점 공개 정책을 두고 지키기',k6r:'취약점 신고를 쉽게 하기(연락처 제공 포함)',k7r:'업데이트를 안전하게 배포하기',k8r:'보안 업데이트를 지체 없이, 무료로, 안내문과 함께 배포하기',
-kN:'제14조의 악용된 취약점 신고는 24시간, 72시간 기한에 맞춰 초안을 준비합니다. 검토와 제출은 제조사가 하며, 법률 자문이나 신고 대행은 하지 않습니다.',
-oH:'엔지니어가 검토할 패치, 심사자가 읽을 기록.',
-o1:'신뢰 수준별로 나뉩니다. <code>verified</code> 패치는 <code>git am</code>으로 적용됩니다. <code>review</code> 패치는 고쳐서 옮긴 것이라 다른 줄이 모두 함께 오고, 엔지니어가 이름을 남기고 승인해야 수정으로 칩니다. 끝내지 못한 것은 <code>not-verified/</code>에 출발점으로만 둡니다.',
-o2:'CVE마다 판정과 이유를 적습니다. 실행하지 않은 수정과 그 이유, 시험하지 않은 항목도 적습니다.',
-o3t:'VEX',o3:'OpenVEX 0.2.0과 CycloneDX 1.6, 공식 스키마로 검사합니다.',
-o4:'quilt 또는 <code>git am</code> 시리즈와 Buildroot 패치 디렉터리로 내보냅니다. Yocto 레이어도 만들지만 아직 bitbake로 돌려 보지 않았습니다.',
-o5:'cron이나 systemd 타이머로 돌립니다. 실행할 때마다 지난 실행 이후 공개된 커널 CVE만 골라 스캔하고, 비용 상한은 직접 정합니다.',
-stH:'Portwright의 현재 상태.',nowH:'지금 되는 것',nextH:'다음 단계',
-now1:'명령줄 도구: <code>scan</code>, <code>review</code>, <code>approve</code>, <code>vex</code>, <code>export</code>, <code>watch</code>',
-now2:'Linux 5.4~6.12, 64비트 및 32비트 ARM, U-Boot',
-now3:'NXP, TI, Renesas, Marvell, Raspberry Pi, AMD Xilinx, Intel 커널에서 시험',
-now4:'패치, 보고서, VEX 출력과 요청 시 QEMU 부팅 검사',
-next1:'실제 보드 검증, 파일럿에서 귀사 하드웨어로 진행',next2:'독립된 커널 엔지니어의 블라인드 검토',next3:'수정된 코드 경로를 실제로 실행하는 시험',next4:'bitbake로 검증한 Yocto 레이어',next5:'라우터 SDK 커널에서 누락 수정 탐지 재시험',
-fine:'2026년 12월 24일 기준입니다. Portwright는 직접 설치해 쓰는 출시 전 소프트웨어이며 호스팅 서비스가 아닙니다. 이 페이지에 언급된 어떤 회사와도 관련이 없습니다.',
-ctH:'무료 진단으로 시작합니다.',
-ctP:'BSP 트리 하나를 주시면 빠진 보안 수정과 영향 여부를 보고서로 드리고, 적용 가능한 패치 일부를 함께 드립니다. 결과가 맞으면 디자인 파트너로서 무료 시범 적용을 진행하고, 이후에는 제품 릴리스(BSP 버전) 단위 연간 구독으로 계약합니다. 더 자세한 내용이나 최근 시험 데이터가 필요하시면 메일을 주세요. 정리해서 보내 드리겠습니다.',
-askT:'보내실 내용',ask1:'SoC와 보드',ask2:'BSP 브랜치·태그 또는 커널 버전',ask3:'defconfig',ask4:'아키텍처',
-mailT:'보내실 곳',mailN:'링크를 누르면 이 항목들과 커널 트리의 공개 여부를 묻는 칸이 들어 있는 메일이 열립니다.',copy:'복사',mailBtn:'요청 메일 쓰기',
-ftBy:'<b>Portwright</b>는 <a href="https://team-pj-lab.github.io">TeamPJ</a>가 만듭니다.'};
-const UI={en:{copied:'Copied',selected:'Selected'},
- ko:{copied:'복사됨',selected:'선택됨'}};
-const EN={},nodes=$$('[data-i18n]');
-nodes.forEach(el=>{const k=el.dataset.i18n;if(!(k in EN))EN[k]=el.innerHTML});
-let lang='en';const onLang=[];
-const t=k=>(lang==='ko'&&k in KO?KO:EN)[k];
-function setLang(l,save){
-  lang=l==='ko'?'ko':'en';document.documentElement.lang=lang;
-  nodes.forEach(el=>{const v=t(el.dataset.i18n);if(v!=null)el.innerHTML=v});
-  $$('[data-lang-btn]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.langBtn===lang)));
-  onLang.forEach(f=>f());
-  if(save)try{localStorage.setItem('pw-lang',lang)}catch(e){}
-}
-$$('[data-lang-btn]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.langBtn!==lang)setLang(b.dataset.langBtn,true)}));
-
-/* ---------- copy ---------- */
-$('#copy').addEventListener('click',async e=>{const b=e.currentTarget,el=$('#mail');
-  try{await navigator.clipboard.writeText(el.textContent.trim());b.textContent=UI[lang].copied}
-  catch(_){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent=UI[lang].selected}
-  setTimeout(()=>{b.textContent=t('copy')},2000)});
-
-/* ---------- header nav: mark the section in view ---------- */
-const links=$$('.nav a'),secs=links.map(a=>$(a.getAttribute('href'))).filter(Boolean);
-let tick=0;const mark=()=>{tick=0;const y=innerHeight/3;let bi=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<=y)bi=i});links.forEach((a,i)=>a.setAttribute('aria-current',String(i===bi)))};
-addEventListener('scroll',()=>{if(!tick)tick=requestAnimationFrame(mark)},{passive:true});mark();
-
-/* ---------- hero card: the one orchestrated moment ---------- */
-(()=>{const st=$$('.stack i'),ns=$$('.rows [data-count]'),tot=st.reduce((a,i)=>a+ +i.dataset.w,0);
-  const fill=()=>st.forEach(i=>i.style.width=`calc(${(+i.dataset.w/tot*100).toFixed(3)}% - 2px)`);
-  if(RM){fill();return}
-  ns.forEach(n=>n.textContent='0');
-  setTimeout(()=>{fill();const t0=performance.now(),D=900;
-    const step=now=>{const k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,3);ns.forEach(n=>n.textContent=Math.round(+n.dataset.count*e));if(k<1)requestAnimationFrame(step)};
-    requestAnimationFrame(step)},450);
-})();
-
-/* ---------- results: bars drawn from the markup ---------- */
-$$('.fil').forEach(f=>{const go=()=>f.style.width=f.dataset.w+'%';RM?go():requestAnimationFrame(()=>requestAnimationFrame(go))});
-
-/* ---------- log: the newest entries of progress.json ---------- */
-fetch('progress.json').then(r=>r.json()).then(d=>{const draw=()=>drawLog($('#tl'),d.entries.slice(0,6),lang);onLang.push(draw);draw()}).catch(()=>{});
-
-/* ---------- initial language ---------- */
-let init='en';
-try{const q=new URLSearchParams(location.search).get('lang');init=q||localStorage.getItem('pw-lang')||'en'}catch(e){}
-if(init!=='en')setLang(init,false);
-})();
-</script>
 </body>
 </html>

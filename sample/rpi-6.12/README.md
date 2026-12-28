@@ -1,6 +1,6 @@
 # Sample output: one `portwright scan`
 
-The files here are the unedited output of one scan, shown on the site under "A real run".
+The files here are the unedited output of one scan, shown on the site under "Sample scan".
 
 | | |
 |---|---|

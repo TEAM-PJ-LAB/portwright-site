@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-alt="ko/progress.html">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -10,105 +10,146 @@
 <meta property="og:title" content="Portwright test log">
 <meta property="og:description" content="Tests by date since 8 November 2026, including the ones we lost.">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
 <meta property="og:url" content="https://team-pj-lab.github.io/portwright-site/progress.html">
 <meta property="og:image" content="https://team-pj-lab.github.io/portwright-site/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://team-pj-lab.github.io/portwright-site/progress.html">
+<link rel="alternate" hreflang="en" href="https://team-pj-lab.github.io/portwright-site/progress.html">
+<link rel="alternate" hreflang="ko" href="https://team-pj-lab.github.io/portwright-site/ko/progress.html">
+<link rel="alternate" hreflang="x-default" href="https://team-pj-lab.github.io/portwright-site/progress.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F1B2A'/%3E%3Cpath d='M9 24V8h8a5 5 0 0 1 0 10h-8' fill='none' stroke='%23E8590C' stroke-width='3.5'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="preload" href="fonts/manrope-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<!-- build:preload-ko -->
 <link rel="stylesheet" href="style.css">
+<script>(function(){var d=document.documentElement;d.className="js";try{var u=new URLSearchParams(location.search),q=u.get("lang"),s=localStorage.getItem("pw-lang");if(q==="ko"||q==="en"){s=q;localStorage.setItem("pw-lang",q);u.delete("lang");history.replaceState(null,"",location.pathname+(u.toString()?"?"+u:"")+location.hash)}var w=s==="ko"||s==="en"?s:(navigator.language||"").slice(0,2)==="ko"?"ko":"en";if(w!==d.lang)location.replace(d.getAttribute("data-alt")+location.hash)}catch(e){}})()</script>
+<script src="site.js" defer></script>
 </head>
 <body>
+<a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="index.html" aria-label="Portwright by TeamPJ"><b>Portwright</b><span>by TeamPJ</span></a>
-    <nav class="nav" aria-label="Sections"><a href="index.html" data-ko="제품 소개">Product</a><a href="#log" data-ko="날짜별 기록">By date</a><a href="#curve" data-ko="엔진 변화">Engine over time</a><a href="#runs" data-ko="전체 실행">All runs</a></nav>
-    <div class="lang" role="group" aria-label="Language"><button type="button" data-lang-btn="en" aria-pressed="true">EN</button><button type="button" data-lang-btn="ko" aria-pressed="false">KO</button></div>
-    <a class="btn go" href="index.html#contact" data-ko="무료 진단 요청">Request an assessment</a>
+    <a class="brand" href="./" aria-label="Portwright by TeamPJ"><b>Portwright</b><span>by TeamPJ</span></a>
+    <nav class="nav" id="nav" aria-label="Sections" data-i18n-attrs="aria-label=navLabel">
+      <a href="./" data-i18n="pg.nav1">Product</a><a href="#log" data-i18n="pg.nav2">By date</a><a href="#curve" data-i18n="pg.nav3">Engine over time</a><a href="#runs" data-i18n="pg.nav4">All runs</a>
+      <a class="btn go nav-cta" href="./#contact" data-i18n="heroC1">Request a free assessment</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language" data-i18n-attrs="aria-label=langLabel"><a data-lang="en" href="progress.html" hreflang="en" lang="en" aria-current="true">EN</a><a data-lang="ko" href="ko/progress.html?lang=ko" hreflang="ko" lang="ko">KO</a></div>
+    <a class="btn go top-cta" href="./#contact" data-i18n="navCta">Request an assessment</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu" data-i18n-attrs="aria-label=menu"><span></span></button>
   </div>
 </header>
-<main>
-<section>
+<main id="main">
+<section class="lead">
   <div class="wrap">
-    <div class="head" style="margin-bottom:0">
-      <h1 style="font-size:clamp(2.2rem,4vw,3.3rem)" data-ko="첫날부터 지금까지의 시험 기록">Our tests since day one</h1>
-      <p class="lede" data-ko="Portwright는 2026년 11월 8일에 시작했습니다. 이 페이지는 어떤 시험을 했고, 무엇과 비교했고, 어떻게 끝났는지를 날짜순으로 적습니다. 진 시험도 지우지 않습니다. 엔진을 조정하려고 돌린 내부 실험은 싣지 않았습니다.">Portwright started on 8 November 2026. This page records each test by date: what was tested, what it was compared with and how it ended. Tests we lost stay on the page. Internal tuning runs are not listed.</p>
+    <div class="head">
+      <h1 data-i18n="pg.h1">Our tests since day one</h1>
+      <p class="lede" data-i18n="pg.lede">Portwright started on 8 November 2026. This page records each test by date: what was tested, what it was compared with and how it ended. Tests we lost stay on the page. Internal tuning runs are not listed.</p>
     </div>
   </div>
 </section>
 <section id="log" class="alt">
   <div class="wrap">
-    <div class="head"><h2 data-ko="날짜별 기록">By date</h2></div>
-    <div class="key-note"><span><i style="background:linear-gradient(90deg,var(--signal),var(--signal-2))"></i><span data-ko="Portwright 정상 이식">Portwright, ported correctly</span></span><span><i style="background:#7C8896"></i><span data-ko="다른 도구 정상 이식">Other tool, ported correctly</span></span><span><i style="background:var(--bad)"></i><span data-ko="완료로 제출했지만 틀린 패치">Reported as done but wrong</span></span></div>
-    <div class="seg" role="group" aria-label="Order" style="margin-bottom:1rem"><button type="button" data-o="0" aria-pressed="true" data-ko="최신순">Newest first</button><button type="button" data-o="1" aria-pressed="false" data-ko="처음부터">From day one</button></div>
-    <ol class="tl" id="tl"></ol>
-    <noscript><p><a href="progress.json">progress.json</a></p></noscript>
+    <div class="head"><h2 data-i18n="pg.byDate">By date</h2></div>
+    <div class="key-note"><span><i class="kn-me"></i><span data-i18n="pg.k1">Portwright, ported correctly</span></span><span><i class="kn-other"></i><span data-i18n="pg.k2">Other tool, ported correctly</span></span><span><i class="kn-bad"></i><span data-i18n="pg.k3">Reported as done but wrong</span></span></div>
+    <div class="seg" role="group" aria-label="Order" data-i18n-attrs="aria-label=pg.order"><button type="button" data-o="0" aria-pressed="true" data-i18n="pg.o0">Newest first</button><button type="button" data-o="1" aria-pressed="false" data-i18n="pg.o1">From day one</button></div>
+    <ol class="tl" id="tl">
+<!-- build:log -->
+<li class="test"><time datetime="2026-12-26">2026. 12. 26<small>engine &lt; 0.101.2</small></time><span class="dot"></span><div class="body"><h3>Public evaluation with the AI model on: 32 new tasks on Microchip and ST kernels<span class="tag">Test</span></h3><div class="duel"><div class="me"><span>Portwright</span><span class="trk"><i style="width:71.88%"></i><i class="w" style="width:0.00%"></i></span><span class="v">23 right, 0 wrong</span></div><div class="me"><span>Portwright (no model)</span><span class="trk"><i style="width:62.50%"></i><i class="w" style="width:0.00%"></i></span><span class="v">20 right, 0 wrong</span></div><div><span>AI coding agent</span><span class="trk"><i style="width:18.75%"></i><i class="w" style="width:65.62%"></i></span><span class="v">6 right, 21 wrong</span></div><div><span>PortGPT</span><span class="trk"><i style="width:25.00%"></i><i class="w" style="width:75.00%"></i></span><span class="v">8 right, 24 wrong</span></div></div><p>A new set, kept apart from development, where git am -3 ported nothing. Portwright made no wrong claim with or without the model, and a repeat run gave the same result. The AI coding agent got 21 of its 27 submissions wrong, and PortGPT 24 of 32.</p></div></li>
+<li class="lost"><time datetime="2026-12-26">2026. 12. 26<small>engine &lt; 0.101.2</small></time><span class="dot"></span><div class="body"><h3>Public evaluation with the AI model on, 350 external tasks: fewest wrong, but not the most correct<span class="tag">Lost or no clear win</span></h3><div class="duel"><div class="me"><span>Portwright</span><span class="trk"><i style="width:42.00%"></i><i class="w" style="width:4.57%"></i></span><span class="v">147 right, 16 wrong</span></div><div class="me"><span>Portwright (no model)</span><span class="trk"><i style="width:38.00%"></i><i class="w" style="width:4.29%"></i></span><span class="v">133 right, 15 wrong</span></div><div><span>AI coding agent</span><span class="trk"><i style="width:69.14%"></i><i class="w" style="width:28.57%"></i></span><span class="v">242 right, 100 wrong</span></div><div><span>PortGPT</span><span class="trk"><i style="width:66.86%"></i><i class="w" style="width:32.00%"></i></span><span class="v">234 right, 112 wrong</span></div></div><p>Three sets: 100 mixed tasks, a sample of 100 from the FixMorph set and 150 CIP backports to 4.4 and 4.19. Portwright ported 147 correctly and got 16 wrong, 9.8% of what it submitted. The AI coding agent ported 242 but got 100 wrong (29.2%), and PortGPT 234 with 112 wrong (32.4%). No decision rule was registered in advance for the FixMorph sample.</p></div></li>
+<li class="lost"><time datetime="2026-12-25">2026. 12. 25<small>engine 0.107.0</small></time><span class="dot"></span><div class="body"><h3>Finding missing fixes, six more end-of-life vendor kernels: precision fixed, still no win<span class="tag">Lost or no clear win</span></h3><p>Registered on 23 December, before any tool read the trees (4.19 to 5.10). 97.5% of what Portwright flagged was really missing, up from 55.0% on the first set; the best free tools reached 99.9%. It found 93.3% of the missing fixes and they found 96.2%. It wrongly called 26 missing fixes "not affected", about half as many as those tools (53 to 55), but our registered hypothesis, no worse than every tool, did not hold. Preliminary: automatic scoring only.</p></div></li>
+<li class="doc"><time datetime="2026-12-24">2026. 12. 24</time><span class="dot"></span><div class="body"><h3>Product brief and business plan written<span class="tag">Documents</span></h3><p>Figures in both documents are as of this date. Results added after this line are newer than the documents.</p></div></li>
+<li class="lost"><time datetime="2026-12-22">2026. 12. 22<small>engine 0.105.0</small></time><span class="dot"></span><div class="body"><h3>150 fixes from a third-party dataset: fewest wrong, but not the most correct<span class="tag">Lost or no clear win</span></h3><div class="duel"><div class="me"><span>Portwright</span><span class="trk"><i style="width:24.67%"></i><i class="w" style="width:0.00%"></i></span><span class="v">37 right, 0 wrong</span></div><div><span>git am -3</span><span class="trk"><i style="width:30.00%"></i><i class="w" style="width:10.67%"></i></span><span class="v">45 right, 16 wrong</span></div><div><span>TSBPort</span><span class="trk"><i style="width:18.67%"></i><i class="w" style="width:46.00%"></i></span><span class="v">28 right, 69 wrong</span></div></div><p>Run without an AI model on fixes drawn after development was frozen. Portwright made no wrong claim, but plain git am ported more fixes correctly. Portwright held back 14 fixes that it had in fact ported exactly.</p></div></li>
+<li class="prelim"><time datetime="2026-12-22">2026. 12. 22<small>engine 0.105.0</small></time><span class="dot"></span><div class="body"><h3>Finding missing fixes, retest on five end-of-life vendor kernels<span class="tag">Preliminary</span></h3><p>Portwright found 99.9% of the missing fixes (best free tool: 96.0%) and called none of them "not affected". Only 55.0% of what it flagged was really missing (free tool: 100%). Preliminary: automatic scoring only.</p></div></li>
+<li class="build"><time datetime="2026-12-18">2026. 12. 18<small>engine 0.105.0</small></time><span class="dot"></span><div class="body"><h3>Causes of the router kernel failure fixed<span class="tag">Build</span></h3><p>The engine now reads the build files of kernels older than 5.3 correctly. The router kernels themselves have not been retested.</p></div></li>
+<li class="lost"><time datetime="2026-12-16">2026. 12. 16<small>engine 0.103.0</small></time><span class="dot"></span><div class="body"><h3>Finding missing fixes, router SDK kernels: lost clearly<span class="tag">Lost or no clear win</span></h3><p>Portwright found 30.8% of the missing fixes; the best free tool found 95.0%. It wrongly called 339 missing fixes "not affected", all on 4.4 and 4.19 kernels. Preliminary: automatic scoring only.</p></div></li>
+<li class="lost"><time datetime="2026-12-14">2026. 12. 14<small>engine 0.100.0</small></time><span class="dot"></span><div class="body"><h3>Finding missing fixes, first public comparison: lost to free tools<span class="tag">Lost or no clear win</span></h3><p>On five vendor kernels Portwright found 85.2% of the missing fixes with 33.7% precision; the best free tool reached 100% and 99.3%. Preliminary: automatic scoring only.</p></div></li>
+<li class="test"><time datetime="2026-12-13">2026. 12. 13<small>engine &lt; 0.101.2</small></time><span class="dot"></span><div class="body"><h3>Public evaluation on 600 external tasks, no AI model<span class="tag">Test</span></h3><div class="duel"><div class="me"><span>Portwright</span><span class="trk"><i style="width:40.33%"></i><i class="w" style="width:3.17%"></i></span><span class="v">242 right, 19 wrong</span></div><div><span>git am -3</span><span class="trk"><i style="width:31.33%"></i><i class="w" style="width:16.33%"></i></span><span class="v">188 right, 98 wrong</span></div><div><span>TSBPort</span><span class="trk"><i style="width:21.67%"></i><i class="w" style="width:57.00%"></i></span><span class="v">130 right, 342 wrong</span></div></div><p>19 of Portwright's 261 submitted patches (7.3%) were judged wrong, against 34.3% for git am and 72.5% for TSBPort. Reading all 19 by hand found 10 real errors (3.8%); 9 of them have been fixed since.</p></div></li>
+<li class="build"><time datetime="2026-12-11">2026. 12. 11<small>engine 0.99.4</small></time><span class="dot"></span><div class="body"><h3>Vulnerability-handling platform built<span class="tag">Build</span></h3><p>SBOM, prioritisation, alerts, draft CRA notifications, audit log and report intake added on top of the engine. Not yet used by a customer.</p></div></li>
+<li class="test"><time datetime="2026-12-08">2026. 12. 08<small>engine 0.95.0</small></time><span class="dot"></span><div class="body"><h3>32-bit ARM<span class="tag">Test</span></h3><div class="duel"><div class="me"><span>Portwright</span><span class="trk"><i style="width:80.65%"></i><i class="w" style="width:0.00%"></i></span><span class="v">25 right, 0 wrong</span></div><div><span>AI coding agent</span><span class="trk"><i style="width:48.39%"></i><i class="w" style="width:48.39%"></i></span><span class="v">15 right, 15 wrong</span></div></div><p>The 5.10 test repeated on 32-bit ARM configurations.</p></div></li>
+<li class="key"><time datetime="2026-12-07">2026. 12. 07<small>engine 0.94.0</small></time><span class="dot"></span><div class="body"><h3>A whole release on an NXP kernel: all 297 fixes of Linux 6.6.163<span class="tag">Key result</span></h3><div class="duel"><div class="me"><span>Portwright</span><span class="trk"><i style="width:82.15%"></i><i class="w" style="width:0.00%"></i></span><span class="v">244 right, 0 wrong</span></div><div><span>AI coding agent</span><span class="trk"><i style="width:65.99%"></i><i class="w" style="width:26.60%"></i></span><span class="v">196 right, 79 wrong</span></div></div><p>Ported and verified in 44.6 minutes with no wrong patch. The AI coding agent took 95 minutes (about 88 without a server restart). We had used this kernel in early development; the 297 fixes were new.</p></div></li>
+<li class="test"><time datetime="2026-12-07">2026. 12. 07<small>engine 0.94.0</small></time><span class="dot"></span><div class="body"><h3>Confirmation test, Linux 6.6 (AMD Xilinx, NXP, Raspberry Pi, TI)<span class="tag">Test</span></h3><div class="duel"><div class="me"><span>Portwright</span><span class="trk"><i style="width:72.00%"></i><i class="w" style="width:0.00%"></i></span><span class="v">72 right, 0 wrong</span></div><div><span>AI coding agent</span><span class="trk"><i style="width:25.00%"></i><i class="w" style="width:59.00%"></i></span><span class="v">25 right, 59 wrong</span></div></div><p>100 fixes that do not apply as published.</p></div></li>
+<li class="test"><time datetime="2026-12-07">2026. 12. 07<small>engine 0.94.0</small></time><span class="dot"></span><div class="body"><h3>Confirmation test, Linux 6.12 (AMD Xilinx, NXP, TI)<span class="tag">Test</span></h3><div class="duel"><div class="me"><span>Portwright</span><span class="trk"><i style="width:78.00%"></i><i class="w" style="width:0.00%"></i></span><span class="v">78 right, 0 wrong</span></div><div><span>AI coding agent</span><span class="trk"><i style="width:55.00%"></i><i class="w" style="width:37.00%"></i></span><span class="v">55 right, 37 wrong</span></div></div><p>Second run on this set. The first run, a day earlier with engine 0.91.0, ported 76 with none wrong.</p></div></li>
+<li class="test"><time datetime="2026-12-06">2026. 12. 06<small>engine 0.88.1</small></time><span class="dot"></span><div class="body"><h3>Confirmation test, Linux 5.10<span class="tag">Test</span></h3><div class="duel"><div class="me"><span>Portwright</span><span class="trk"><i style="width:74.51%"></i><i class="w" style="width:0.00%"></i></span><span class="v">38 right, 0 wrong</span></div><div><span>AI coding agent</span><span class="trk"><i style="width:50.98%"></i><i class="w" style="width:43.14%"></i></span><span class="v">26 right, 22 wrong</span></div></div><p>Every qualifying fix of the 5.10.276 release on four vendor kernels.</p></div></li>
+<li class="test"><time datetime="2026-12-06">2026. 12. 06<small>engine 0.88.1</small></time><span class="dot"></span><div class="body"><h3>U-Boot (TI, ST, Renesas)<span class="tag">Test</span></h3><div class="duel"><div class="me"><span>Portwright</span><span class="trk"><i style="width:93.94%"></i><i class="w" style="width:0.00%"></i></span><span class="v">31 right, 0 wrong</span></div><div><span>AI coding agent</span><span class="trk"><i style="width:78.79%"></i><i class="w" style="width:21.21%"></i></span><span class="v">26 right, 7 wrong</span></div></div><p>First held-out test outside the Linux kernel.</p></div></li>
+<li class="test"><time datetime="2026-12-06">2026. 12. 06<small>engine 0.86.0</small></time><span class="dot"></span><div class="body"><h3>Older kernels: Linux 5.4<span class="tag">Test</span></h3><div class="duel"><div class="me"><span>Portwright</span><span class="trk"><i style="width:76.00%"></i><i class="w" style="width:0.00%"></i></span><span class="v">76 right, 0 wrong</span></div><div><span>AI coding agent</span><span class="trk"><i style="width:49.00%"></i><i class="w" style="width:38.00%"></i></span><span class="v">49 right, 38 wrong</span></div></div><p>Two 5.4 vendor kernels that had never been used.</p></div></li>
+<li class="test"><time datetime="2026-12-03">2026. 12. 03<small>engine 0.72.0</small></time><span class="dot"></span><div class="body"><h3>No AI model at all: works offline<span class="tag">Test</span></h3><div class="duel"><div class="me"><span>Portwright (no model)</span><span class="trk"><i style="width:54.00%"></i><i class="w" style="width:0.00%"></i></span><span class="v">54 right, 0 wrong</span></div><div><span>AI coding agent</span><span class="trk"><i style="width:30.00%"></i><i class="w" style="width:58.00%"></i></span><span class="v">30 right, 58 wrong</span></div></div><p>The same 100 fixes as on 1 December, with the model switched off. The agent needs a cloud model.</p></div></li>
+<li class="test"><time datetime="2026-12-01">2026. 12. 01<small>engine 0.66.1</small></time><span class="dot"></span><div class="body"><h3>100 newly published CVE fixes on 5.10<span class="tag">Test</span></h3><div class="duel"><div class="me"><span>Portwright</span><span class="trk"><i style="width:57.00%"></i><i class="w" style="width:0.00%"></i></span><span class="v">57 right, 0 wrong</span></div><div><span>AI coding agent</span><span class="trk"><i style="width:31.00%"></i><i class="w" style="width:57.00%"></i></span><span class="v">31 right, 57 wrong</span></div></div><p>First run on this set. By 4 December the engine ported 69 to 70 of them, still with none wrong.</p></div></li>
+<li class="test"><time datetime="2026-11-27">2026. 11. 27<small>engine 0.60.0</small></time><span class="dot"></span><div class="body"><h3>Fixes released after every earlier set, 5.10.275<span class="tag">Test</span></h3><div class="duel"><div class="me"><span>Portwright</span><span class="trk"><i style="width:58.33%"></i><i class="w" style="width:0.00%"></i></span><span class="v">49 right, 0 wrong</span></div><div><span>AI coding agent</span><span class="trk"><i style="width:28.57%"></i><i class="w" style="width:64.29%"></i></span><span class="v">24 right, 54 wrong</span></div><div><span>PortGPT</span><span class="trk"><i style="width:33.33%"></i><i class="w" style="width:66.67%"></i></span><span class="v">28 right, 56 wrong</span></div></div><p>PortGPT was run on the same fixes on 29 November.</p></div></li>
+<li class="test"><time datetime="2026-11-25">2026. 11. 25<small>engine 0.41.0</small></time><span class="dot"></span><div class="body"><h3>Compared with every tool we could run<span class="tag">Test</span></h3><div class="duel"><div class="me"><span>Portwright</span><span class="trk"><i style="width:51.00%"></i><i class="w" style="width:0.00%"></i></span><span class="v">51 right, 0 wrong</span></div><div><span>AI coding agent</span><span class="trk"><i style="width:36.00%"></i><i class="w" style="width:33.00%"></i></span><span class="v">36 right, 33 wrong</span></div><div><span>PortGPT</span><span class="trk"><i style="width:40.00%"></i><i class="w" style="width:60.00%"></i></span><span class="v">40 right, 60 wrong</span></div></div><p>100 TI and Renesas fixes. With engine 0.44.0 the same day, Portwright ported 58 at about a third of the cost.</p></div></li>
+<li class="build"><time datetime="2026-11-24">2026. 11. 24<small>engine 0.40.0</small></time><span class="dot"></span><div class="body"><h3>Patched Raspberry Pi kernels boot in QEMU<span class="tag">Build</span></h3><p>Base and patched kernels each booted three times with no new warning. Not a real board.</p></div></li>
+<li class="build"><time datetime="2026-11-21">2026. 11. 21<small>engine 0.37.0</small></time><span class="dot"></span><div class="body"><h3>First full scan of a public vendor kernel<span class="tag">Build</span></h3><p>Raspberry Pi rpi-6.12.y: 66 missing fixes found, 10 ported and verified, 14 ruled out. The scan was capped at 12 ports.</p><p><a href="./#scan">See the output</a></p></div></li>
+<li class="test"><time datetime="2026-11-21">2026. 11. 21<small>engine 0.29.1</small></time><span class="dot"></span><div class="body"><h3>100 TI and Renesas fixes against PortGPT<span class="tag">Test</span></h3><div class="duel"><div class="me"><span>Portwright</span><span class="trk"><i style="width:46.00%"></i><i class="w" style="width:0.00%"></i></span><span class="v">46 right, 0 wrong</span></div><div><span>PortGPT</span><span class="trk"><i style="width:40.00%"></i><i class="w" style="width:59.00%"></i></span><span class="v">40 right, 59 wrong</span></div></div><p>First run on this set.</p></div></li>
+<li class="test"><time datetime="2026-11-19">2026. 11. 19<small>engine 0.26.0</small></time><span class="dot"></span><div class="body"><h3>Two vendors never used before: Marvell and Renesas<span class="tag">Test</span></h3><div class="duel"><div class="me"><span>Portwright</span><span class="trk"><i style="width:44.33%"></i><i class="w" style="width:0.00%"></i></span><span class="v">133 right, 0 wrong</span></div><div><span>PortGPT</span><span class="trk"><i style="width:35.67%"></i><i class="w" style="width:63.33%"></i></span><span class="v">107 right, 190 wrong</span></div></div><p>300 fixes. All eight predictions, written down before the test, held.</p></div></li>
+<li class="test"><time datetime="2026-11-18">2026. 11. 18<small>engine 0.25.0</small></time><span class="dot"></span><div class="body"><h3>677 more TI fixes: does "verified" hold at scale?<span class="tag">Test</span></h3><div class="duel"><div class="me"><span>Portwright</span><span class="trk"><i style="width:39.88%"></i><i class="w" style="width:0.00%"></i></span><span class="v">270 right, 0 wrong</span></div></div><p>270 claimed and none wrong, up from 234 with the engine of two days earlier.</p></div></li>
+<li class="test"><time datetime="2026-11-16">2026. 11. 16<small>engine 0.23.4</small></time><span class="dot"></span><div class="body"><h3>First test on a new vendor: Texas Instruments<span class="tag">Test</span></h3><div class="duel"><div class="me"><span>Portwright</span><span class="trk"><i style="width:33.00%"></i><i class="w" style="width:0.00%"></i></span><span class="v">33 right, 0 wrong</span></div><div><span>PortGPT</span><span class="trk"><i style="width:29.00%"></i><i class="w" style="width:70.00%"></i></span><span class="v">29 right, 70 wrong</span></div></div><p>100 fixes, against the published research system PortGPT.</p></div></li>
+<li class="build"><time datetime="2026-11-13">2026. 11. 13</time><span class="dot"></span><div class="body"><h3>First boot checks in QEMU<span class="tag">Build</span></h3><p>49 patches that could be booted all passed. A boot does not prove that the bug is gone.</p></div></li>
+<li class="test"><time datetime="2026-11-12">2026. 11. 12<small>engine 0.13.1</small></time><span class="dot"></span><div class="body"><h3>Second milestone: ahead of PortGPT, but still overclaiming<span class="tag">Test</span></h3><div class="duel"><div class="me"><span>Portwright</span><span class="trk"><i style="width:32.00%"></i><i class="w" style="width:30.00%"></i></span><span class="v">32 right, 30 wrong</span></div><div><span>PortGPT</span><span class="trk"><i style="width:25.00%"></i><i class="w" style="width:75.00%"></i></span><span class="v">25 right, 75 wrong</span></div></div><p>Portwright claimed 62 fixes, and 30 of them could not be shown to contain the full fix. The claim rule was tightened after this.</p></div></li>
+<li class="lost"><time datetime="2026-11-10">2026. 11. 10<small>engine 0.12.8</small></time><span class="dot"></span><div class="body"><h3>First milestone test: no clear win<span class="tag">Lost or no clear win</span></h3><p>On 50 fixes Portwright matched the reference exactly on 20 and PortGPT on 18. Our own bar for a win was not met.</p></div></li>
+<li class="build"><time datetime="2026-11-08">2026. 11. 08<small>engine 0.1.0</small></time><span class="dot"></span><div class="body"><h3>Portwright starts<span class="tag">Build</span></h3><p>First engine version and first test set, built from NXP and Raspberry Pi kernels. The first runs used no AI model.</p></div></li>
+<!-- /build:log -->
+    </ol>
     <ul class="notes">
-      <li data-ko="막대의 전체 길이는 그 시험의 수정 수입니다. 빈 부분은 도구가 완료했다고 하지 않은 수정입니다.">A full bar is every fix in that test. The empty part is fixes the tool did not report as done.</li>
-      <li data-ko="정상 여부는 저희가 만든 자동 판정기가 정합니다. 외부 검토는 아직 받지 않았고, 실제 보드 시험도 하지 않았습니다.">Our own automated checker decides what is correct. It has not been reviewed externally, and nothing has been tested on a real board yet.</li>
-      <li data-ko="AI 코딩 에이전트는 파일 도구와 빌드 명령을 가진 범용 에이전트입니다. PortGPT와 TSBPort는 공개된 연구 도구이고, git am -3는 표준 git 명령입니다.">The AI coding agent is a general-purpose agent with file tools and a build command. PortGPT and TSBPort are published research tools. git am -3 is the standard git command.</li>
+      <li data-i18n="pg.n1">A full bar is every fix in that test. The empty part is fixes the tool did not report as done.</li>
+      <li data-i18n="pg.n2">Our own automated checker decides what is correct. It has not been reviewed externally, and nothing has been tested on a real board yet.</li>
+      <li data-i18n="pg.n3">The AI coding agent is a general-purpose agent with file tools and a build command. PortGPT and TSBPort are published research tools. git am -3 is the standard git command.</li>
     </ul>
   </div>
 </section>
 <section id="curve">
   <div class="wrap">
-    <div class="head"><h2 data-ko="같은 수정 100건으로 본 엔진의 변화">The engine over time, on the same 100 fixes</h2><p class="lede" data-ko="개발하면서 반복해서 쓰는 Linux 5.10 수정 100건 중 정상 이식한 수입니다. 개발에 쓰는 세트라서 위 시험들보다 후한 수치입니다.">Fixes ported correctly out of 100 Linux 5.10 fixes that we reuse during development. Because we develop against this set, it is more flattering than the tests above.</p></div>
+    <div class="head"><h2 data-i18n="pg.curveH">The engine over time, on the same 100 fixes</h2><p class="lede" data-i18n="pg.curveP">Fixes ported correctly out of 100 Linux 5.10 fixes that we reuse during development. Because we develop against this set, it is more flattering than the tests above.</p></div>
     <div class="plot" id="plot"></div>
   </div>
 </section>
 <section id="runs" class="alt">
   <div class="wrap">
-    <div class="head"><h2 data-ko="시험 세트의 전체 실행 목록">Every complete run on the test sets</h2><p class="lede" id="runs-p"></p></div>
-    <details class="more"><summary data-ko="표 펼치기">Open the table</summary><div class="tw"><table id="rt"></table></div></details>
-    <ul class="notes"><li data-ko="날짜는 UTC라서 위 기록(한국 시간)과 하루 다를 수 있습니다. 이 표와 그래프는 저장소가 내보내는 평가 파일에서 불러옵니다. 공개 평가와 탐지 시험은 아래 공개 시험 데이터에 있습니다.">Dates are in UTC and can differ by a day from the log above, which uses Korean time. The table and chart load from the file our repository publishes. The public evaluation and the detection tests are in the public test data below.</li>
-    <li><a href="https://team-pj-lab.github.io/portwright-data" data-ko="공개 시험 데이터">Public test data</a></li></ul>
+    <div class="head"><h2 data-i18n="pg.runsH">Every complete run on the numbered test sets</h2><p class="lede" id="runs-p"></p></div>
+    <details class="more"><summary data-i18n="pg.open">Open the table</summary><div class="tw"><table id="rt"></table></div></details>
+    <ul class="notes">
+      <li data-i18n="pg.runsN1">The table holds the numbered test sets only (x1 to x8, u1 and u2). The whole NXP release, the 32-bit ARM test, the public evaluation and the detection tests are in the log above and in the public test data below.</li>
+      <li data-i18n="pg.runsN2">Dates are in UTC and can differ by a day from the log above, which uses Korean time. The table and chart load from the file our repository publishes.</li>
+      <li><a href="https://team-pj-lab.github.io/portwright-data" data-i18n="n6">Public test data</a></li>
+    </ul>
   </div>
 </section>
 </main>
-<footer><div class="wrap"><div><p><b>Portwright</b> by <a href="https://team-pj-lab.github.io">TeamPJ</a></p><p>© 2026 TeamPJ</p></div><p><a href="mailto:pj.southkorea@gmail.com">pj.southkorea@gmail.com</a></p></div></footer>
-<script src="log.js"></script>
-<script>
-(()=>{
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const nodes=$$('[data-ko]').map(e=>[e,e.textContent,e.dataset.ko]);
-let lang='en',order=0,P=null,L=null;
-const NS='http://www.w3.org/2000/svg';
-const sv=(t,a,x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;return e};
-function log(){if(P)drawLog($('#tl'),order?[...P.entries].reverse():P.entries,lang)}
-function live(){
-  if(!L)return;const ko=lang==='ko';
-  const ln=L.blocks.find(b=>b.type==='line'),W=1000,H=330,l=44,r=30,top=26,bot=34;
-  const ts=ln.series.flatMap(s=>s.points.map(p=>Date.parse(p.t+'Z'))),a=Math.min(...ts),b=Math.max(...ts);
-  const X=t=>l+(t-a)/(b-a)*(W-l-r),Y=v=>top+(90-v)/40*(H-top-bot);
-  const g=sv('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':ln.sub.en});
-  [50,60,70,80,90].forEach(v=>{g.append(sv('line',{x1:l,x2:W-r,y1:Y(v),y2:Y(v),stroke:'rgba(255,255,255,.08)'}),sv('text',{x:l-10,y:Y(v)+4,'text-anchor':'end'},v))});
-  ['2026-11-20','2026-11-25','2026-11-30','2026-12-05'].forEach(d=>g.append(sv('text',{x:X(Date.parse(d)),y:H-8,'text-anchor':'middle'},d.slice(5).replace('-','. '))));
-  ln.series.forEach((s,i)=>{const c=i?'#9AA8B8':'#FF8A2A',pt=s.points.map(p=>[X(Date.parse(p.t+'Z')),Y(p.v),p]);
-    g.append(sv('polyline',{points:pt.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' '),fill:'none',stroke:c,'stroke-width':2.5,'stroke-linejoin':'round'}));
-    pt.forEach(p=>{const o=sv('circle',{cx:p[0],cy:p[1],r:3.6,fill:c});o.append(sv('title',{},p[2].t.slice(0,10)+' · '+p[2].tip));g.append(o)});
-    const f=pt[0],z=pt[pt.length-1];
-    if(!i)g.append(sv('text',{x:f[0]+8,y:f[1]+18,class:'val'},f[2].v),sv('text',{x:z[0],y:Y(88),'text-anchor':'end',class:'val'},z[2].v+(ko?'  AI 모델 사용':'  with an AI model')));
-    else g.append(sv('text',{x:z[0]+10,y:z[1]+5,class:'val'},z[2].v+(ko?'  AI 모델 없이':'  no AI model')))});
-  $('#plot').replaceChildren(g);
-  const tb=L.blocks.filter(b=>b.type==='table').pop(),pick=[0,1,2,3,5,6,8,9],mk=(t,x,c)=>{const e=document.createElement(t);if(c)e.className=c;e.textContent=x;return e};
-  const hd=ko?['날짜(UTC)','세트','도구','버전','수정 수','제출','정상','오류']:['Date (UTC)','Set','Tool','Version','Fixes','Reported done','Correct','Wrong'];
-  const T=$('#rt'),h=document.createElement('thead'),hr=document.createElement('tr'),y=document.createElement('tbody');
-  hd.forEach((x,i)=>hr.append(mk('th',x,i>3?'n':'')));h.append(hr);
-  tb.rows.forEach(r=>{const tr=document.createElement('tr');pick.forEach((k,i)=>{let v=r[k];if(k===2){const m=/no model/.test(v)&&/^Portwright/.test(v);v=String(v).split(' · ')[0];v=v.replace('General coding agent',ko?'AI 코딩 에이전트':'AI coding agent');if(m)v+=ko?' (모델 없음)':' (no model)'}
-    tr.append(mk('td',v,(i>3?'n':'')+(k===9&&+v>0?' bad-n':'')+(k===0||k===1?' mono':'')))});y.append(tr)});
-  T.replaceChildren(h,y);
-  $('#runs-p').textContent=ko?`${L.through}까지 완주한 ${tb.rows.length}회입니다. 개발용 실행은 넣지 않았습니다.`:`${tb.rows.length} runs up to ${L.through}. Development runs are not included.`;
-}
-function set(l,save){lang=l==='ko'?'ko':'en';document.documentElement.lang=lang;nodes.forEach(([e,en,k])=>e.textContent=lang==='ko'?k:en);
-  $$('[data-lang-btn]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.langBtn===lang)));log();live();if(save)try{localStorage.setItem('pw-lang',lang)}catch(e){}}
-$$('[data-lang-btn]').forEach(b=>b.addEventListener('click',()=>set(b.dataset.langBtn,true)));
-$$('[data-o]').forEach(b=>b.addEventListener('click',()=>{order=+b.dataset.o;$$('[data-o]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));log()}));
-let init='en';try{init=new URLSearchParams(location.search).get('lang')||localStorage.getItem('pw-lang')||'en'}catch(e){}
-set(init,false);
-fetch('progress.json').then(r=>r.json()).then(d=>{P=d;log()});
-fetch('/live/data/portwright.json').then(r=>r.json()).then(d=>{L=d;live()}).catch(()=>{$('#curve').hidden=$('#runs').hidden=true});
-})();
-</script>
+<footer>
+  <div class="wrap">
+    <div class="ft-id">
+      <p data-i18n="ftBy"><b>Portwright</b> is built by <a href="https://team-pj-lab.github.io">TeamPJ</a>.</p>
+      <p data-i18n="ftNot">Not related to other products named Portwright.</p>
+      <p>© 2026 TeamPJ</p>
+    </div>
+    <nav class="ft-links" aria-label="Evidence" data-i18n-attrs="aria-label=ftEv">
+      <h3 data-i18n="ftEv">Evidence</h3>
+      <ul>
+        <li><a href="./#results" data-i18n="t1">Results</a></li>
+        <li><a href="https://team-pj-lab.github.io/portwright-data" data-i18n="n6">Public test data</a></li>
+        <li><a href="https://github.com/TEAM-PJ-LAB/portwright-site/tree/main/sample/rpi-6.12" data-i18n="ftSample">Sample scan files</a></li>
+        <li data-i18n="ftBrief"><a href="https://team-pj-lab.github.io/assets/deck/Portwright_Product_Brief_EN.pdf">Product brief (PDF)</a></li>
+      </ul>
+    </nav>
+    <nav class="ft-links" aria-label="Contact" data-i18n-attrs="aria-label=ftCt">
+      <h3 data-i18n="ftCt">Contact</h3>
+      <ul>
+        <li><a href="mailto:pj.southkorea@gmail.com">pj.southkorea@gmail.com</a></li>
+        <li><a href="mailto:pj.southkorea@gmail.com?subject=Security%20report" data-i18n="ftSec">Report a security issue</a></li>
+        <li><a href="https://team-pj-lab.github.io" data-i18n="ftCo">TeamPJ company site</a></li>
+        <li><a href="https://github.com/TEAM-PJ-LAB/portwright-site" data-i18n="ftSrc">Source of this site</a></li>
+      </ul>
+    </nav>
+    <div class="ft-priv" id="privacy">
+      <h3 data-i18n="ftPr">Privacy</h3>
+      <p data-i18n="ftPrP">This site sets no cookies, runs no analytics and loads nothing from other servers. It keeps one value in your browser: the language you chose. It is hosted on GitHub Pages, which logs visitors' IP addresses for security.<sup><a href="#ref4">[4]</a></sup> Email you send us is handled by Gmail.</p>
+    </div>
+    <ol class="refs" start="4">
+      <li id="ref4"><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Docs: What is GitHub Pages? Data collection</a></li>
+    </ol>
+  </div>
+</footer>
 </body>
 </html>

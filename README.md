@@ -14,24 +14,46 @@ It is not related to other projects or companies named Portwright. Portwright is
 
 ## This repository
 
-The product site. Static, no build step.
+The product site. Static files served by GitHub Pages (branch `main`, folder `/`). Nothing is loaded from another server: fonts are in `fonts/`, and the site sets no cookies.
 
-- `index.html`: the product page (English and Korean)
-- `progress.html`: the test log
-- `progress.json`: the entries of the log; `log.js` draws them on both pages
-- `style.css`: styles for both pages
-- `sample/rpi-6.12/`: the output of one real scan, linked from the "A real run" section
-- `og.png`: the image shown when the site is shared
-- Deploy: GitHub Pages, branch `main`, folder `/`
+| Path | What it is |
+|---|---|
+| `index.html`, `progress.html` | The English pages. Written by hand. These are the source. |
+| `i18n/ko.json` | The Korean text, one entry for every `data-i18n` key in the English pages. |
+| `ko/index.html`, `ko/progress.html` | The Korean pages. **Generated**; do not edit. |
+| `progress.json` | The entries of the test log. The company site reads this file too. |
+| `style.css`, `site.js` | Styles and behaviour for all pages. |
+| `404.html` | The page GitHub Pages shows for a wrong address. |
+| `fonts/` | Manrope, IBM Plex Mono and a Korean subset of IBM Plex Sans KR (all under the SIL Open Font License; licences alongside). |
+| `sample/rpi-6.12/` | The output of one real scan, linked from the "Sample scan" section. |
+| `sitemap.xml` | **Generated.** |
+| `tools/build.py` | Writes the generated files. Python 3, no packages needed. |
+| `tools/fonts.py` | Rebuilds `fonts/`. Needed only when Korean text uses a syllable the subset lacks; the tests say so. |
+| `tests/` | Checks of the files and of the pages in a browser. |
+
+### After any change
+
+```
+python3 tools/build.py          # Korean pages, the log on each page, FAQ data, sitemap
+python3 -m pytest tests -q      # needs: pip install pytest playwright fonttools brotli, and Chrome
+```
+
+`build.py` stops with a message if a `data-i18n` key has no Korean text or a Korean entry is no longer used. Commit the generated files together with the change. The same two commands run on every push (`.github/workflows/test.yml`).
+
+To change wording: edit the English in `index.html` or `progress.html` and the Korean under the same key in `i18n/ko.json`, then build.
 
 The numbers in "Results" and the hero are fixed to the product brief dated 24 December 2026. Change them only together with the brief.
 
 ### Adding a test to the log
 
-Add one line at the top of `entries` in `progress.json` (below any `next` entry). Never edit or remove an old result.
+Add one entry at the top of `entries` in `progress.json` (below any `next` entry), set `updated`, and build. Never edit or remove an old result; a test checks the entries published up to 24 December 2026 against a copy.
 
 - `date`: Korean date. `e`: engine version. `t` and `r`: title and result, each `["English", "Korean"]`.
 - `tag`: `test`, `key`, `lost` (lost or no clear win), `prelim` (not final), `build`, `doc`, `next`.
 - `n` and `b`: number of fixes, and `["tool", correct, wrong]` for each tool.
 
-When a new version of the documents is written, add a `doc` entry. The chart and the run table on `progress.html` load from `https://team-pj-lab.github.io/live/data/portwright.json`.
+When a new version of the documents is written, add a `doc` entry. The chart and the run table on `progress.html` load from `https://team-pj-lab.github.io/live/data/portwright.json`, which holds the complete runs on the numbered test sets; if that file cannot be read, the two sections are hidden and the log still shows.
+
+### Languages
+
+English is at `/`, Korean at `/ko/`. A first visit follows the browser's language; the EN and KO links store the reader's choice in the browser (`pw-lang`) and that choice wins from then on. `?lang=en` or `?lang=ko` on any page does the same.
