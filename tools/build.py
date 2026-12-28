@@ -9,13 +9,14 @@ Hand-written sources:
     i18n/ko.json                the Korean text for every data-i18n key, and the Korean <head> text
     progress.json               the test log (also read by the company site)
 
-Generated, never edited by hand:
+Generated, never edited by hand (404.html only has its ?v= stamps refreshed):
     in index.html and progress.html: the blocks between <!-- build:NAME --> and <!-- /build:NAME -->
         (log: the test log; scene: the drawing on the product page, from tools/scene.py)
     ko/index.html, ko/progress.html, sitemap.xml
 """
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import re
@@ -157,9 +158,24 @@ def faq_ld(doc: str, lang: str) -> str:
     return "<script type=\"application/ld+json\">" + json.dumps(data, ensure_ascii=False) + "</script>"
 
 
+# ---------- every page: name the stylesheet and the script by their content ----------
+
+def stamp(doc: str) -> str:
+    """Browsers keep style.css and site.js for a while. A page that asks for style.css?v=<its content> can never be
+    shown with a copy from before the change."""
+    for name in ("style.css", "site.js"):
+        version = hashlib.sha256((ROOT / name).read_bytes()).hexdigest()[:10]
+        doc, n = re.subn(rf"((?:href|src)=\"(?:\.\./|/portwright-site/)?{re.escape(name)})(?:\?v=[0-9a-f]+)?\"",
+                         lambda m: f"{m.group(1)}?v={version}\"", doc)
+        if name == "style.css" and n != 1:
+            raise BuildError("a page must link style.css exactly once")
+    return doc
+
+
 # ---------- English page: refresh the generated blocks ----------
 
 def refresh(doc: str, log: dict, lang: str) -> str:
+    doc = stamp(doc)
     arg = block_arg(doc, "log")
     if arg is not None:
         count = int(arg) if arg.strip() else len(log["entries"])
@@ -272,6 +288,7 @@ def outputs() -> dict[str, str]:
     unused = sorted(set(ko) - used)
     if unused:
         raise BuildError("i18n/ko.json has keys no page uses: " + ", ".join(unused))
+    out["404.html"] = stamp((ROOT / "404.html").read_text(encoding="utf-8"))
     out["sitemap.xml"] = sitemap(log)
     return out
 

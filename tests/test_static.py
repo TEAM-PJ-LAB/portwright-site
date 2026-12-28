@@ -67,6 +67,20 @@ def test_generated_files_are_up_to_date():
     assert done.returncode == 0, done.stderr
 
 
+@pytest.mark.parametrize("rel", ALL_HTML)
+def test_pages_ask_for_the_current_stylesheet_and_script(rel):
+    """A deploy changes the pages and their assets together; the ?v= stamp keeps a cached old asset from being reused."""
+    import hashlib
+    text = read(rel)
+    for name, attr in (("style.css", "href"), ("site.js", "src")):
+        want = hashlib.sha256((ROOT / name).read_bytes()).hexdigest()[:10]
+        found = re.findall(rf'{attr}="[^"]*{re.escape(name)}\?v=([0-9a-f]+)"', text)
+        plain = re.findall(rf'{attr}="[^"]*{re.escape(name)}"', text)
+        assert not plain, f"{rel}: {name} is linked without a version"
+        if name == "style.css" or rel != "404.html":
+            assert found == [want], f"{rel}: {name}?v={found}, the file is {want}. Run tools/build.py"
+
+
 @pytest.mark.parametrize("rel", ["ko/index.html", "ko/progress.html"])
 def test_korean_pages_hold_the_korean_text(rel):
     text = read(rel)
