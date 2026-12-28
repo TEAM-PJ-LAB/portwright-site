@@ -5,7 +5,8 @@
 
 The site serves its own fonts so that a visit loads nothing from a third party.
 
-- Manrope (variable) and IBM Plex Mono 400/500: the latin files of the fontsource packages, unchanged.
+- IBM Plex Sans 400/500/600, IBM Plex Sans Condensed 600/700 and IBM Plex Mono 400/500: the latin files of the
+  fontsource packages, unchanged.
 - Korean: IBM Plex Sans KR 400 and 700, cut down to the Hangul listed in fonts/hangul.txt. Because that is a
   modified version of a font with a reserved name, the cut-down files are renamed "Portwright Hangul".
 
@@ -28,13 +29,14 @@ from fontTools.ttLib import TTFont
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "fonts"
 PACKAGES = {
-    "manrope": "@fontsource-variable/manrope@6.0.0",
+    "sans": "@fontsource/ibm-plex-sans@6.0.1",
+    "cond": "@fontsource/ibm-plex-sans-condensed@6.0.1",
     "mono": "@fontsource/ibm-plex-mono@6.0.1",
     "kr": "@fontsource/ibm-plex-sans-kr@6.0.0",
 }
 COPIES = {
-    "manrope": {"manrope-latin-wght-normal.woff2": "manrope-latin-var.woff2",
-                "manrope-latin-ext-wght-normal.woff2": "manrope-latin-ext-var.woff2"},
+    "sans": {f"ibm-plex-sans-latin-{w}-normal.woff2": f"ibm-plex-sans-latin-{w}.woff2" for w in (400, 500, 600)},
+    "cond": {f"ibm-plex-sans-condensed-latin-{w}-normal.woff2": f"ibm-plex-sans-condensed-latin-{w}.woff2" for w in (600, 700)},
     "mono": {"ibm-plex-mono-latin-400-normal.woff2": "ibm-plex-mono-latin-400.woff2",
              "ibm-plex-mono-latin-500-normal.woff2": "ibm-plex-mono-latin-500.woff2"},
 }
@@ -85,8 +87,7 @@ def main() -> int:
         for key, files in COPIES.items():
             for src, dst in files.items():
                 shutil.copyfile(pkg[key] / "files" / src, OUT / dst)
-        for key, name in (("manrope", "OFL-Manrope.txt"), ("mono", "OFL-IBM-Plex.txt")):
-            shutil.copyfile(pkg[key] / "LICENSE", OUT / name)
+        shutil.copyfile(pkg["mono"] / "LICENSE", OUT / "OFL-IBM-Plex.txt")
         jamo = set(range(0x3131, 0x318F))
         for weight, style in HANGUL_WEIGHTS.items():
             font = TTFont(pkg["kr"] / "files" / f"ibm-plex-sans-kr-korean-{weight}-normal.woff2")

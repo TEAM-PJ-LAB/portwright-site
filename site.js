@@ -55,12 +55,12 @@
     });
   }
 
-  /* ---------- hero card: count up to the numbers already in the page ---------- */
-  const counts = $$('.rows [data-count]');
-  if (counts.length && !still) {
-    const finish = () => counts.forEach((n) => { n.textContent = n.dataset.count; });
-    counts.forEach((n) => { n.textContent = '0'; });
-    setTimeout(() => {
+  /* ---------- sample scan: count up to the numbers already in the page, once they come into view ---------- */
+  const counts = $$('.rows [data-count]'), scanBox = $('.scan');
+  if (counts.length && scanBox && !still && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
       const t0 = performance.now(), D = 900;
       const step = (now) => {
         const k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 3);
@@ -68,8 +68,79 @@
         if (k < 1) requestAnimationFrame(step);
       };
       requestAnimationFrame(step);
-    }, 450);
-    setTimeout(finish, 2500); /* a tab opened in the background never runs the frames above */
+      setTimeout(() => counts.forEach((n) => { n.textContent = n.dataset.count; }), D + 600); /* in case no frame ran */
+    }, { threshold: .35 });
+    io.observe(scanBox);
+  }
+
+  /* ---------- product page: the drawing, moved by the scroll position ----------
+     tools/scene.py wrote the drawing and its timeline. t runs from 0 (the opening view) to the number of scenes. */
+  const story = $('#story'), scene = $('#scene'), sceneData = $('#scene-data');
+  if (story && scene && sceneData && !still) {
+    const data = JSON.parse(sceneData.textContent), N = data.scenes;
+    const stage = $('.stage', story), cam = $('#cam', scene), beats = $$('.beat', story), rail = $$('.rail li', story);
+    const tracks = data.tracks.map((tr) => ({ ...tr, els: $$(tr.s, scene) }));
+    const ease = (x) => x * x * (3 - 2 * x);
+    const at = (f, t) => {
+      if (t <= f[0][0]) return f[0].slice(1);
+      const last = f[f.length - 1];
+      if (t >= last[0]) return last.slice(1);
+      let i = 1;
+      while (f[i][0] < t) i++;
+      const a = f[i - 1], b = f[i], k = ease((t - a[0]) / (b[0] - a[0]));
+      return a.slice(1).map((v, n) => v + (b[n + 1] - v) * k);
+    };
+    let vw = 1, vh = 1, cur = -1, target = 0, raf = 0, shown = -1;
+    const draw = (t) => {
+      for (const tr of tracks) {
+        if (tr.k === 'cls') { const on = t >= tr.a && t < tr.b; tr.els.forEach((e) => e.classList.toggle(tr.c, on)); continue; }
+        const v = at(tr.f, t);
+        let value;
+        if (tr.k === 'op') { value = v[0].toFixed(3); tr.els.forEach((e) => e.setAttribute('opacity', value)); continue; }
+        if (tr.k === 'tr') value = `translate(${v[0].toFixed(1)} ${v[1].toFixed(1)})`;
+        else if (tr.k === 'sc') value = `rotate(-9) scale(${v[0].toFixed(3)})`;
+        else { const s = Math.min(vw / v[2], vh / v[3]); value = `translate(${(-v[0] * s).toFixed(1)} ${(-v[1] * s).toFixed(1)}) scale(${s.toFixed(4)})`; }
+        tr.els.forEach((e) => e.setAttribute('transform', value));
+      }
+    };
+    const show = (k) => {
+      if (k === shown) return;
+      shown = k;
+      story.dataset.beat = k;
+      beats.forEach((b, i) => {
+        b.classList.toggle('is-on', i === k);
+        $$('a, button', b).forEach((x) => { if (i === k) x.removeAttribute('tabindex'); else x.tabIndex = -1; });
+      });
+      rail.forEach((li, i) => li.classList.toggle('on', i < k));
+    };
+    const measure = () => {
+      const r = scene.getBoundingClientRect();
+      vw = Math.max(1, r.width); vh = Math.max(1, r.height);
+      scene.setAttribute('viewBox', `${-vw / 2} ${-vh / 2} ${vw} ${vh}`);
+    };
+    /* each scene rests for a moment at its start and its end, so a reader who stops scrolling sees a finished picture */
+    const shape = (u) => { const i = Math.min(N - 1, Math.floor(u)), f = u - i; return i + ease(Math.min(1, Math.max(0, (f - .14) / .72))); };
+    const wanted = () => {
+      const r = story.getBoundingClientRect(), span = r.height - stage.offsetHeight;
+      return shape((span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0) * N);
+    };
+    const frame = () => {
+      raf = 0;
+      const d = target - cur;
+      cur = Math.abs(d) < .002 ? target : cur + d * .2;
+      draw(cur);
+      show(Math.round(cur));
+      if (cur !== target) raf = requestAnimationFrame(frame);
+    };
+    const move = () => { target = wanted(); if (!raf) raf = requestAnimationFrame(frame); };
+    measure();
+    cur = target = wanted();
+    draw(cur);
+    show(Math.round(cur));
+    addEventListener('scroll', move, { passive: true });
+    let sizeTimer = 0;
+    addEventListener('resize', () => { clearTimeout(sizeTimer); sizeTimer = setTimeout(() => { measure(); cur = target = wanted(); draw(cur); show(Math.round(cur)); }, 60); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { measure(); draw(cur); });
   }
 
   /* ---------- CRA: days until a date ---------- */
@@ -106,14 +177,14 @@
       const a = Math.min(...ts), b = Math.max(...ts), lo = Math.floor(Math.min(...vs) / 10) * 10, hi = Math.ceil(Math.max(...vs) / 10) * 10;
       const X = (t) => l + (t - a) / (b - a || 1) * (W - l - r), Y = (v) => tp + (hi - v) / (hi - lo || 1) * (H - tp - bt);
       const g = sv('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': ko ? line.sub.ko : line.sub.en });
-      for (let v = lo; v <= hi; v += 10) g.append(sv('line', { x1: l, x2: W - r, y1: Y(v), y2: Y(v), stroke: 'rgba(255,255,255,.08)' }), sv('text', { x: l - 8, y: Y(v) + 4, 'text-anchor': 'end' }, v));
+      for (let v = lo; v <= hi; v += 10) g.append(sv('line', { x1: l, x2: W - r, y1: Y(v), y2: Y(v), stroke: 'rgba(226,236,255,.16)' }), sv('text', { x: l - 8, y: Y(v) + 4, 'text-anchor': 'end' }, v));
       const ticks = narrow ? 3 : 5;
       for (let i = 0; i < ticks; i++) {
         const t = a + (b - a) * i / (ticks - 1);
         g.append(sv('text', { x: X(t), y: H - 8, 'text-anchor': i === 0 ? 'start' : i === ticks - 1 ? 'end' : 'middle' }, day(t)));
       }
       line.series.forEach((s, i) => {
-        const colour = i ? '#9AA8B8' : '#FF8A2A', p = s.points.map((q) => [X(Date.parse(q.t + 'Z')), Y(q.v), q]);
+        const colour = i ? '#C9D7F4' : '#FFD43B', p = s.points.map((q) => [X(Date.parse(q.t + 'Z')), Y(q.v), q]);
         g.append(sv('polyline', { points: p.map((q) => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' '), fill: 'none', stroke: colour, 'stroke-width': 2.5, 'stroke-linejoin': 'round' }));
         p.forEach((q) => { const dot = sv('circle', { cx: q[0], cy: q[1], r: 3.6, fill: colour }); dot.append(sv('title', {}, q[2].t.slice(0, 10) + ' · ' + q[2].tip)); g.append(dot); });
         const first = p[0], last = p[p.length - 1];

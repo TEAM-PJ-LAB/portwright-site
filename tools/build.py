@@ -11,6 +11,7 @@ Hand-written sources:
 
 Generated, never edited by hand:
     in index.html and progress.html: the blocks between <!-- build:NAME --> and <!-- /build:NAME -->
+        (log: the test log; scene: the drawing on the product page, from tools/scene.py)
     ko/index.html, ko/progress.html, sitemap.xml
 """
 from __future__ import annotations
@@ -20,6 +21,9 @@ import json
 import re
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import scene  # noqa: E402  (tools/scene.py: the drawing on the product page)
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://team-pj-lab.github.io/portwright-site/"
@@ -160,6 +164,8 @@ def refresh(doc: str, log: dict, lang: str) -> str:
     if arg is not None:
         count = int(arg) if arg.strip() else len(log["entries"])
         doc = block(doc, "log", log_items(log["entries"][:count], lang))
+    if block_arg(doc, "scene") is not None:
+        doc = block(doc, "scene", scene.svg(lang))
     if block_arg(doc, "faq-ld") is not None:
         doc = block(doc, "faq-ld", faq_ld(doc, lang))
     if block_arg(doc, "log-meta") is not None:

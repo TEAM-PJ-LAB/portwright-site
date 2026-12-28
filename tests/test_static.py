@@ -135,7 +135,11 @@ def test_nothing_is_loaded_from_another_server(rel):
 
 def test_stylesheet_files_exist():
     for url in re.findall(r"url\(([^)]+)\)", read("style.css")):
-        assert (ROOT / url.strip("'\"")).exists(), url
+        url = url.strip("'\"")
+        if url.startswith("#"):          # a pattern inside the drawing on the product page
+            assert f'id="{url[1:]}"' in read("index.html"), url
+        else:
+            assert (ROOT / url).exists(), url
 
 
 def test_no_http_links_and_known_mail_address():
@@ -210,11 +214,31 @@ def test_structured_data_parses(rel):
     for block in blocks:
         json.loads(block)
     if rel.endswith("index.html"):
-        faq = next(json.loads(b) for b in blocks if '"FAQPage"' in b)
-        questions = [q["name"] for q in faq["mainEntity"]]
-        shown = [re.sub(r"\s+", " ", s).strip() for s in DOCS[rel].text_of["summary"]]
-        assert questions == shown and len(questions) >= 8
-        assert all(len(q["acceptedAnswer"]["text"]) > 40 and "<" not in q["acceptedAnswer"]["text"] for q in faq["mainEntity"])
+        kinds = {node["@type"] for block in blocks for node in json.loads(block).get("@graph", [])}
+        assert {"WebSite", "SoftwareApplication"} <= kinds
+        # the page no longer has a question-and-answer section, so it must not claim one to search engines
+        assert not any('"FAQPage"' in block for block in blocks) and "<details class=\"qa\"" not in read(rel)
+
+
+def test_the_drawing_and_its_timeline_agree():
+    """Every element the timeline moves exists in the drawing, in both languages, and the timeline is well formed."""
+    for rel in ("index.html", "ko/index.html"):
+        text = read(rel)
+        scene = re.search(r'<svg id="scene".*?</svg>', text, re.S).group(0)
+        data = json.loads(re.search(r'<script type="application/json" id="scene-data">(.*?)</script>', text, re.S).group(1))
+        assert data["scenes"] == 5 and len(DOCS[rel].text_of["h2"]) >= 5
+        ids = set(re.findall(r'\bid="([^"]+)"', scene))
+        for track in data["tracks"]:
+            target = track["s"].split()[0]
+            assert target.startswith("#") and target[1:] in ids, f"{rel}: the timeline moves {track['s']}, which is not drawn"
+            if track["k"] == "cls":
+                assert 0 <= track["a"] < track["b"]
+            else:
+                times = [f[0] for f in track["f"]]
+                assert times == sorted(times) and 0 <= times[0] and times[-1] <= data["scenes"], track["s"]
+                assert len({len(f) for f in track["f"]}) == 1
+        assert "<text" in scene and 'aria-label="' in scene
+    assert re.search(r'aria-label="[^"]*[\uac00-\ud7a3]', read("ko/index.html")), "the Korean page describes the drawing in Korean"
 
 
 # ---------- the test log ----------
@@ -251,7 +275,7 @@ def test_no_earlier_result_was_removed_or_rewritten():
         assert now[key] == old, f"changed in progress.json: {key}"
 
 
-@pytest.mark.parametrize("rel,count", [("index.html", 6), ("ko/index.html", 6), ("progress.html", None), ("ko/progress.html", None)])
+@pytest.mark.parametrize("rel,count", [("index.html", 3), ("ko/index.html", 3), ("progress.html", None), ("ko/progress.html", None)])
 def test_pages_show_the_log(rel, count):
     text = read(rel)
     block = re.search(r"<!-- build:log[^>]*-->(.*?)<!-- /build:log -->", text, re.S).group(1)
@@ -265,21 +289,35 @@ def test_pages_show_the_log(rel, count):
 # ---------- numbers ----------
 
 def bars(text: str):
-    return [(html.unescape(re.sub(r"<[^>]+>", "", who)), float(w), value)
-            for who, w, value in re.findall(r'<span class="who"[^>]*>(.*?)</span><span class="trk"><span class="fil" style="--w:([\d.]+)%"></span></span><span class="v[^"]*"[^>]*>(.*?)</span>', text)]
+    """Each measured bar on the product page: (who, [(kind, width %), ...], the numbers printed beside it)."""
+    out = []
+    for who, track, value in re.findall(r'<div class="dim[^"]*"><span class="who"[^>]*>(.*?)</span><span class="trk">(.*?)</span>'
+                                        r'<span class="val">(.*?)</span></div>', text):
+        segments = [(kind, float(w)) for kind, w in re.findall(r'<i class="(ok|bad)" style="--w:([\d.]+)%"></i>', track)]
+        printed = re.findall(r"<(?:b|small)[^>]*>([^<]+)</(?:b|small)>", value)
+        out.append((html.unescape(re.sub(r"<[^>]+>", "", who)), segments, printed))
+    return out
 
 
 def test_result_bars_match_their_numbers():
     got = bars(read("index.html"))
-    want = [("Portwright", 244 / 297, "244"), ("AI coding agent", 196 / 297, "196"),
-            ("Portwright", 0 / 297, "0"), ("AI coding agent", 79 / 297, "79"),
-            ("Portwright", 44.6 / 95, "44.6 min"), ("AI coding agent", 95 / 95, "95 min"),
-            ("Portwright", 242 / 600, "242"), ("git am -3", 188 / 600, "188"), ("TSBPort", 130 / 600, "130"),
-            ("Portwright", 19 / 261, "7.3%"), ("git am -3", 98 / 286, "34.3%"), ("TSBPort", 342 / 472, "72.5%")]
+    want = [("Portwright", [("ok", 244 / 297), ("bad", 0 / 297)], ["244", "0"]),
+            ("AI coding agent", [("ok", 196 / 297), ("bad", 79 / 297)], ["196", "79"]),
+            ("Portwright", [("ok", 44.6 / 95)], ["44.6 min"]),
+            ("AI coding agent", [("ok", 95 / 95)], ["95 min"]),
+            ("Portwright", [("ok", 242 / 600), ("bad", 19 / 600)], ["242", "19", "7.3%"]),
+            ("git am -3", [("ok", 188 / 600), ("bad", 98 / 600)], ["188", "98", "34.3%"]),
+            ("TSBPort", [("ok", 130 / 600), ("bad", 342 / 600)], ["130", "342", "72.5%"])]
     assert len(got) == len(want)
-    for (who, width, value), (w_who, w_share, w_value) in zip(got, want):
-        assert (who, value) == (w_who, w_value)
-        assert abs(width - w_share * 100) < 0.06, f"{who} {value}: bar is {width}%, should be {w_share * 100:.1f}%"
+    for (who, segments, printed), (w_who, w_segments, w_printed) in zip(got, want):
+        assert (who, printed) == (w_who, w_printed)
+        assert [k for k, _ in segments] == [k for k, _ in w_segments]
+        for (kind, width), (_, share) in zip(segments, w_segments):
+            assert abs(width - share * 100) < 0.06, f"{who} {kind}: bar is {width}%, should be {share * 100:.1f}%"
+    assert [round(19 / 261 * 100, 1), round(98 / 286 * 100, 1), round(342 / 472 * 100, 1)] == [7.3, 34.3, 72.5]
+    ko = bars(read("ko/index.html"))
+    assert [(seg, printed) for _, seg, printed in ko] == [(seg, printed) for _, seg, printed in got][:2] + \
+        [(got[2][1], ["44.6분"]), (got[3][1], ["95분"])] + [(seg, printed) for _, seg, printed in got][4:]
 
 
 def test_results_agree_with_the_log():
@@ -288,7 +326,7 @@ def test_results_agree_with_the_log():
     assert nxp["n"] == 297 and nxp["b"] == [["Portwright", 244, 0], ["AI coding agent", 196, 79]]
     public = by_title["Public evaluation on 600 external tasks, no AI model"]
     assert public["n"] == 600 and public["b"] == [["Portwright", 242, 19], ["git am -3", 188, 98], ["TSBPort", 130, 342]]
-    text = read("index.html")
+    text = re.sub(r"<[^>]+>", "", read("index.html"))
     for needle in ("244/297", "44.6 min", "19 of 261", "10 real errors (3.8%)", "40.3%", "all 339 fixes"):
         assert needle in text, needle
     assert round(242 / 600 * 100, 1) == 40.3 and round(10 / 261 * 100, 1) == 3.8
@@ -317,9 +355,10 @@ def test_sample_scan_matches_its_files():
 
 def test_cra_dates_are_the_ones_in_the_regulation():
     text = read("index.html")
-    assert re.findall(r'<time datetime="(\d{4}-\d\d-\d\d)" data-i18n="tl', text) == ["2024-12-10", "2026-09-11", "2027-12-11"]
+    assert re.findall(r'<time datetime="(\d{4}-\d\d-\d\d)" data-i18n="tl', text) == ["2027-12-11", "2026-09-11"]
     assert 'data-until="2027-12-11"' in text
-    assert text.count("<td class=\"mono\">") == 8, "Annex I, Part II has eight requirements"
+    assert re.findall(r'<(?:details|div) class="req[^"]*">.*?<span class="num">(\d)</span>', text) == list("12345678"), \
+        "Annex I, Part II has eight requirements"
 
 
 # ---------- fonts and privacy ----------
@@ -337,8 +376,8 @@ def test_fonts_cover_the_text():
         cmap = ttlib.TTFont(ROOT / f"fonts/pw-hangul-{weight}.woff2").getBestCmap()
         lost = "".join(sorted(c for c in needed if ord(c) not in cmap))
         assert not lost, f"pw-hangul-{weight}.woff2 lacks: {lost} (run tools/fonts.py)"
-    latin = ttlib.TTFont(ROOT / "fonts/manrope-latin-var.woff2")
-    assert "fvar" in latin and ord("A") in latin.getBestCmap()
+    for name in ("ibm-plex-sans-latin-400", "ibm-plex-sans-condensed-latin-700", "ibm-plex-mono-latin-400"):
+        assert ord("A") in ttlib.TTFont(ROOT / f"fonts/{name}.woff2").getBestCmap(), name
 
 
 def test_the_privacy_note_stays_true():
@@ -352,4 +391,4 @@ def test_the_privacy_note_stays_true():
     assert "sessionStorage" not in js + head_scripts and "indexedDB" not in js + head_scripts
     fetched = set(re.findall(r"fetch\('([^']+)'", js))
     assert fetched == {"/live/data/portwright.json"}, "only the team's own data file is fetched, from the same host"
-    assert "sets no cookies" in read("index.html") and "#ref4" in read("index.html")
+    assert "sets no cookies" in read("index.html") and "loads nothing from other servers" in read("index.html")

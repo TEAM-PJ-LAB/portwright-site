@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Portwright test log: tests since 8 November 2026</title>
 <meta name="description" content="Every Portwright test by date since day one: what was tested, what it was compared with and how it ended, including the tests we lost.">
-<meta name="theme-color" content="#0A0F15">
+<meta name="theme-color" content="#0B2F78">
 <meta property="og:site_name" content="Portwright by TeamPJ">
 <meta property="og:title" content="Portwright test log">
 <meta property="og:description" content="Tests by date since 8 November 2026, including the ones we lost.">
@@ -21,11 +21,12 @@
 <link rel="alternate" hreflang="en" href="https://team-pj-lab.github.io/portwright-site/progress.html">
 <link rel="alternate" hreflang="ko" href="https://team-pj-lab.github.io/portwright-site/ko/progress.html">
 <link rel="alternate" hreflang="x-default" href="https://team-pj-lab.github.io/portwright-site/progress.html">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F1B2A'/%3E%3Cpath d='M9 24V8h8a5 5 0 0 1 0 10h-8' fill='none' stroke='%23E8590C' stroke-width='3.5'/%3E%3C/svg%3E">
-<link rel="preload" href="fonts/manrope-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230B2F78'/%3E%3Cpath d='M10 25V8h7.5a5 5 0 0 1 0 10H10' fill='none' stroke='%23FFD43B' stroke-width='3.4'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/ibm-plex-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-sans-condensed-latin-700.woff2" as="font" type="font/woff2" crossorigin>
 <!-- build:preload-ko -->
 <link rel="stylesheet" href="style.css">
-<script>(function(){var d=document.documentElement;d.className="js";try{var u=new URLSearchParams(location.search),q=u.get("lang"),s=localStorage.getItem("pw-lang")||localStorage.getItem("pj-lang");if(q==="ko"||q==="en"){s=q;localStorage.setItem("pw-lang",q);u.delete("lang");history.replaceState(null,"",location.pathname+(u.toString()?"?"+u:"")+location.hash)}var w=s==="ko"||s==="en"?s:(navigator.language||"").slice(0,2)==="ko"?"ko":"en";if(w!==d.lang)location.replace(d.getAttribute("data-alt")+location.hash)}catch(e){}})()</script>
+<script>(function(){var d=document.documentElement;d.className=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches?"js":"js motion";try{var u=new URLSearchParams(location.search),q=u.get("lang"),s=localStorage.getItem("pw-lang")||localStorage.getItem("pj-lang");if(q==="ko"||q==="en"){s=q;localStorage.setItem("pw-lang",q);u.delete("lang");history.replaceState(null,"",location.pathname+(u.toString()?"?"+u:"")+location.hash)}var w=s==="ko"||s==="en"?s:(navigator.language||"").slice(0,2)==="ko"?"ko":"en";if(w!==d.lang)location.replace(d.getAttribute("data-alt")+location.hash)}catch(e){}})()</script>
 <script src="site.js" defer></script>
 </head>
 <body>
@@ -51,7 +52,7 @@
     </div>
   </div>
 </section>
-<section id="log" class="alt">
+<section id="log">
   <div class="wrap">
     <div class="head"><h2 data-i18n="pg.byDate">By date</h2></div>
     <div class="key-note"><span><i class="kn-me"></i><span data-i18n="pg.k1">Portwright, ported correctly</span></span><span><i class="kn-other"></i><span data-i18n="pg.k2">Other tool, ported correctly</span></span><span><i class="kn-bad"></i><span data-i18n="pg.k3">Reported as done but wrong</span></span></div>
@@ -105,7 +106,7 @@
     <div class="plot" id="plot"></div>
   </div>
 </section>
-<section id="runs" class="alt">
+<section id="runs">
   <div class="wrap">
     <div class="head"><h2 data-i18n="pg.runsH">Every complete run on the numbered test sets</h2><p class="lede" id="runs-p"></p></div>
     <details class="more"><summary data-i18n="pg.open">Open the table</summary><div class="tw"><table id="rt"></table></div></details>
@@ -122,33 +123,17 @@
     <div class="ft-id">
       <p data-i18n="ftBy"><b>Portwright</b> is built by <a href="https://team-pj-lab.github.io">TeamPJ</a>.</p>
       <p data-i18n="ftNot">Not related to other products named Portwright.</p>
-      <p>© 2026 TeamPJ</p>
+      <p data-i18n="ftPrS">This site sets no cookies and loads nothing from other servers.</p>
     </div>
-    <nav class="ft-links" aria-label="Evidence" data-i18n-attrs="aria-label=ftEv">
-      <h3 data-i18n="ftEv">Evidence</h3>
-      <ul>
-        <li><a href="./#results" data-i18n="t1">Results</a></li>
-        <li><a href="https://team-pj-lab.github.io/portwright-data" data-i18n="n6">Public test data</a></li>
-        <li><a href="https://github.com/TEAM-PJ-LAB/portwright-site/tree/main/sample/rpi-6.12" data-i18n="ftSample">Sample scan files</a></li>
-        <li data-i18n="ftBrief"><a href="https://team-pj-lab.github.io/assets/deck/Portwright_Product_Brief_EN.pdf">Product brief (PDF)</a></li>
-      </ul>
-    </nav>
-    <nav class="ft-links" aria-label="Contact" data-i18n-attrs="aria-label=ftCt">
-      <h3 data-i18n="ftCt">Contact</h3>
-      <ul>
-        <li><a href="mailto:pj.southkorea@gmail.com">pj.southkorea@gmail.com</a></li>
-        <li><a href="mailto:pj.southkorea@gmail.com?subject=Security%20report" data-i18n="ftSec">Report a security issue</a></li>
-        <li><a href="https://team-pj-lab.github.io" data-i18n="ftCo">TeamPJ company site</a></li>
-        <li><a href="https://github.com/TEAM-PJ-LAB/portwright-site" data-i18n="ftSrc">Source of this site</a></li>
-      </ul>
-    </nav>
-    <div class="ft-priv" id="privacy">
-      <h3 data-i18n="ftPr">Privacy</h3>
-      <p data-i18n="ftPrP">This site sets no cookies, runs no analytics and loads nothing from other servers. It keeps one value in your browser: the language you chose. It is hosted on GitHub Pages, which logs visitors' IP addresses for security.<sup><a href="#ref4">[4]</a></sup> Email you send us is handled by Gmail.</p>
-    </div>
-    <ol class="refs" start="4">
-      <li id="ref4"><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Docs: What is GitHub Pages? Data collection</a></li>
-    </ol>
+    <ul class="ft-links">
+      <li><a href="./#results" data-i18n="t1">Results</a></li>
+      <li><a href="https://team-pj-lab.github.io/portwright-data" data-i18n="n6">Public test data</a></li>
+      <li><a href="https://github.com/TEAM-PJ-LAB/portwright-site/tree/main/sample/rpi-6.12" data-i18n="ftSample">Sample scan files</a></li>
+      <li data-i18n="ftBrief"><a href="https://team-pj-lab.github.io/assets/deck/Portwright_Product_Brief_EN.pdf">Product brief (PDF)</a></li>
+      <li><a href="mailto:pj.southkorea@gmail.com?subject=Security%20report" data-i18n="ftSec">Report a security issue</a></li>
+      <li><a href="https://github.com/TEAM-PJ-LAB/portwright-site" data-i18n="ftSrc">Source of this site</a></li>
+    </ul>
+    <p class="copyr">© 2026 TeamPJ</p>
   </div>
 </footer>
 </body>

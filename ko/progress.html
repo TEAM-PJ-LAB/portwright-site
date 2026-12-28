@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Portwright 실험 기록: 2026년 11월 8일부터의 시험</title>
 <meta name="description" content="첫날부터 지금까지 Portwright의 시험을 날짜순으로 적었습니다. 무엇을 시험했고, 무엇과 비교했고, 어떻게 끝났는지. 진 시험도 그대로 실었습니다.">
-<meta name="theme-color" content="#0A0F15">
+<meta name="theme-color" content="#0B2F78">
 <meta property="og:site_name" content="Portwright by TeamPJ">
 <meta property="og:title" content="Portwright 실험 기록">
 <meta property="og:description" content="2026년 11월 8일부터의 시험을 날짜순으로, 진 시험까지.">
@@ -22,12 +22,13 @@
 <link rel="alternate" hreflang="en" href="https://team-pj-lab.github.io/portwright-site/progress.html">
 <link rel="alternate" hreflang="ko" href="https://team-pj-lab.github.io/portwright-site/ko/progress.html">
 <link rel="alternate" hreflang="x-default" href="https://team-pj-lab.github.io/portwright-site/progress.html">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F1B2A'/%3E%3Cpath d='M9 24V8h8a5 5 0 0 1 0 10h-8' fill='none' stroke='%23E8590C' stroke-width='3.5'/%3E%3C/svg%3E">
-<link rel="preload" href="../fonts/manrope-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230B2F78'/%3E%3Cpath d='M10 25V8h7.5a5 5 0 0 1 0 10H10' fill='none' stroke='%23FFD43B' stroke-width='3.4'/%3E%3C/svg%3E">
+<link rel="preload" href="../fonts/ibm-plex-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/ibm-plex-sans-condensed-latin-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/pw-hangul-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/pw-hangul-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
-<script>(function(){var d=document.documentElement;d.className="js";try{var u=new URLSearchParams(location.search),q=u.get("lang"),s=localStorage.getItem("pw-lang")||localStorage.getItem("pj-lang");if(q==="ko"||q==="en"){s=q;localStorage.setItem("pw-lang",q);u.delete("lang");history.replaceState(null,"",location.pathname+(u.toString()?"?"+u:"")+location.hash)}var w=s==="ko"||s==="en"?s:(navigator.language||"").slice(0,2)==="ko"?"ko":"en";if(w!==d.lang)location.replace(d.getAttribute("data-alt")+location.hash)}catch(e){}})()</script>
+<script>(function(){var d=document.documentElement;d.className=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches?"js":"js motion";try{var u=new URLSearchParams(location.search),q=u.get("lang"),s=localStorage.getItem("pw-lang")||localStorage.getItem("pj-lang");if(q==="ko"||q==="en"){s=q;localStorage.setItem("pw-lang",q);u.delete("lang");history.replaceState(null,"",location.pathname+(u.toString()?"?"+u:"")+location.hash)}var w=s==="ko"||s==="en"?s:(navigator.language||"").slice(0,2)==="ko"?"ko":"en";if(w!==d.lang)location.replace(d.getAttribute("data-alt")+location.hash)}catch(e){}})()</script>
 <script src="../site.js" defer></script>
 </head>
 <body>
@@ -53,7 +54,7 @@
     </div>
   </div>
 </section>
-<section id="log" class="alt">
+<section id="log">
   <div class="wrap">
     <div class="head"><h2 data-i18n="pg.byDate">날짜별 기록</h2></div>
     <div class="key-note"><span><i class="kn-me"></i><span data-i18n="pg.k1">Portwright 정상 이식</span></span><span><i class="kn-other"></i><span data-i18n="pg.k2">다른 도구 정상 이식</span></span><span><i class="kn-bad"></i><span data-i18n="pg.k3">완료로 제출했지만 틀린 패치</span></span></div>
@@ -107,7 +108,7 @@
     <div class="plot" id="plot"></div>
   </div>
 </section>
-<section id="runs" class="alt">
+<section id="runs">
   <div class="wrap">
     <div class="head"><h2 data-i18n="pg.runsH">번호가 붙은 시험 세트의 전체 실행 목록</h2><p class="lede" id="runs-p"></p></div>
     <details class="more"><summary data-i18n="pg.open">표 펼치기</summary><div class="tw"><table id="rt"></table></div></details>
@@ -124,33 +125,17 @@
     <div class="ft-id">
       <p data-i18n="ftBy"><b>Portwright</b>는 <a href="https://team-pj-lab.github.io">TeamPJ</a>가 만듭니다.</p>
       <p data-i18n="ftNot">같은 이름의 다른 제품과는 관련이 없습니다.</p>
-      <p>© 2026 TeamPJ</p>
+      <p data-i18n="ftPrS">이 사이트는 쿠키를 쓰지 않고 다른 서버에서 아무것도 불러오지 않습니다.</p>
     </div>
-    <nav class="ft-links" aria-label="근거 자료" data-i18n-attrs="aria-label=ftEv">
-      <h3 data-i18n="ftEv">근거 자료</h3>
-      <ul>
-        <li><a href="./#results" data-i18n="t1">측정 결과</a></li>
-        <li><a href="https://team-pj-lab.github.io/portwright-data" data-i18n="n6">공개 시험 데이터</a></li>
-        <li><a href="https://github.com/TEAM-PJ-LAB/portwright-site/tree/main/sample/rpi-6.12" data-i18n="ftSample">스캔 예시 파일</a></li>
-        <li data-i18n="ftBrief"><a href="https://team-pj-lab.github.io/assets/deck/Portwright_Product_Brief_KO.pdf">제품 소개서 (PDF)</a></li>
-      </ul>
-    </nav>
-    <nav class="ft-links" aria-label="연락처" data-i18n-attrs="aria-label=ftCt">
-      <h3 data-i18n="ftCt">연락처</h3>
-      <ul>
-        <li><a href="mailto:pj.southkorea@gmail.com">pj.southkorea@gmail.com</a></li>
-        <li><a href="mailto:pj.southkorea@gmail.com?subject=Security%20report" data-i18n="ftSec">보안 문제 제보</a></li>
-        <li><a href="https://team-pj-lab.github.io" data-i18n="ftCo">TeamPJ 회사 사이트</a></li>
-        <li><a href="https://github.com/TEAM-PJ-LAB/portwright-site" data-i18n="ftSrc">이 사이트의 소스</a></li>
-      </ul>
-    </nav>
-    <div class="ft-priv" id="privacy">
-      <h3 data-i18n="ftPr">개인정보</h3>
-      <p data-i18n="ftPrP">이 사이트는 쿠키를 쓰지 않고, 방문 분석을 하지 않으며, 다른 서버에서 아무것도 불러오지 않습니다. 브라우저에 저장하는 값은 선택하신 언어 하나뿐입니다. 호스팅은 GitHub Pages이며, GitHub는 보안을 위해 방문자의 IP 주소를 기록합니다.<sup><a href="#ref4">[4]</a></sup> 저희에게 보내시는 메일은 Gmail로 받습니다.</p>
-    </div>
-    <ol class="refs" start="4">
-      <li id="ref4"><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Docs: What is GitHub Pages? Data collection</a></li>
-    </ol>
+    <ul class="ft-links">
+      <li><a href="./#results" data-i18n="t1">측정 결과</a></li>
+      <li><a href="https://team-pj-lab.github.io/portwright-data" data-i18n="n6">공개 시험 데이터</a></li>
+      <li><a href="https://github.com/TEAM-PJ-LAB/portwright-site/tree/main/sample/rpi-6.12" data-i18n="ftSample">스캔 예시 파일</a></li>
+      <li data-i18n="ftBrief"><a href="https://team-pj-lab.github.io/assets/deck/Portwright_Product_Brief_KO.pdf">제품 소개서 (PDF)</a></li>
+      <li><a href="mailto:pj.southkorea@gmail.com?subject=Security%20report" data-i18n="ftSec">보안 문제 제보</a></li>
+      <li><a href="https://github.com/TEAM-PJ-LAB/portwright-site" data-i18n="ftSrc">이 사이트의 소스</a></li>
+    </ul>
+    <p class="copyr">© 2026 TeamPJ</p>
   </div>
 </footer>
 </body>

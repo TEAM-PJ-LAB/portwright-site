@@ -22,19 +22,20 @@ The product site. Static files served by GitHub Pages (branch `main`, folder `/`
 | `i18n/ko.json` | The Korean text, one entry for every `data-i18n` key in the English pages. |
 | `ko/index.html`, `ko/progress.html` | The Korean pages. **Generated**; do not edit. |
 | `progress.json` | The entries of the test log. The company site reads this file too. |
-| `style.css`, `site.js` | Styles and behaviour for all pages. |
+| `style.css`, `site.js` | Styles and behaviour for all pages. `site.js` also plays the drawing on the product page as the reader scrolls. |
 | `404.html` | The page GitHub Pages shows for a wrong address. |
-| `fonts/` | Manrope, IBM Plex Mono and a Korean subset of IBM Plex Sans KR (all under the SIL Open Font License; licences alongside). |
+| `fonts/` | IBM Plex Sans, IBM Plex Sans Condensed, IBM Plex Mono and a Korean subset of IBM Plex Sans KR (SIL Open Font License; licence alongside). |
 | `sample/rpi-6.12/` | The output of one real scan, linked from the "Sample scan" section. |
 | `sitemap.xml` | **Generated.** |
 | `tools/build.py` | Writes the generated files. Python 3, no packages needed. |
+| `tools/scene.py` | The drawing at the top of the product page (an SVG) and the timeline of its five scenes. `build.py` puts both into the page. |
 | `tools/fonts.py` | Rebuilds `fonts/`. Needed only when Korean text uses a syllable the subset lacks; the tests say so. |
 | `tests/` | Checks of the files and of the pages in a browser. |
 
 ### After any change
 
 ```
-python3 tools/build.py          # Korean pages, the log on each page, FAQ data, sitemap
+python3 tools/build.py          # Korean pages, the log on each page, the drawing, sitemap
 python3 -m pytest tests -q      # needs: pip install pytest playwright fonttools brotli, and Chrome
 ```
 
@@ -53,6 +54,10 @@ Add one entry at the top of `entries` in `progress.json` (below any `next` entry
 - `n` and `b`: number of fixes, and `["tool", correct, wrong]` for each tool.
 
 When a new version of the documents is written, add a `doc` entry. The chart and the run table on `progress.html` load from `https://team-pj-lab.github.io/live/data/portwright.json`, which holds the complete runs on the numbered test sets; if that file cannot be read, the two sections are hidden and the log still shows.
+
+### The drawing on the product page
+
+The first screen stays in place while the reader scrolls through five scenes: the fix upstream, the wrong landing in the vendor tree, the port, the three checks, the files that come out. It is an illustration of the mechanism and is labelled as one; the real output is in the "Sample scan" section. To change a shape, a position or the timing, edit `tools/scene.py` and build. With scripts off, or when the reader's system asks for reduced motion, the page shows the opening view and the five captions as ordinary text.
 
 ### Languages
 
